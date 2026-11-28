@@ -159,7 +159,7 @@ def main():
 
     pages = list(range(args.start, args.start + n_pages))
     with bench.phase("convert"):
-        rendered = extraction.extract_pdf(args.pdf, models, pages)
+        rendered = extraction.extract_pdf(args.pdf, models, extraction.marker_config(pages))
 
     with bench.phase("save"):
         workspace.save_extraction(rendered, out, args.pdf.stem)

@@ -235,3 +235,64 @@ def test_build_reads_marker_toc_as_optional_hints(tmp_path):
         epub.build_epub(tmp_path, output, description)
         with zipfile.ZipFile(output) as archive:
             assert len([name for name in archive.namelist() if name.startswith("OPS/s000")]) == expected
+
+
+def test_cover_image_page_and_manifest(tmp_path):
+    inputs = sample_inputs()
+    inputs.images["cover.jpg"] = png((10, 15))
+    inputs.description.cover_image = "cover.jpg"
+    entries = dict(epub.assemble_epub(inputs, MODIFIED))
+    titlepage = entries["OPS/titlepage.xhtml"].decode()
+    ET.fromstring(titlepage)
+    assert '<img src="images/cover.jpg"' in titlepage and 'epub:type="cover"' in titlepage
+    opf = entries["OPS/package.opf"].decode()
+    assert 'href="images/cover.jpg" media-type="image/jpeg" properties="cover-image"' in opf
+    assert "OPS/images/cover.jpg" in entries
+
+
+def test_missing_cover_falls_back_to_text_titlepage():
+    inputs = sample_inputs()
+    inputs.description.cover_image = "gone.jpg"
+    titlepage = dict(epub.assemble_epub(inputs, MODIFIED))["OPS/titlepage.xhtml"].decode()
+    assert "<img" not in titlepage and "<h1>" in titlepage
+
+
+def test_convert_to_epub_identity_language_and_cover(tmp_path, monkeypatch):
+    from pdf2epub import cli, extraction
+
+    pdf = tmp_path / "livro.pdf"
+    pdf.write_bytes(b"%PDF-1.4 fake")
+    work = tmp_path / "livro"
+    work.mkdir()
+    (work / "livro.md").write_text(
+        "# Um\n\n" + "Não sei se ele já foi, mas ela disse que também há uma casa. " * 5,
+        encoding="utf-8")
+    monkeypatch.setattr(extraction, "read_pdf_info", lambda path: {"Author": "Machado"})
+    renders = []
+    monkeypatch.setattr(extraction, "render_cover",
+                        lambda path: renders.append(path) or Image.new("RGB", (10, 15)))
+
+    out = cli.convert_to_epub(pdf, work)
+    saved = json.loads((work / "description.json").read_text())
+    assert saved["metadata"]["dc:language"] == "pt"
+    assert saved["metadata"]["dc:identifier"].startswith("urn:uuid:")
+    assert saved["cover_image"] == "cover.jpg" and renders == [pdf]
+    opf = zipfile.ZipFile(out).read("OPS/package.opf").decode()
+    assert 'properties="cover-image"' in opf and "Machado" in opf
+
+    # Rebuild from scratch: same identifier, cover reused, --language wins.
+    (work / "description.json").unlink()
+    cli.convert_to_epub(pdf, work, language="pt-BR")
+    again = json.loads((work / "description.json").read_text())
+    assert again["metadata"]["dc:identifier"] == saved["metadata"]["dc:identifier"]
+    assert again["metadata"]["dc:language"] == "pt-BR" and renders == [pdf]
+
+    cli.convert_to_epub(pdf, work, cover=False)
+    assert json.loads((work / "description.json").read_text())["cover_image"] is None
+
+
+def test_cli_new_flags():
+    args = parse_args(["x.pdf", "--force-ocr", "--no-images", "--device", "cpu",
+                       "--language", "pt-BR", "--no-cover", "--start-page", "3"])
+    assert (args.force_ocr, args.no_images, args.device, args.language, args.no_cover,
+            args.start_page) == (True, True, "cpu", "pt-BR", True, 3)

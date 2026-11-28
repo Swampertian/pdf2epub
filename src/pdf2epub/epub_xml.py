@@ -132,8 +132,10 @@ def package_opf(
     return doc.toprettyxml()
 
 
-def cover_xhtml(title: str, authors: Optional[str], lang: str) -> str:
-    """Simple text title page."""
+def cover_xhtml(title: str, authors: Optional[str], lang: str, cover_image: Optional[str] = None) -> str:
+    """Title page: the cover image when there is one, else title and authors as text."""
+    if cover_image:
+        return _image_cover_xhtml(title, cover_image, attr(lang))
     lang = attr(lang)
     return f"""<?xml version="1.0" encoding="utf-8"?>
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="{lang}" lang="{lang}">
@@ -174,6 +176,23 @@ p {{
         <h1>{escape(title)}</h1>
         <p>{escape(authors) if authors else ''}</p>
     </div>
+</body>
+</html>"""
+
+
+def _image_cover_xhtml(title: str, cover_image: str, lang: str) -> str:
+    return f"""<?xml version="1.0" encoding="utf-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="{lang}" lang="{lang}">
+<head>
+<title>Cover Page</title>
+<style type="text/css">
+body {{ margin: 0; padding: 0; text-align: center; }}
+div.cover {{ height: 100vh; }}
+img {{ max-width: 100%; max-height: 100%; height: auto; }}
+</style>
+</head>
+<body epub:type="cover">
+    <div class="cover"><img src="images/{attr(quote(cover_image))}" alt="{attr(title)}"/></div>
 </body>
 </html>"""
 

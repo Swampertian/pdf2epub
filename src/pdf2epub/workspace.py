@@ -2,6 +2,7 @@
 File I/O for the intermediate workspace: one directory per book holding the
 markdown, marker metadata, images/, optional css/ and description.json.
 """
+import hashlib
 import io
 import json
 import logging
@@ -18,6 +19,8 @@ IMAGES_DIR = "images"
 CSS_DIR = "css"
 DESCRIPTION_FILE = "description.json"
 IMAGE_EXTENSIONS = ("gif", "jpg", "jpeg", "png")
+COVER_IMAGE = "cover.jpg"
+COVER_JPEG_QUALITY = 90
 
 
 class InputError(Exception):
@@ -105,6 +108,31 @@ def image_files(work_dir: Path) -> list[str]:
         p.name for p in image_dir.iterdir()
         if p.is_file() and p.name.split(".")[-1] in IMAGE_EXTENSIONS
     )
+
+
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def cover_exists(work_dir: Path) -> bool:
+    return (work_dir / IMAGES_DIR / COVER_IMAGE).is_file()
+
+
+def save_cover(work_dir: Path, image: Image.Image) -> str:
+    """Write the cover into images/ and return its filename there."""
+    image_dir = work_dir / IMAGES_DIR
+    image_dir.mkdir(parents=True, exist_ok=True)
+    image.save(image_dir / COVER_IMAGE, "JPEG", quality=COVER_JPEG_QUALITY, optimize=True)
+    return COVER_IMAGE
+
+
+def read_markdown_text(work_dir: Path) -> str:
+    """All workspace markdown concatenated, in file order."""
+    return "\n\n".join((work_dir / name).read_text(encoding="utf-8") for name in markdown_files(work_dir))
 
 
 def read_bytes_if_exists(path: Path) -> bytes | None:

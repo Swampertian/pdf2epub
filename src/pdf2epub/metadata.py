@@ -4,6 +4,7 @@ Book description: Dublin Core metadata, stylesheets, chapter list and cover.
 Serialised as description.json in the workspace (same format as upstream).
 """
 import re
+import uuid
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
@@ -18,6 +19,17 @@ DEFAULT_TITLE = "Untitled Document"
 
 _PLACEHOLDER_TITLE = re.compile(r"^(untitled|unknown|no title)\b|\.[a-z0-9]{2,4}$", re.IGNORECASE)
 _PDF_DATE = re.compile(r"^(?:D:)?(\d{4})(\d{2})(\d{2})")
+_IDENTIFIER_NAMESPACE = uuid.UUID("5d6b1c38-63a5-4f1e-9a51-2f0f6a3c7e41")
+
+
+def identifier_for_pdf(sha256_hex: str) -> str:
+    """
+    Stable dc:identifier derived from the PDF's content hash.
+
+    The same PDF always yields the same urn:uuid, so readers keep the reading
+    position and library entry when a book is converted again.
+    """
+    return f"urn:uuid:{uuid.uuid5(_IDENTIFIER_NAMESPACE, sha256_hex.lower())}"
 
 
 def default_metadata(now: datetime, title: str = DEFAULT_TITLE) -> dict[str, str]:

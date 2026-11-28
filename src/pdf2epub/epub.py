@@ -13,7 +13,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Optional
 
-from . import epub_xml, html, sections, workspace
+from . import cleanup, epub_xml, html, sections, workspace
 from .images import optimize_image
 from .metadata import BookDescription
 
@@ -86,12 +86,14 @@ def _chapter_pages(
 
 def assemble_epub(
     inputs: EpubInputs, modified: Optional[datetime] = None, *, split_level: str = "auto",
+    join_paragraphs: bool = True,
 ) -> list[tuple[str, bytes]]:
     """
     Build the (path, content) entries of the EPUB, in archive order.
 
     Images referenced by a chapter are optimised; unreferenced images are
-    included unchanged. The mimetype entry comes first, as the spec requires.
+    included unchanged. join_paragraphs repairs paragraphs split at PDF page
+    breaks (see cleanup.join_split_paragraphs). The mimetype entry comes first, as the spec requires.
     """
     if split_level not in sections.SPLIT_LEVELS:
         raise ValueError(f"Invalid split level: {split_level!r}")
@@ -99,6 +101,9 @@ def assemble_epub(
     lang = description.language
     css_files = description.css_files()
     image_names = sorted(inputs.images)
+    cover_image = description.cover_image if description.cover_image in inputs.images else None
+    if description.cover_image and not cover_image:
+        log.warning("Cover image not found: %s", description.cover_image)
 
     chapter_entries = []
     chapter_hrefs = []
@@ -107,7 +112,10 @@ def assemble_epub(
     toc = []
     used_slugs = set()
     for chapter in description.unique_chapters():
-        body, refs = html.chapter_body(inputs.chapter_markdown[chapter.markdown], image_names)
+        markdown = inputs.chapter_markdown[chapter.markdown]
+        if join_paragraphs:
+            markdown = cleanup.join_split_paragraphs(markdown)
+        body, refs = html.chapter_body(markdown, image_names)
         for name in refs.missing:
             log.warning("Image not found: %s", name)
         referenced.update(dict.fromkeys(refs.referenced))
@@ -130,7 +138,7 @@ def assemble_epub(
         ("OPS/package.opf", epub_xml.package_opf(
             description, chapter_hrefs, image_names, css_files, modified, math_hrefs=math_hrefs).encode()),
         ("OPS/titlepage.xhtml", epub_xml.cover_xhtml(
-            description.title, description.authors, lang).encode()),
+            description.title, description.authors, lang, cover_image).encode()),
     ]
 
     entries += chapter_entries
@@ -198,12 +206,13 @@ def build_epub(
     chapter_markdown: Optional[dict[str, str]] = None,
     *,
     split_level: str = "auto",
+    join_paragraphs: bool = True,
 ) -> Path:
     """Build an EPUB from a workspace. chapter_markdown overrides file contents."""
     inputs = load_inputs(work_dir, description, chapter_markdown)
     if split_level == "auto":
         inputs.toc_hints = {md: _load_toc_hints(work_dir, md) for md in inputs.chapter_markdown}
-    write_epub(assemble_epub(inputs, split_level=split_level), output_path)
+    write_epub(assemble_epub(inputs, split_level=split_level, join_paragraphs=join_paragraphs), output_path)
     log.info("EPUB created: %s", output_path)
     return output_path
 

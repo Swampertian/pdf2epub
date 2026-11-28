@@ -138,7 +138,14 @@ uv run pdf2epub input_directory/
 
 The conversion is non-interactive. EPUB metadata is filled from the PDF's own
 document information (title, author, creation date); a missing or placeholder
-title falls back to the PDF file name. The values are saved to
+title falls back to the PDF file name. The identifier is a `urn:uuid` derived
+from the PDF's content, so converting the same PDF again keeps reading
+progress in e-readers. The language is detected from the extracted text
+(Portuguese, English, Spanish, French, German, Italian, Dutch; `en` when
+unsure) unless `--language` is given. The PDF's first page becomes the cover
+(`images/cover.jpg`) unless `--no-cover` is given. Paragraphs that a PDF
+page break split mid-sentence are rejoined in the EPUB (the markdown files
+are left as marker wrote them) unless `--no-clean` is given. The values are saved to
 `description.json` in the output directory. To change them, or to fix the
 markdown before packaging, edit those files and rerun with `--skip-md`:
 saved values take precedence over the PDF's.
@@ -150,9 +157,16 @@ uv run pdf2epub [input_path] [output_path] [options]
 
 Options:
   --max-pages INT          Maximum number of pages to process
-  --start-page INT         Page number to start from
+  --start-page INT         First page to process, 0-based (alone: until the last page)
   --skip-epub              Skip EPUB generation, only create markdown
   --skip-md                Skip markdown generation, use existing markdown files
+  --split-level LEVEL      Split at headings: auto, 1-6 or none (default: auto)
+  --force-ocr              OCR every page, even those with usable embedded text
+  --no-images              Do not extract images from the PDF
+  --device cpu|cuda|mps    Torch device for the models (default: best available)
+  --language CODE          dc:language, e.g. pt-BR (overrides description.json)
+  --no-cover               Do not use the PDF's first page as the cover
+  --no-clean               Keep paragraphs split at PDF page breaks unrepaired
 ```
 
 If `input_path` is omitted, all PDFs in `./input/` are processed.

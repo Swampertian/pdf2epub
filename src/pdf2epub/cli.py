@@ -6,7 +6,8 @@ from pathlib import Path
 from typing import Optional
 
 from . import epub, extraction, sections, workspace
-from .metadata import BookDescription, metadata_from_pdf_info
+from .language import detect_language
+from .metadata import BookDescription, identifier_for_pdf, metadata_from_pdf_info
 
 log = logging.getLogger("pdf2epub")
 
@@ -18,13 +19,26 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     parser.add_argument("output_path", nargs="?", type=Path,
                         help="Path to output directory (default: directory named after PDF)")
     parser.add_argument("--max-pages", type=int, default=None, help="Maximum number of pages to process")
-    parser.add_argument("--start-page", type=int, default=None, help="Page number to start from")
+    parser.add_argument("--start-page", type=int, default=None,
+                        help="First page to process, 0-based (alone: until the last page)")
     parser.add_argument("--skip-epub", action="store_true", help="Skip EPUB generation, only create markdown")
     parser.add_argument("--skip-md", action="store_true",
                         help="Skip markdown generation, use existing markdown files")
     parser.add_argument("--split-level", choices=sections.SPLIT_LEVELS, default="auto",
                         help="Split EPUB at detected headings, at the given heading rank and shallower, "
                              "or not at all (default: auto)")
+    parser.add_argument("--force-ocr", action="store_true",
+                        help="OCR every page, even those with usable embedded text")
+    parser.add_argument("--no-images", action="store_true", help="Do not extract images from the PDF")
+    parser.add_argument("--device", choices=("cpu", "cuda", "mps"), default=None,
+                        help="Torch device for the models (default: best available)")
+    parser.add_argument("--language", default=None,
+                        help="dc:language of the EPUB, e.g. pt-BR (default: description.json, "
+                             "then detected from the text, then en)")
+    parser.add_argument("--no-clean", action="store_true",
+                        help="Keep paragraphs split at PDF page breaks as marker produced them")
+    parser.add_argument("--no-cover", action="store_true",
+                        help="Do not use the PDF's first page as the cover image")
     return parser.parse_args(argv)
 
 
@@ -40,30 +54,57 @@ def work_dir_for(pdf_path: Path, output_path: Optional[Path]) -> Path:
 
 
 def convert_to_markdown(pdf_path: Path, work_dir: Path, models: dict, args: argparse.Namespace) -> None:
-    pages = extraction.page_range(args.start_page, args.max_pages)
-    if args.start_page is not None and pages is None:
-        log.warning("--start-page requires --max-pages in marker-pdf 1.x "
-                    "(no open-ended page range is supported). Processing all pages.")
+    page_count = extraction.pdf_page_count(pdf_path) if args.start_page else None
+    pages = extraction.page_range(args.start_page, args.max_pages, page_count)
+    if pages == []:
+        raise ValueError(f"--start-page {args.start_page} is past the last page ({page_count} pages)")
+    config = extraction.marker_config(pages, force_ocr=args.force_ocr, extract_images=not args.no_images)
     print("Converting PDF to Markdown...")
-    result = extraction.extract_pdf(pdf_path, models, pages)
+    result = extraction.extract_pdf(pdf_path, models, config)
     md_path = workspace.save_extraction(result, work_dir, pdf_path.stem)
     workspace.close_images(result.images)
     print(f"Markdown saved to: {md_path}")
 
 
-def convert_to_epub(pdf_path: Path, work_dir: Path, split_level: str = "auto") -> Path:
+def metadata_from_pdf(pdf_path: Path, work_dir: Path) -> dict[str, str]:
+    """Dublin Core fields found in the PDF: document info, content hash, text language."""
+    metadata = metadata_from_pdf_info(extraction.read_pdf_info(pdf_path))
+    metadata["dc:identifier"] = identifier_for_pdf(workspace.file_sha256(pdf_path))
+    language = detect_language(workspace.read_markdown_text(work_dir))
+    if language:
+        metadata["dc:language"] = language
+    return metadata
+
+
+def ensure_cover(description: BookDescription, pdf_path: Path, work_dir: Path) -> None:
+    """Use images/cover.jpg, rendered from the PDF's first page, unless a cover is set."""
+    if description.cover_image:
+        return
+    if not workspace.cover_exists(work_dir):
+        workspace.save_cover(work_dir, extraction.render_cover(pdf_path))
+    description.cover_image = workspace.COVER_IMAGE
+
+
+def convert_to_epub(pdf_path: Path, work_dir: Path, split_level: str = "auto", *,
+                    language: Optional[str] = None, cover: bool = True, clean: bool = True) -> Path:
     """Build the EPUB; metadata comes from description.json, then the PDF itself."""
     if not workspace.markdown_files(work_dir):
         raise ValueError(f"No markdown files found in: {work_dir}")
     description = BookDescription.for_workspace(
         work_dir,
-        pdf_metadata=metadata_from_pdf_info(extraction.read_pdf_info(pdf_path)),
+        pdf_metadata=metadata_from_pdf(pdf_path, work_dir),
         fallback_title=pdf_path.stem,
     )
+    if language:
+        description.metadata["dc:language"] = language
+    if cover:
+        ensure_cover(description, pdf_path, work_dir)
+    elif description.cover_image == workspace.COVER_IMAGE:
+        description.cover_image = None
     description.save(work_dir)
     print(f"Converting Markdown to EPUB: {description.title} ({description.authors})")
     output = epub.build_epub(work_dir, epub.default_epub_path(work_dir), description,
-                             split_level=split_level)
+                             split_level=split_level, join_paragraphs=clean)
     print(f"EPUB creation complete: {output}")
     print(f"To change metadata, edit {work_dir / 'description.json'} and rerun with --skip-md.")
     return output
@@ -78,7 +119,8 @@ def process_pdf(pdf_path: Path, args: argparse.Namespace, models: Optional[dict]
     else:
         convert_to_markdown(pdf_path, work_dir, models, args)
     if not args.skip_epub:
-        convert_to_epub(pdf_path, work_dir, args.split_level)
+        convert_to_epub(pdf_path, work_dir, args.split_level,
+                        language=args.language, cover=not args.no_cover, clean=not args.no_clean)
 
 
 def main(argv: Optional[list[str]] = None) -> int:
@@ -94,6 +136,7 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     models = None
     if not args.skip_md:
+        extraction.use_device(args.device)
         print(f"Using {extraction.describe_device()} for processing.")
         print("Loading marker models...")
         models = extraction.load_models()
