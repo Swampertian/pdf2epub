@@ -7,7 +7,24 @@ on:
     branches: [main]
 
 jobs:
-  lint:
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Check uv.lock
+        run: uv lock --check
+
+      - name: Check requirements.txt export
+        run: |
+          uv export --frozen --no-dev --no-hashes --no-emit-project --format requirements-txt -q -o "$RUNNER_TEMP/requirements.txt"
+          if ! diff -u <(grep -v '^#' requirements.txt) <(grep -v '^#' "$RUNNER_TEMP/requirements.txt"); then
+            echo "::error file=requirements.txt::Regenerate with: uv export --frozen --no-dev --no-hashes --no-emit-project --format requirements-txt -o requirements.txt"
+            exit 1
+          fi
+
+  tests:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -22,23 +39,14 @@ jobs:
           python-version: ${{ matrix.python-version }}
           enable-cache: true
 
-      # Unit tests and lint need neither marker nor torch, so only the dev
-      # group is installed. --locked fails if uv.lock is out of date.
       - name: Install dev dependencies
-        run: uv sync --locked --only-group dev
+        run: uv sync --frozen --only-group dev
 
       - name: Syntax check
         run: uv run --no-sync python -m compileall -q src/ bench/ tests/
 
-      # E9/F: syntax errors and definite bugs (undefined names, unused
-      # imports). Style rules are deliberately excluded.
       - name: Lint
         run: uv run --no-sync ruff check --select E9,F .
 
       - name: Unit tests
         run: uv run --no-sync python -m pytest -q tests
-
-      - name: requirements.txt matches uv.lock
-        run: |
-          uv export --frozen --no-dev --no-hashes --no-emit-project --format requirements-txt -q -o /tmp/requirements.txt
-          diff <(grep -v '^#' requirements.txt) <(grep -v '^#' /tmp/requirements.txt)
