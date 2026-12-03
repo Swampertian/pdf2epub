@@ -10,7 +10,7 @@ dependencies = [
     # marker imports six without declaring it as a dependency
     "six==1.17.0",
     "markdown==3.11.3",
-    "transformers==5.24.0",
+    "transformers==5.24.1",
     "latex2mathml==3.81.1",
     # imported directly by pdf2epub.html (also a marker dependency)
     "regex",
