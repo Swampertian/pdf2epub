@@ -2,7 +2,7 @@
 #    uv export --frozen --no-dev --no-hashes --no-emit-project --format requirements-txt -o requirements.txt
 annotated-types==0.8.0
     # via pydantic
-anthropic==0.46.0
+anthropic==2.15.0
     # via marker-pdf
 anyio==4.16.0
     # via
