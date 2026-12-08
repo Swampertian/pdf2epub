@@ -227,7 +227,7 @@ pypdfium2==4.30.0
     # via
     #   pdftext
     #   surya-ocr
-python-discovery==1.9.7
+python-discovery==1.9.10
     # via virtualenv
 python-dotenv==1.2.4
     # via
