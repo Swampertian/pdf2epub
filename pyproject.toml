@@ -7,14 +7,11 @@ license = "MIT"
 requires-python = ">=3.11"
 dependencies = [
     "marker-pdf==1.10.2",
-    # marker imports six without declaring it as a dependency
     "six==1.17.0",
     "transformers==4.57.6",
     "markdown==3.10.2",
     "latex2mathml==3.81.0",
-    # imported directly by pdf2epub.html (also a marker dependency)
     "regex",
-    # marker-pdf constrains Pillow<11.0.0
     "pillow<11.0.0",
 ]
 
