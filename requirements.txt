@@ -66,7 +66,7 @@ fsspec==2026.9.0
     #   torch
 ftfy==6.3.1
     # via marker-pdf
-google-auth==2.63.1
+google-auth==2.63.3
     # via google-genai
 google-genai==1.75.0
     # via marker-pdf
