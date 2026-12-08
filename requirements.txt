@@ -178,7 +178,7 @@ nvidia-nvtx==13.2.86 ; (platform_machine == 'aarch64' or platform_machine == 'x8
     # via cuda-toolkit
 openai==1.109.1
     # via marker-pdf
-opencv-python-headless==4.11.0.86
+opencv-python-headless==5.1.0.95
     # via surya-ocr
 packaging==26.4
     # via
