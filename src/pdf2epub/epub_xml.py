@@ -48,7 +48,7 @@ def container_xml() -> str:
     )
 
 
-def _element(doc, name: str, attributes: dict[str, str], text: Optional[str] = None):
+def element(doc, name: str, attributes: dict[str, str], text: Optional[str] = None):
     el = doc.createElement(name)
     for key, value in attributes.items():
         el.setAttribute(key, value)
@@ -58,6 +58,19 @@ def _element(doc, name: str, attributes: dict[str, str], text: Optional[str] = N
 
 
 _METADATA_IDS = {"dc:title": "title", "dc:creator": "creator", "dc:identifier": "pub-id"}
+
+
+def opf_metadata(doc, description: BookDescription, modified: Optional[datetime] = None):
+    """The <metadata> element: Dublin Core fields plus dcterms:modified."""
+    metadata = element(doc, "metadata", {"xmlns:dc": "http://purl.org/dc/elements/1.1/"})
+    for key, value in description.metadata.items():
+        if value:
+            ident = _METADATA_IDS.get(key)
+            metadata.appendChild(element(doc, key, {"id": ident} if ident else {}, value))
+    modified = modified or datetime.now(timezone.utc)
+    metadata.appendChild(element(
+        doc, "meta", {"property": "dcterms:modified"}, modified.strftime("%Y-%m-%dT%H:%M:%SZ")))
+    return metadata
 
 
 def package_opf(
@@ -71,31 +84,24 @@ def package_opf(
 ) -> str:
     """package.opf: metadata, manifest, spine and guide."""
     doc = minidom.Document()
-    package = _element(doc, "package", {
+    package = element(doc, "package", {
         "xmlns": "http://www.idpf.org/2007/opf",
         "version": "3.0",
         "xml:lang": description.language,
         "unique-identifier": "pub-id",
     })
 
-    metadata = _element(doc, "metadata", {"xmlns:dc": "http://purl.org/dc/elements/1.1/"})
-    for key, value in description.metadata.items():
-        if value:
-            ident = _METADATA_IDS.get(key)
-            metadata.appendChild(_element(doc, key, {"id": ident} if ident else {}, value))
-    modified = modified or datetime.now(timezone.utc)
-    metadata.appendChild(_element(
-        doc, "meta", {"property": "dcterms:modified"}, modified.strftime("%Y-%m-%dT%H:%M:%SZ")))
+    metadata = opf_metadata(doc, description, modified)
 
     manifest = doc.createElement("manifest")
-    manifest.appendChild(_element(doc, "item", {
+    manifest.appendChild(element(doc, "item", {
         "id": "toc", "properties": "nav", "href": "TOC.xhtml", "media-type": "application/xhtml+xml"}))
-    manifest.appendChild(_element(doc, "item", {
+    manifest.appendChild(element(doc, "item", {
         "id": "ncx", "href": "toc.ncx", "media-type": "application/x-dtbncx+xml"}))
-    manifest.appendChild(_element(doc, "item", {
+    manifest.appendChild(element(doc, "item", {
         "id": "titlepage", "href": "titlepage.xhtml", "media-type": "application/xhtml+xml"}))
     for i, href in enumerate(chapter_hrefs):
-        item = _element(doc, "item", {
+        item = element(doc, "item", {
             "id": f"s{i:05d}",
             "href": quote(href),
             "media-type": "application/xhtml+xml",
@@ -104,26 +110,26 @@ def package_opf(
             item.setAttribute("properties", "mathml")
         manifest.appendChild(item)
     for i, image in enumerate(image_files):
-        item = _element(doc, "item", {"id": f"image-{i:05d}", "href": f"images/{quote(image)}"})
+        item = element(doc, "item", {"id": f"image-{i:05d}", "href": f"images/{quote(image)}"})
         media_type = MEDIA_TYPES.get(Path(image).suffix.lower())
         if media_type:
             item.setAttribute("media-type", media_type)
         if image == description.cover_image:
             item.setAttribute("properties", "cover-image")
             # EPUB 2 readers look for <meta name="cover">
-            metadata.appendChild(_element(doc, "meta", {"name": "cover", "content": f"image-{i:05d}"}))
+            metadata.appendChild(element(doc, "meta", {"name": "cover", "content": f"image-{i:05d}"}))
         manifest.appendChild(item)
     for i, css in enumerate(css_files):
-        manifest.appendChild(_element(doc, "item", {
+        manifest.appendChild(element(doc, "item", {
             "id": f"css-{i:05d}", "href": f"css/{css}", "media-type": "text/css"}))
 
-    spine = _element(doc, "spine", {"toc": "ncx"})
-    spine.appendChild(_element(doc, "itemref", {"idref": "titlepage", "linear": "yes"}))
+    spine = element(doc, "spine", {"toc": "ncx"})
+    spine.appendChild(element(doc, "itemref", {"idref": "titlepage", "linear": "yes"}))
     for i in range(len(chapter_hrefs)):
-        spine.appendChild(_element(doc, "itemref", {"idref": f"s{i:05d}", "linear": "yes"}))
+        spine.appendChild(element(doc, "itemref", {"idref": f"s{i:05d}", "linear": "yes"}))
 
     guide = doc.createElement("guide")
-    guide.appendChild(_element(doc, "reference", {
+    guide.appendChild(element(doc, "reference", {
         "type": "cover", "title": "Cover image", "href": "titlepage.xhtml"}))
 
     for part in (metadata, manifest, spine, guide):

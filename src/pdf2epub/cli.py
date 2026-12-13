@@ -6,6 +6,9 @@ from pathlib import Path
 from typing import Optional
 
 from . import epub, extraction, sections, workspace
+from .comic import convert as comic_convert
+from .comic.devices import DEFAULT_DEVICE, DEVICES
+from .comic.image import ComicOptions
 from .language import detect_language
 from .metadata import BookDescription, identifier_for_pdf, metadata_from_pdf_info
 
@@ -39,6 +42,21 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
                         help="Keep paragraphs split at PDF page breaks as marker produced them")
     parser.add_argument("--no-cover", action="store_true",
                         help="Do not use the PDF's first page as the cover image")
+    comic = parser.add_argument_group(
+        "comic mode", "Page images in a fixed-layout EPUB instead of reflowable text (no marker, no GPU)")
+    comic.add_argument("--comic", action="store_true",
+                       help="Convert a comic/manga PDF: each page becomes one image sized for the e-reader")
+    comic.add_argument("--profile", choices=sorted(DEVICES), default=DEFAULT_DEVICE,
+                       help=f"Target screen (default: {DEFAULT_DEVICE})")
+    comic.add_argument("--direction", choices=("rtl", "ltr"), default="rtl",
+                       help="Reading direction (default: rtl, as in manga)")
+    comic.add_argument("--no-crop", action="store_true", help="Keep the blank margins of the pages")
+    comic.add_argument("--no-split-spreads", action="store_true",
+                       help="Keep double pages as one image instead of splitting them in two")
+    comic.add_argument("--color", action="store_true", help="Keep colors (default: grayscale for e-ink)")
+    comic.add_argument("--enhance", action="store_true",
+                       help="Denoise and upscale pages with Real-ESRGAN on the GPU (--device to choose; "
+                            "downloads a 17 MB model on first use)")
     return parser.parse_args(argv)
 
 
@@ -110,8 +128,25 @@ def convert_to_epub(pdf_path: Path, work_dir: Path, split_level: str = "auto", *
     return output
 
 
-def process_pdf(pdf_path: Path, args: argparse.Namespace, models: Optional[dict]) -> None:
+def comic_options(args: argparse.Namespace) -> ComicOptions:
+    return ComicOptions(device=DEVICES[args.profile], rtl=args.direction == "rtl",
+                        split_spreads=not args.no_split_spreads, crop=not args.no_crop, color=args.color)
+
+
+def convert_comic(pdf_path: Path, work_dir: Path, args: argparse.Namespace, enhancer=None) -> None:
+    page_count = extraction.pdf_page_count(pdf_path) if args.start_page else None
+    pages = extraction.page_range(args.start_page, args.max_pages, page_count)
+    if pages == []:
+        raise ValueError(f"--start-page {args.start_page} is past the last page ({page_count} pages)")
+    comic_convert.convert_comic(pdf_path, work_dir, comic_options(args), pages=pages,
+                                language=args.language, enhancer=enhancer)
+
+
+def process_pdf(pdf_path: Path, args: argparse.Namespace, models: Optional[dict], enhancer=None) -> None:
     work_dir = work_dir_for(pdf_path, args.output_path)
+    if args.comic:
+        convert_comic(pdf_path, work_dir, args, enhancer)
+        return
     if args.skip_md:
         if not work_dir.exists():
             raise FileNotFoundError(f"Markdown directory not found: {work_dir}")
@@ -135,17 +170,25 @@ def main(argv: Optional[list[str]] = None) -> int:
     print(f"Found {len(queue)} PDF files to process")
 
     models = None
-    if not args.skip_md:
+    if not args.skip_md and not args.comic:
         extraction.use_device(args.device)
         print(f"Using {extraction.describe_device()} for processing.")
         print("Loading marker models...")
         models = extraction.load_models()
 
+    enhancer = None
+    if args.comic and args.enhance:
+        from .comic.enhance import load_enhancer
+
+        print("Loading enhancement model...")
+        enhancer = load_enhancer(args.device)
+        print(f"Enhancing on {enhancer.device}.")
+
     failed = []
     for pdf_path in queue:
         print(f"\nProcessing: {pdf_path.name}")
         try:
-            process_pdf(pdf_path, args, models)
+            process_pdf(pdf_path, args, models, enhancer)
         except Exception as e:
             print(f"Error processing {pdf_path.name}: {e}", file=sys.stderr)
             failed.append(pdf_path.name)

@@ -167,9 +167,40 @@ Options:
   --language CODE          dc:language, e.g. pt-BR (overrides description.json)
   --no-cover               Do not use the PDF's first page as the cover
   --no-clean               Keep paragraphs split at PDF page breaks unrepaired
+  --comic                  Comic/manga mode (see below)
+  --profile NAME           Comic: target screen, e.g. kindle-paperwhite, kobo-libra
+  --direction rtl|ltr      Comic: reading direction (default: rtl)
+  --no-crop                Comic: keep the blank margins
+  --no-split-spreads       Comic: keep double pages as one image
+  --color                  Comic: keep colors (default: grayscale)
+  --enhance                Comic: denoise and upscale pages on the GPU (Real-ESRGAN)
 ```
 
 If `input_path` is omitted, all PDFs in `./input/` are processed.
+
+### Comic / manga mode
+
+`--comic` skips marker entirely (no models, no GPU, no OCR) and builds a
+fixed-layout EPUB: every PDF page is rendered with pypdfium2, its blank margins
+are cropped, its contrast is stretched, and it is fitted to the screen of the
+chosen `--profile` as one full-screen image (JPEG for shaded pages, PNG for
+line art). Double-page spreads are split in two, in reading order. The EPUB is
+read right to left by default; use `--direction ltr` for western comics.
+`--max-pages`, `--start-page` and `--language` also apply; the language
+defaults to `ja` (rtl) or `en` (ltr).
+
+```bash
+uv run pdf2epub manga.pdf --comic --profile kindle-oasis
+```
+
+`--enhance` adds a GPU pass with the Real-ESRGAN anime model (x4, BSD-3-Clause,
+downloaded once, 17 MB, into `~/.cache/pdf2epub`; set `PDF2EPUB_CACHE_DIR` to
+move it). It removes scan noise, JPEG artefacts and halftone grain and sharpens
+low-resolution scans before they are fitted to the screen. Scanned pages are
+rendered at their own resolution, never above it. On an RTX 3060 it takes about
+0.6 s and 2.3 GB of VRAM per page; it needs the `cu132` (or `cpu`, very slow)
+extra. Very small lettering (a few pixels tall in the scan) can come out
+distorted, so compare a few pages with and without it.
 
 ### Examples
 
