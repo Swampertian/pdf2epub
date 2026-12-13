@@ -199,7 +199,7 @@ openai==2.54.0
     # via
     #   marker-pdf
     #   surya-ocr
-opencv-python-headless==4.11.0.86
+opencv-python-headless==5.1.0.95
     # via
     #   indra-ocr
     #   surya-ocr
