@@ -258,7 +258,7 @@ def test_missing_cover_falls_back_to_text_titlepage():
 
 
 def test_convert_to_epub_identity_language_and_cover(tmp_path, monkeypatch):
-    from pdf2epub import cli, extraction
+    from pdf2epub import extraction, jobs
 
     pdf = tmp_path / "livro.pdf"
     pdf.write_bytes(b"%PDF-1.4 fake")
@@ -272,7 +272,7 @@ def test_convert_to_epub_identity_language_and_cover(tmp_path, monkeypatch):
     monkeypatch.setattr(extraction, "render_cover",
                         lambda path: renders.append(path) or Image.new("RGB", (10, 15)))
 
-    out = cli.convert_to_epub(pdf, work)
+    out = jobs.convert_to_epub(pdf, work)
     saved = json.loads((work / "description.json").read_text())
     assert saved["metadata"]["dc:language"] == "pt"
     assert saved["metadata"]["dc:identifier"].startswith("urn:uuid:")
@@ -282,12 +282,12 @@ def test_convert_to_epub_identity_language_and_cover(tmp_path, monkeypatch):
 
     # Rebuild from scratch: same identifier, cover reused, --language wins.
     (work / "description.json").unlink()
-    cli.convert_to_epub(pdf, work, language="pt-BR")
+    jobs.convert_to_epub(pdf, work, language="pt-BR")
     again = json.loads((work / "description.json").read_text())
     assert again["metadata"]["dc:identifier"] == saved["metadata"]["dc:identifier"]
     assert again["metadata"]["dc:language"] == "pt-BR" and renders == [pdf]
 
-    cli.convert_to_epub(pdf, work, cover=False)
+    jobs.convert_to_epub(pdf, work, cover=False)
     assert json.loads((work / "description.json").read_text())["cover_image"] is None
 
 
