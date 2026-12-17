@@ -27,7 +27,6 @@ _WORD = re.compile(r"[^\W\d_]+")
 
 
 def detect_language(text: str, max_chars: int = 200_000) -> Optional[str]:
-    """ISO 639-1 code of the most likely language, or None when unsure."""
     words = Counter(w.lower() for w in _WORD.findall(text[:max_chars]))
     scores = sorted(
         ((sum(words[w] for w in stopwords), lang) for lang, stopwords in STOPWORDS.items()),

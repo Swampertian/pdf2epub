@@ -25,8 +25,6 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 ENV PATH=/opt/venv/bin:$PATH
 
-# marker-pdf (surya) downloads its models on first run into MODEL_CACHE_DIR;
-# mount a volume at this path to cache them across container runs.
 ENV MODEL_CACHE_DIR=/models
 VOLUME /models
 
