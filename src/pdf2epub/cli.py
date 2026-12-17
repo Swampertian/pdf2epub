@@ -5,14 +5,15 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-from . import epub, extraction, sections, workspace
-from .comic import convert as comic_convert
+from . import extraction, jobs, sections, workspace
 from .comic.devices import DEFAULT_DEVICE, DEVICES
 from .comic.image import ComicOptions
-from .language import detect_language
-from .metadata import BookDescription, identifier_for_pdf, metadata_from_pdf_info
+from .model_registry import ModelRegistry
+from .progress import ProgressEvent, Stage
 
 log = logging.getLogger("pdf2epub")
+
+PAGES_REPORT_EVERY = 25
 
 
 def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
@@ -67,95 +68,60 @@ def default_input_dir() -> Path:
     return input_dir
 
 
-def work_dir_for(pdf_path: Path, output_path: Optional[Path]) -> Path:
-    return output_path / pdf_path.stem if output_path else workspace.default_output_dir(pdf_path)
-
-
-def convert_to_markdown(pdf_path: Path, work_dir: Path, models: dict, args: argparse.Namespace) -> None:
-    page_count = extraction.pdf_page_count(pdf_path) if args.start_page else None
-    pages = extraction.page_range(args.start_page, args.max_pages, page_count)
-    if pages == []:
-        raise ValueError(f"--start-page {args.start_page} is past the last page ({page_count} pages)")
-    config = extraction.marker_config(pages, force_ocr=args.force_ocr, extract_images=not args.no_images)
-    print("Converting PDF to Markdown...")
-    result = extraction.extract_pdf(pdf_path, models, config)
-    md_path = workspace.save_extraction(result, work_dir, pdf_path.stem)
-    workspace.close_images(result.images)
-    print(f"Markdown saved to: {md_path}")
-
-
-def metadata_from_pdf(pdf_path: Path, work_dir: Path) -> dict[str, str]:
-    """Dublin Core fields found in the PDF: document info, content hash, text language."""
-    metadata = metadata_from_pdf_info(extraction.read_pdf_info(pdf_path))
-    metadata["dc:identifier"] = identifier_for_pdf(workspace.file_sha256(pdf_path))
-    language = detect_language(workspace.read_markdown_text(work_dir))
-    if language:
-        metadata["dc:language"] = language
-    return metadata
-
-
-def ensure_cover(description: BookDescription, pdf_path: Path, work_dir: Path) -> None:
-    """Use images/cover.jpg, rendered from the PDF's first page, unless a cover is set."""
-    if description.cover_image:
-        return
-    if not workspace.cover_exists(work_dir):
-        workspace.save_cover(work_dir, extraction.render_cover(pdf_path))
-    description.cover_image = workspace.COVER_IMAGE
-
-
-def convert_to_epub(pdf_path: Path, work_dir: Path, split_level: str = "auto", *,
-                    language: Optional[str] = None, cover: bool = True, clean: bool = True) -> Path:
-    """Build the EPUB; metadata comes from description.json, then the PDF itself."""
-    if not workspace.markdown_files(work_dir):
-        raise ValueError(f"No markdown files found in: {work_dir}")
-    description = BookDescription.for_workspace(
-        work_dir,
-        pdf_metadata=metadata_from_pdf(pdf_path, work_dir),
-        fallback_title=pdf_path.stem,
-    )
-    if language:
-        description.metadata["dc:language"] = language
-    if cover:
-        ensure_cover(description, pdf_path, work_dir)
-    elif description.cover_image == workspace.COVER_IMAGE:
-        description.cover_image = None
-    description.save(work_dir)
-    print(f"Converting Markdown to EPUB: {description.title} ({description.authors})")
-    output = epub.build_epub(work_dir, epub.default_epub_path(work_dir), description,
-                             split_level=split_level, join_paragraphs=clean)
-    print(f"EPUB creation complete: {output}")
-    print(f"To change metadata, edit {work_dir / 'description.json'} and rerun with --skip-md.")
-    return output
-
-
 def comic_options(args: argparse.Namespace) -> ComicOptions:
     return ComicOptions(device=DEVICES[args.profile], rtl=args.direction == "rtl",
                         split_spreads=not args.no_split_spreads, crop=not args.no_crop, color=args.color)
 
 
-def convert_comic(pdf_path: Path, work_dir: Path, args: argparse.Namespace, enhancer=None) -> None:
-    page_count = extraction.pdf_page_count(pdf_path) if args.start_page else None
-    pages = extraction.page_range(args.start_page, args.max_pages, page_count)
-    if pages == []:
-        raise ValueError(f"--start-page {args.start_page} is past the last page ({page_count} pages)")
-    comic_convert.convert_comic(pdf_path, work_dir, comic_options(args), pages=pages,
-                                language=args.language, enhancer=enhancer)
-
-
-def process_pdf(pdf_path: Path, args: argparse.Namespace, models: Optional[dict], enhancer=None) -> None:
-    work_dir = work_dir_for(pdf_path, args.output_path)
+def conversion_settings(args: argparse.Namespace) -> jobs.ConversionSettings:
     if args.comic:
-        convert_comic(pdf_path, work_dir, args, enhancer)
+        return jobs.ComicSettings(layout=comic_options(args), enhance=args.enhance)
+    return jobs.TextSettings(
+        split_level=args.split_level, force_ocr=args.force_ocr, extract_images=not args.no_images,
+        cover=not args.no_cover, clean=not args.no_clean, skip_markdown=args.skip_md, skip_epub=args.skip_epub)
+
+
+def conversion_request(pdf_path: Path, args: argparse.Namespace) -> jobs.ConversionRequest:
+    return jobs.ConversionRequest(
+        pdf_path=pdf_path,
+        settings=conversion_settings(args),
+        output_root=args.output_path,
+        pages=jobs.PageSelection(args.start_page, args.max_pages),
+        language=args.language,
+    )
+
+
+def print_progress(event: ProgressEvent) -> None:
+    """Terminal progress: stage changes, and every PAGES_REPORT_EVERY comic pages."""
+    if event.stage is Stage.EXTRACTING:
+        print("Converting PDF to Markdown...")
+    elif event.stage is Stage.PACKAGING:
+        print("Building EPUB...")
+    elif event.stage is Stage.PAGES and event.current and (
+            event.current % PAGES_REPORT_EVERY == 0 or event.is_last):
+        print(f"  {event.current}/{event.total} pages processed")
+
+
+def preload_models(args: argparse.Namespace, models: ModelRegistry) -> None:
+    """Load the batch's models up front, so failures show before the first PDF."""
+    if args.comic and args.enhance:
+        print("Loading enhancement model...")
+        print(f"Enhancing on {models.enhancer().device}.")
+    elif not args.comic and not args.skip_md:
+        extraction.use_device(args.device)
+        print(f"Using {extraction.describe_device()} for processing.")
+        print("Loading marker models...")
+        models.marker_models()
+
+
+def process_pdf(pdf_path: Path, args: argparse.Namespace, models: ModelRegistry) -> None:
+    result = jobs.run_conversion(conversion_request(pdf_path, args), models, on_progress=print_progress)
+    if result.epub_path is None:
+        print(f"Markdown saved to: {result.work_dir}")
         return
-    if args.skip_md:
-        if not work_dir.exists():
-            raise FileNotFoundError(f"Markdown directory not found: {work_dir}")
-        print(f"Using existing markdown files from: {work_dir}")
-    else:
-        convert_to_markdown(pdf_path, work_dir, models, args)
-    if not args.skip_epub:
-        convert_to_epub(pdf_path, work_dir, args.split_level,
-                        language=args.language, cover=not args.no_cover, clean=not args.no_clean)
+    print(f"EPUB creation complete: {result.epub_path}")
+    if not args.comic:
+        print(f"To change metadata, edit {result.work_dir / 'description.json'} and rerun with --skip-md.")
 
 
 def main(argv: Optional[list[str]] = None) -> int:
@@ -169,26 +135,14 @@ def main(argv: Optional[list[str]] = None) -> int:
         return 1
     print(f"Found {len(queue)} PDF files to process")
 
-    models = None
-    if not args.skip_md and not args.comic:
-        extraction.use_device(args.device)
-        print(f"Using {extraction.describe_device()} for processing.")
-        print("Loading marker models...")
-        models = extraction.load_models()
-
-    enhancer = None
-    if args.comic and args.enhance:
-        from .comic.enhance import load_enhancer
-
-        print("Loading enhancement model...")
-        enhancer = load_enhancer(args.device)
-        print(f"Enhancing on {enhancer.device}.")
+    models = ModelRegistry(args.device)
+    preload_models(args, models)
 
     failed = []
     for pdf_path in queue:
         print(f"\nProcessing: {pdf_path.name}")
         try:
-            process_pdf(pdf_path, args, models, enhancer)
+            process_pdf(pdf_path, args, models)
         except Exception as e:
             print(f"Error processing {pdf_path.name}: {e}", file=sys.stderr)
             failed.append(pdf_path.name)

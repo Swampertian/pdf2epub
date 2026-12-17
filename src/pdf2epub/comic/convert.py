@@ -5,24 +5,33 @@ from typing import Optional
 
 from .. import epub, extraction, workspace
 from ..metadata import BookDescription, identifier_for_pdf, metadata_from_pdf_info
+from ..progress import CancelToken, ProgressCallback, ProgressEvent, Stage, ignore_progress
 from . import package
 from .image import ComicOptions, PageEnhancer, PageImage, process_page
 from .render import render_pages
 
 log = logging.getLogger(__name__)
 
-PROGRESS_EVERY = 25
-
 
 def process_pdf_pages(pdf_path: Path, pages: Optional[list[int]], options: ComicOptions,
-                      enhancer: Optional[PageEnhancer] = None) -> list[PageImage]:
-    """Render and process the requested pages; only the encoded images are kept in memory."""
+                      enhancer: Optional[PageEnhancer] = None, *,
+                      on_progress: ProgressCallback = ignore_progress,
+                      cancel: Optional[CancelToken] = None) -> list[PageImage]:
+    """
+    Render and process the requested pages; only the encoded images are kept in memory.
+
+    Reports one Stage.PAGES event per PDF page and stops between pages once
+    cancel is set.
+    """
+    total = len(pages) if pages is not None else extraction.pdf_page_count(pdf_path)
+    on_progress(ProgressEvent(Stage.PAGES, 0, total))
     results: list[PageImage] = []
     rendered = render_pages(pdf_path, pages, options.device, split_spreads=options.split_spreads)
-    for count, page in enumerate(rendered, 1):
+    for done, page in enumerate(rendered, 1):
+        if cancel is not None:
+            cancel.check()
         results.extend(process_page(page, options, enhancer))
-        if count % PROGRESS_EVERY == 0:
-            print(f"  {count} pages processed")
+        on_progress(ProgressEvent(Stage.PAGES, done, total))
     return results
 
 
@@ -40,15 +49,20 @@ def comic_description(pdf_path: Path, work_dir: Path, language: Optional[str], r
 
 def convert_comic(pdf_path: Path, work_dir: Path, options: ComicOptions, *,
                   pages: Optional[list[int]] = None, language: Optional[str] = None,
-                  enhancer: Optional[PageEnhancer] = None) -> Path:
+                  enhancer: Optional[PageEnhancer] = None,
+                  on_progress: ProgressCallback = ignore_progress,
+                  cancel: Optional[CancelToken] = None) -> Path:
     """Build <work_dir>/<name>.epub with one screen-sized image per page."""
     work_dir.mkdir(parents=True, exist_ok=True)
-    print(f"Rendering pages for {options.device.name} ({options.device.width}x{options.device.height})...")
-    page_images = process_pdf_pages(pdf_path, pages, options, enhancer)
+    log.info("Rendering pages for %s (%dx%d)", options.device.name, options.device.width, options.device.height)
+    page_images = process_pdf_pages(pdf_path, pages, options, enhancer, on_progress=on_progress, cancel=cancel)
+    if cancel is not None:
+        cancel.check()
+    on_progress(ProgressEvent(Stage.PACKAGING))
     description = comic_description(pdf_path, work_dir, language, options.rtl)
     description.save(work_dir)
     entries = package.assemble_comic_epub(description, page_images, options.device, rtl=options.rtl)
     output = epub.default_epub_path(work_dir)
     epub.write_epub(entries, output)
-    print(f"EPUB creation complete: {output} ({len(page_images)} pages)")
+    log.info("EPUB creation complete: %s (%d pages)", output, len(page_images))
     return output
