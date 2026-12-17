@@ -195,7 +195,7 @@ nvidia-nvtx==13.2.86 ; (platform_machine == 'aarch64' or platform_machine == 'x8
     # via cuda-toolkit
 onnxruntime==1.32.0
     # via indra-ocr
-openai==2.54.0
+openai==3.69.0
     # via
     #   marker-pdf
     #   surya-ocr
