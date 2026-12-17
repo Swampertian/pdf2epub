@@ -4,6 +4,16 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # marker-pdf 2.x moved OCR, layout and tables to a VLM behind a vLLM
+      # (Docker) server; we stay on 1.10.x with in-process Surya models.
+      - dependency-name: marker-pdf
+        update-types: ["version-update:semver-major"]
+      # Held back by marker-pdf 1.10 (transformers<5, pypdfium2==4.30 via pdftext).
+      - dependency-name: transformers
+        update-types: ["version-update:semver-major"]
+      - dependency-name: pypdfium2
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /

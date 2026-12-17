@@ -38,8 +38,18 @@ def scan_scale(page_width: float, page_height: float,
 def _page_images(page) -> list[tuple[tuple[float, float, float, float], tuple[int, int]]]:
     import pypdfium2.raw as pdfium_c
 
-    return [(obj.get_bounds(), obj.get_px_size())
-            for obj in page.get_objects(filter=(pdfium_c.FPDF_PAGEOBJ_IMAGE,))]
+    return [_image_geometry(obj) for obj in page.get_objects(filter=(pdfium_c.FPDF_PAGEOBJ_IMAGE,))]
+
+
+def _image_geometry(image) -> tuple[tuple[float, float, float, float], tuple[int, int]]:
+    """(bounds in points, pixel size) of a PdfImage.
+
+    pypdfium2 4.x (pinned by marker-pdf 1.10) names these get_pos/get_size;
+    5.x renamed them get_bounds/get_px_size.
+    """
+    if hasattr(image, "get_bounds"):
+        return image.get_bounds(), image.get_px_size()
+    return image.get_pos(), image.get_size()
 
 
 def render_pages(pdf_path: Path, pages: Optional[list[int]], device: Device, *,
