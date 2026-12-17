@@ -27,6 +27,7 @@ cu132 = ["torch==2.15.0"]
 
 [project.scripts]
 pdf2epub = "pdf2epub.cli:main"
+pdf2epub-worker = "pdf2epub.worker.server:main"
 
 [dependency-groups]
 # Unit tests and lint need neither marker nor torch: `uv sync --only-group dev`.
