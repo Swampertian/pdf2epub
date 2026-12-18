@@ -154,7 +154,7 @@ def assemble_epub(
 
 def write_epub(entries: list[tuple[str, bytes]], output_path: Path) -> None:
     """Write entries to a ZIP; mimetype stored uncompressed, the rest deflated."""
-    with zipfile.ZipFile(output_path, "w") as archive:
+    with workspace.atomic_output(output_path) as stream, zipfile.ZipFile(stream, "w") as archive:
         for name, data in entries:
             compression = zipfile.ZIP_STORED if name == "mimetype" else zipfile.ZIP_DEFLATED
             archive.writestr(name, data, compression)
@@ -168,21 +168,22 @@ def load_inputs(
     """Read chapters, images and stylesheets from the workspace."""
     chapter_markdown = dict(chapter_markdown or {})
     for chapter in description.unique_chapters():
+        path = workspace.member_path(work_dir, chapter.markdown)
         if chapter.markdown not in chapter_markdown:
-            chapter_markdown[chapter.markdown] = (work_dir / chapter.markdown).read_text(encoding="utf-8")
-    image_dir = work_dir / workspace.IMAGES_DIR
+            chapter_markdown[chapter.markdown] = path.read_text(encoding="utf-8")
+    image_dir = workspace.member_path(work_dir, workspace.IMAGES_DIR)
     images = {name: (image_dir / name).read_bytes() for name in workspace.image_files(work_dir)}
-    css_dir = work_dir / workspace.CSS_DIR
+    css_dir = workspace.member_path(work_dir, workspace.CSS_DIR)
     stylesheets = {}
     for css in description.css_files():
-        data = workspace.read_bytes_if_exists(css_dir / css)
+        data = workspace.read_bytes_if_exists(workspace.member_path(css_dir, css))
         if data is not None:
             stylesheets[css] = data
     return EpubInputs(description, chapter_markdown, images, stylesheets)
 
 
 def _load_toc_hints(work_dir: Path, markdown: str) -> set[tuple[str, int]]:
-    path = work_dir / f"{Path(markdown).stem}_metadata.json"
+    path = workspace.member_path(work_dir, f"{Path(markdown).stem}_metadata.json")
     try:
         metadata = json.loads(path.read_text(encoding="utf-8"))
     except FileNotFoundError:
@@ -219,4 +220,4 @@ def build_epub(
 
 def default_epub_path(work_dir: Path) -> Path:
     """Upstream behaviour: <work_dir>/<work_dir name>.epub."""
-    return work_dir / f"{work_dir.name}.epub"
+    return workspace.member_path(work_dir, f"{work_dir.name}.epub")

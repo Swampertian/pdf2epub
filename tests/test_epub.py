@@ -7,6 +7,7 @@ from urllib.parse import unquote
 from xml.dom import minidom
 from xml.etree import ElementTree as ET
 
+import pytest
 from PIL import Image
 
 from pdf2epub import epub
@@ -74,6 +75,47 @@ def test_missing_stylesheet_gets_default(tmp_path):
     z = build(tmp_path)
     assert z.read("OPS/css/style.css") == epub.DEFAULT_CSS_CONTENT
     assert z.read("OPS/css/extra.css") == b"p{}"
+
+
+@pytest.mark.parametrize("field", ["chapter", "css"])
+@pytest.mark.parametrize("kind", ["absolute", "parent", "symlink"])
+def test_workspace_rejects_external_paths_in_description(tmp_path, field, kind):
+    work = tmp_path / "book"
+    work.mkdir()
+    (work / "css").mkdir()
+    (work / "chapter.md").write_text("# Chapter", encoding="utf-8")
+    directory = work if field == "chapter" else work / "css"
+    outside = directory.parent / "external"
+    name = {"absolute": str(outside), "parent": "../external", "symlink": "link"}[kind]
+    if kind == "symlink":
+        try:
+            (directory / name).symlink_to(outside)
+        except OSError:
+            pytest.skip("Symbolic links are unavailable")
+    settings = {
+        "chapters": [{"markdown": name if field == "chapter" else "chapter.md"}],
+        "default_css": [name] if field == "css" else [],
+    }
+    (work / "description.json").write_text(json.dumps(settings), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="workspace path|outside its directory"):
+        epub.build_epub(work, work / "book.epub", BookDescription.load(work))
+    assert not (work / "book.epub").exists()
+
+
+def test_failed_epub_write_preserves_existing_output(tmp_path, monkeypatch):
+    output = tmp_path / "book.epub"
+    epub.write_epub([("mimetype", epub.MIMETYPE)], output)
+    original = output.read_bytes()
+
+    def fail_write(*args, **kwargs):
+        raise OSError("Write failed")
+
+    monkeypatch.setattr(zipfile.ZipFile, "writestr", fail_write)
+    with pytest.raises(OSError, match="Write failed"):
+        epub.write_epub([("mimetype", epub.MIMETYPE)], output)
+    assert output.read_bytes() == original
+    assert list(tmp_path.iterdir()) == [output]
 
 
 def test_none_matches_pre_split_entries_byte_for_byte(monkeypatch):

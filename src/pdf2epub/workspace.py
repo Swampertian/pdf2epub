@@ -6,8 +6,11 @@ import hashlib
 import io
 import json
 import logging
-from pathlib import Path
-from typing import Any
+import tempfile
+from collections.abc import Iterator
+from contextlib import contextmanager
+from pathlib import Path, PureWindowsPath
+from typing import Any, BinaryIO
 
 from PIL import Image
 
@@ -30,6 +33,32 @@ class InputError(Exception):
 def default_output_dir(pdf_path: Path) -> Path:
     """Directory named after the PDF, next to it."""
     return pdf_path.parent / pdf_path.stem
+
+
+def member_path(directory: Path, name: str) -> Path:
+    """Resolve a workspace-relative reference without allowing it to escape."""
+    relative = Path(name)
+    windows = PureWindowsPath(name)
+    if (not relative.parts or relative.is_absolute() or windows.anchor
+            or ".." in relative.parts or "\\" in name or ":" in name):
+        raise ValueError(f"Invalid workspace path: {name!r}")
+    path = directory / relative
+    if not path.resolve().is_relative_to(directory.resolve()):
+        raise ValueError(f"Workspace path points outside its directory: {name!r}")
+    return path
+
+
+@contextmanager
+def atomic_output(path: Path) -> Iterator[BinaryIO]:
+    """Publish a complete file in one operation, keeping the old file on error."""
+    stream = tempfile.NamedTemporaryFile(dir=path.parent, delete=False)
+    temporary_path = Path(stream.name)
+    try:
+        with stream:
+            yield stream
+        temporary_path.replace(path)
+    finally:
+        temporary_path.unlink(missing_ok=True)
 
 
 def find_pdfs(input_path: Path) -> list[Path]:
@@ -67,7 +96,7 @@ def save_images(images: dict[str, Any], image_dir: Path) -> int:
         if not image_data:
             continue
         try:
-            _to_pil(image_data).save(image_dir / filename)
+            _to_pil(image_data).save(member_path(image_dir, filename))
             saved += 1
         except Exception as e:
             log.warning("Could not save image %s: %s", filename, e)
@@ -77,11 +106,12 @@ def save_images(images: dict[str, Any], image_dir: Path) -> int:
 def save_extraction(extraction: Extraction, work_dir: Path, stem: str) -> Path:
     """Write markdown, metadata JSON and images. Returns the markdown path."""
     work_dir.mkdir(parents=True, exist_ok=True)
-    md_path = work_dir / f"{stem}.md"
-    md_path.write_text(extraction.markdown, encoding="utf-8")
-    meta_path = work_dir / f"{stem}_metadata.json"
+    md_path = member_path(work_dir, f"{stem}.md")
+    meta_path = member_path(work_dir, f"{stem}_metadata.json")
     meta_path.write_text(json.dumps(extraction.metadata, indent=2), encoding="utf-8")
-    count = save_images(extraction.images, work_dir / IMAGES_DIR)
+    count = save_images(extraction.images, member_path(work_dir, IMAGES_DIR))
+    with atomic_output(md_path) as stream:
+        stream.write(extraction.markdown.encode("utf-8"))
     log.info("Saved %s, %s and %d images", md_path.name, meta_path.name, count)
     return md_path
 
@@ -96,17 +126,17 @@ def close_images(images: dict[str, Any]) -> None:
 
 def markdown_files(work_dir: Path) -> list[str]:
     """Sorted markdown filenames in the workspace."""
-    return sorted(p.name for p in work_dir.glob("*.md"))
+    return sorted(p.name for p in work_dir.glob("*.md") if member_path(work_dir, p.name).is_file())
 
 
 def image_files(work_dir: Path) -> list[str]:
     """Sorted image filenames in images/ with a supported extension."""
-    image_dir = work_dir / IMAGES_DIR
+    image_dir = member_path(work_dir, IMAGES_DIR)
     if not image_dir.is_dir():
         return []
     return sorted(
         p.name for p in image_dir.iterdir()
-        if p.is_file() and p.name.split(".")[-1] in IMAGE_EXTENSIONS
+        if p.name.split(".")[-1] in IMAGE_EXTENSIONS and member_path(image_dir, p.name).is_file()
     )
 
 
@@ -119,14 +149,14 @@ def file_sha256(path: Path) -> str:
 
 
 def cover_exists(work_dir: Path) -> bool:
-    return (work_dir / IMAGES_DIR / COVER_IMAGE).is_file()
+    return member_path(work_dir, f"{IMAGES_DIR}/{COVER_IMAGE}").is_file()
 
 
 def save_cover(work_dir: Path, image: Image.Image) -> str:
     """Write the cover into images/ and return its filename there."""
-    image_dir = work_dir / IMAGES_DIR
+    image_dir = member_path(work_dir, IMAGES_DIR)
     image_dir.mkdir(parents=True, exist_ok=True)
-    image.save(image_dir / COVER_IMAGE, "JPEG", quality=COVER_JPEG_QUALITY, optimize=True)
+    image.save(member_path(image_dir, COVER_IMAGE), "JPEG", quality=COVER_JPEG_QUALITY, optimize=True)
     return COVER_IMAGE
 
 
@@ -140,11 +170,12 @@ def read_bytes_if_exists(path: Path) -> bytes | None:
 
 
 def load_description_json(work_dir: Path) -> dict:
-    path = work_dir / DESCRIPTION_FILE
+    path = member_path(work_dir, DESCRIPTION_FILE)
     if not path.is_file():
         return {}
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 def save_description_json(work_dir: Path, data: dict) -> None:
-    (work_dir / DESCRIPTION_FILE).write_text(json.dumps(data, indent=2), encoding="utf-8")
+    with atomic_output(member_path(work_dir, DESCRIPTION_FILE)) as stream:
+        stream.write(json.dumps(data, indent=2).encode("utf-8"))
