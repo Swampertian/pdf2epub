@@ -15,7 +15,7 @@ class Stage(StrEnum):
     """Steps of a conversion, in the order they usually happen."""
 
     LOADING_MODELS = "loading_models"
-    EXTRACTING = "extracting"       # marker: one call, no page-level progress
+    EXTRACTING = "extracting"       # marker: one call; detail names its current step
     SAVING = "saving"
     PAGES = "pages"                 # comic: render, enhance and encode, per page
     PACKAGING = "packaging"
@@ -26,6 +26,7 @@ class ProgressEvent:
     stage: Stage
     current: int = 0
     total: int | None = None        # None: the stage has no known length
+    detail: str | None = None       # step inside the stage, e.g. marker's "Recognizing Text"
 
     @property
     def is_last(self) -> bool:

@@ -54,7 +54,7 @@ class ProgressThrottle:
     """
     Limits job/progress messages to one per interval per job.
 
-    Stage changes and the last unit of a stage always pass, so the UI never
+    Stage or step changes and the last unit of a stage always pass, so the UI never
     misses where a job is. Thread-safe; `clock` is injectable for tests.
     """
 
@@ -69,7 +69,8 @@ class ProgressThrottle:
         now = self._clock()
         with self._lock:
             previous = self._last_sent.get(job_id)
-            due = (previous is None or previous[0].stage != event.stage or event.is_last
+            due = (previous is None or previous[0].stage != event.stage
+                   or previous[0].detail != event.detail or event.is_last
                    or now - previous[1] >= self._interval)
             if due:
                 self._last_sent[job_id] = (event, now)

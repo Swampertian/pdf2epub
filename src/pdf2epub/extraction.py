@@ -6,6 +6,8 @@ from typing import Any, Optional
 
 from PIL import Image
 
+from . import marker_progress
+
 
 @dataclass
 class Extraction:
@@ -49,6 +51,7 @@ def load_models() -> dict:
     """
     from marker.models import create_model_dict
 
+    marker_progress.install()
     return create_model_dict()
 
 
@@ -75,8 +78,15 @@ def page_range(start_page: Optional[int], max_pages: Optional[int],
 
 def marker_config(pages: Optional[list[int]] = None, *, force_ocr: bool = False,
                   extract_images: bool = True) -> dict[str, Any]:
-    """PdfConverter config with only the options that differ from marker's defaults."""
-    config: dict[str, Any] = {}
+    """
+    PdfConverter config with only the options that differ from marker's defaults.
+
+    pdftext_workers=1 reads the text layer in this process. marker's default
+    forks a pool of 4 on documents of 20 or more pages; forked from the
+    worker's job thread those children deadlock, and each extra process
+    holds hundreds of MB.
+    """
+    config: dict[str, Any] = {"pdftext_workers": 1}
     if pages is not None:
         config["page_range"] = pages
     if force_ocr:
@@ -128,6 +138,7 @@ def extract_pdf(pdf_path: Path, models: dict, config: Optional[dict[str, Any]] =
 
     config = dict(config or {})
     converter = PdfConverter(config=config, artifact_dict=models)
+    marker_progress.install()  # after PdfConverter loaded its builders and processors
     rendered = converter(str(pdf_path))
     return Extraction(
         markdown=rendered.markdown,

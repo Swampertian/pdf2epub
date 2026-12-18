@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
 
-from . import epub, extraction, workspace
+from . import epub, extraction, marker_progress, workspace
 from .comic import convert as comic_convert
 from .comic.image import ComicOptions, PageEnhancer
 from .language import detect_language
@@ -125,10 +125,11 @@ def _run_text(request: ConversionRequest, settings: TextSettings, models: ModelP
     else:
         pages = select_pages(request.pdf_path, request.pages)
         on_progress(ProgressEvent(Stage.LOADING_MODELS))
-        marker_models = models.marker_models()
+        with marker_progress.observe(Stage.LOADING_MODELS, on_progress, cancel):
+            marker_models = models.marker_models()
         cancel.check()
         work_dir = workspace.reserve_directory(request.work_dir, request.pdf_path)
-        convert_to_markdown(request.pdf_path, work_dir, marker_models, pages, settings, on_progress)
+        convert_to_markdown(request.pdf_path, work_dir, marker_models, pages, settings, on_progress, cancel)
     if settings.skip_epub:
         return ConversionResult(work_dir, None)
     cancel.check()
@@ -140,12 +141,18 @@ def _run_text(request: ConversionRequest, settings: TextSettings, models: ModelP
 
 def convert_to_markdown(pdf_path: Path, work_dir: Path, marker_models: dict[str, Any],
                         pages: list[int] | None, settings: TextSettings,
-                        on_progress: ProgressCallback = ignore_progress) -> Path:
-    """Run marker and save its markdown, metadata and images. Returns the markdown path."""
+                        on_progress: ProgressCallback = ignore_progress,
+                        cancel: CancelToken | None = None) -> Path:
+    """
+    Run marker and save its markdown, metadata and images. Returns the markdown path.
+
+    marker's batches report as EXTRACTING progress and are where cancel stops it.
+    """
     config = extraction.marker_config(pages, force_ocr=settings.force_ocr,
                                       extract_images=settings.extract_images)
     on_progress(ProgressEvent(Stage.EXTRACTING))
-    result = extraction.extract_pdf(pdf_path, marker_models, config)
+    with marker_progress.observe(Stage.EXTRACTING, on_progress, cancel or CancelToken()):
+        result = extraction.extract_pdf(pdf_path, marker_models, config)
     on_progress(ProgressEvent(Stage.SAVING))
     try:
         return workspace.save_extraction(result, work_dir, pdf_path.stem)
