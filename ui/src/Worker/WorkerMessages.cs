@@ -18,7 +18,7 @@ public sealed record CancelRequest(string JobId);
 public sealed record CancelReply(string JobId, string State);
 
 public sealed record JobStarted(string JobId);
-public sealed record JobProgress(string JobId, string Stage, int? Current, int? Total);
+public sealed record JobProgress(string JobId, string Stage, int? Current, int? Total, string? Detail = null);
 public sealed record JobFinished(string JobId, string WorkDir, string? EpubPath);
 public sealed record JobFailed(string JobId, WorkerError Error);
 public sealed record JobCancelled(string JobId);

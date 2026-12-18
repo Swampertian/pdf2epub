@@ -161,15 +161,59 @@ public sealed class WorkerProcess : IAsyncDisposable
         throw new DirectoryNotFoundException("Could not find the pdf2epub repository root.");
     }
 
-    private async Task StopAsync()
+    /// <summary>
+    /// Kills the worker without waiting for its job, for a job that ignores cancellation.
+    /// The next <see cref="ConnectAsync"/> starts a fresh one.
+    /// </summary>
+    public async Task TerminateAsync()
     {
-        using var process = _process;
-        using var client = _client;
+        await _lifecycle.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            var (process, client) = Detach();
+            using (process)
+            using (client)
+            {
+                if (process is not null)
+                    await KillAsync(process).ConfigureAwait(false);
+            }
+        }
+        finally
+        {
+            _lifecycle.Release();
+        }
+    }
+
+    private (Process? Process, WorkerClient? Client) Detach()
+    {
+        var detached = (_process, _client);
         _process = null;
         _client = null;
         _info = null;
         _device = null;
         _fallback = null;
+        return detached;
+    }
+
+    private static async Task KillAsync(Process process)
+    {
+        try
+        {
+            if (!process.HasExited)
+                process.Kill(entireProcessTree: true);
+        }
+        catch (InvalidOperationException) when (process.HasExited)
+        {
+            // It exited between HasExited and Kill.
+        }
+        await process.WaitForExitAsync().ConfigureAwait(false);
+    }
+
+    private async Task StopAsync()
+    {
+        var (detachedProcess, detachedClient) = Detach();
+        using var process = detachedProcess;
+        using var client = detachedClient;
 
         if (process is null || process.HasExited)
             return;
@@ -185,16 +229,7 @@ public sealed class WorkerProcess : IAsyncDisposable
         catch (Exception error)
         {
             Trace.TraceWarning($"Worker shutdown: {error.Message}");
-            try
-            {
-                if (!process.HasExited)
-                    process.Kill(entireProcessTree: true);
-            }
-            catch (InvalidOperationException) when (process.HasExited)
-            {
-                // It exited between HasExited and Kill.
-            }
-            await process.WaitForExitAsync().ConfigureAwait(false);
+            await KillAsync(process).ConfigureAwait(false);
         }
     }
 

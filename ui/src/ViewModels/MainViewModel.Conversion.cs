@@ -15,9 +15,15 @@ namespace Epubmaxxing.ViewModels;
 
 public partial class MainViewModel
 {
+    /// <summary>How long a job may take to honour cancel before the worker is killed.</summary>
+    private static readonly TimeSpan CancelGracePeriod = TimeSpan.FromSeconds(10);
+
     private readonly WorkerProcess _worker;
+    private readonly Stopwatch _fileClock = new();
+    private DispatcherTimer? _elapsedTimer;
     private WorkerClient? _client;
     private string? _activeJobId;
+    private Task? _activeJobCompletion;
     private bool _cancelRequested;
 
     [ObservableProperty]
@@ -53,6 +59,10 @@ public partial class MainViewModel
 
     [ObservableProperty]
     private bool _isProgressIndeterminate;
+
+    /// <summary>Time spent on the current PDF, so a long step never looks frozen.</summary>
+    [ObservableProperty]
+    private string? _elapsedText;
 
     public string[] Devices => !_worker.IsPackaged ? ["Automatic", "CPU", "CUDA", "MPS"]
         : _worker.OffersCuda ? ["Automatic", "CPU", "CUDA"] : ["Automatic", "CPU"];
@@ -145,6 +155,7 @@ public partial class MainViewModel
         IsProgressIndeterminate = true;
         _cancelRequested = false;
         ConversionStatus = "Preparing conversion…";
+        StartElapsedClock();
         try
         {
             if (await ConnectWorkerAsync() is not { } connection)
@@ -188,10 +199,48 @@ public partial class MainViewModel
         }
         finally
         {
+            StopElapsedClock();
             IsProgressIndeterminate = false;
             IsConverting = false;
         }
     }
+
+    private void StartElapsedClock()
+    {
+        _fileClock.Restart();
+        ElapsedText = FormatElapsed(TimeSpan.Zero);
+        _elapsedTimer ??= new DispatcherTimer(TimeSpan.FromSeconds(1), DispatcherPriority.Background,
+            (_, _) => ElapsedText = FormatElapsed(_fileClock.Elapsed));
+        _elapsedTimer.Start();
+    }
+
+    private void StopElapsedClock()
+    {
+        _elapsedTimer?.Stop();
+        _fileClock.Reset();
+        ElapsedText = null;
+    }
+
+    public static string FormatElapsed(TimeSpan elapsed) =>
+        elapsed.ToString(elapsed.TotalHours >= 1 ? @"h\:mm\:ss" : @"m\:ss");
+
+    /// <summary>Status line for a progress notification, such as "book.pdf · Recognizing Text 12/40".</summary>
+    public static string DescribeProgress(string fileName, JobProgress progress)
+    {
+        var step = progress.Detail ?? StageLabel(progress.Stage);
+        var count = progress.Total is > 0 ? $" {progress.Current ?? 0}/{progress.Total}" : "";
+        return $"{fileName} · {step}{count}";
+    }
+
+    private static string StageLabel(string stage) => stage switch
+    {
+        "loading_models" => "Loading models",
+        "extracting" => "Reading PDF",
+        "saving" => "Saving Markdown and images",
+        "pages" => "Processing pages",
+        "packaging" => "Building EPUB",
+        _ => stage.Replace('_', ' '),
+    };
 
     private static string Summary(int converted, IReadOnlyList<string> failures)
     {
@@ -235,7 +284,7 @@ public partial class MainViewModel
             int? percent = progress is { Current: int current, Total: > 0 }
                 ? (int)Math.Clamp(100.0 * current / progress.Total.Value, 0, 100)
                 : null;
-            UpdateStatus($"{file.FileName} · {progress.Stage.Replace('_', ' ')}", percent);
+            UpdateStatus(DescribeProgress(file.FileName, progress), percent);
         }
         void OnFinished(JobFinished job)
         {
@@ -262,6 +311,8 @@ public partial class MainViewModel
         {
             IsProgressIndeterminate = true;
             ConversionStatus = $"Submitting {file.FileName}…";
+            _fileClock.Restart();
+            ElapsedText = FormatElapsed(TimeSpan.Zero);
             ConvertReply reply;
             try
             {
@@ -275,10 +326,16 @@ public partial class MainViewModel
             }
             jobId = reply.JobId;
             _activeJobId = reply.JobId;
+            _activeJobCompletion = finished.Task;
             CancelConversionCommand.NotifyCanExecuteChanged();
 
             if (await Task.WhenAny(finished.Task, client.Completion) == client.Completion && !finished.Task.IsCompleted)
-                throw new IOException("The worker disconnected before reporting the result.");
+            {
+                // A worker killed because it ignored cancel ends the job as cancelled.
+                if (!_cancelRequested)
+                    throw new IOException("The worker disconnected before reporting the result.");
+                finished.TrySetResult((JobResult.Cancelled, $"Cancelled: {file.FileName}"));
+            }
 
             var result = await finished.Task;
             ConversionStatus = result.Status;
@@ -288,6 +345,7 @@ public partial class MainViewModel
         {
             showProgress = false;
             _activeJobId = null;
+            _activeJobCompletion = null;
             CancelConversionCommand.NotifyCanExecuteChanged();
             client.JobStarted -= OnStarted;
             client.JobProgress -= OnProgress;
@@ -300,7 +358,7 @@ public partial class MainViewModel
     [RelayCommand(CanExecute = nameof(CanCancelConversion))]
     private async Task CancelConversionAsync()
     {
-        if (_activeJobId is not { } jobId || _client is not { } client)
+        if (_activeJobId is not { } jobId || _client is not { } client || _activeJobCompletion is not { } job)
             return;
 
         _cancelRequested = true;
@@ -308,16 +366,28 @@ public partial class MainViewModel
         ConversionStatus = "Cancelling…";
         try
         {
-            await client.CancelAsync(new CancelRequest(jobId));
+            await client.CancelAsync(new CancelRequest(jobId)).WaitAsync(CancelGracePeriod);
+        }
+        catch (TimeoutException)
+        {
+            // No reply: the worker is stuck, so the grace period below ends it.
         }
         catch (Exception error)
         {
-            if (_activeJobId == jobId)
+            if (ReferenceEquals(_activeJobCompletion, job))
             {
                 _cancelRequested = false;
                 ConversionStatus = $"Could not cancel: {error.Message}";
                 CancelConversionCommand.NotifyCanExecuteChanged();
             }
+            return;
+        }
+
+        // The worker stops a job between batches; one that never gets there is killed.
+        if (await Task.WhenAny(job, Task.Delay(CancelGracePeriod)) != job)
+        {
+            ConversionStatus = "The worker did not stop; restarting it…";
+            await _worker.TerminateAsync();
         }
     }
 
