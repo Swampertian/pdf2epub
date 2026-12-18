@@ -23,6 +23,13 @@ def test_code_blocks_are_untouched():
     assert convert_math_to_mathml(html) == html
 
 
+def test_math_preserves_dollar_signs_in_link_attributes():
+    link = '<a href="https://example.org/$File/paper.pdf">Paper</a>'
+    result = convert_math_to_mathml(f"<p>{link} and $x$</p>")
+    assert link in result
+    assert result.count("<math") == 1
+
+
 def test_image_refs_case_insensitive_and_missing():
     md = "![A](sub/FIG_1.PNG) ![B](missing.png)"
     refs = rewrite_image_refs(md, ["Fig_1.png"])

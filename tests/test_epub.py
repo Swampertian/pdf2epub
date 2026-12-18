@@ -159,6 +159,30 @@ def split_book(markdown):
     return entries, xml
 
 
+@pytest.mark.parametrize("mode", ["auto", "none"])
+def test_malformed_marker_html_is_repaired_before_packaging(mode):
+    inputs = sample_inputs()
+    inputs.chapter_markdown["one.md"] = """# First
+
+The element <p>Sharks</p> matches, but <p>Whales</p> does not.
+
+The example uses TreeMap<Integer, Integer> and <sup>1</sup></sup>.
+
+# Second
+
+The rest of the book.
+"""
+    chapters = [ET.fromstring(data) for name, data in epub.assemble_epub(inputs, MODIFIED, split_level=mode)
+                if name.startswith("OPS/s") and name.endswith(".xhtml")]
+    ns = {"x": "http://www.w3.org/1999/xhtml"}
+    body = chapters[0].find("x:body", ns)
+    body_text = "".join(body.itertext())
+    assert "Sharks" in body_text and "Whales" in body_text
+    assert "TreeMap<Integer, Integer>" in body_text
+    assert body.find("x:p/x:p", ns) is None
+    assert chapters[1 if mode == "auto" else 0].find("x:body/x:h1[.='Second']", ns) is not None
+
+
 def assert_link_target(xml, href, source):
     filename, separator, anchor = href.partition("#")
     target = f"OPS/{unquote(filename)}" if filename else source

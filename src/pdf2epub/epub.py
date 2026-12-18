@@ -72,7 +72,8 @@ def _chapter_pages(
 ) -> tuple[list[tuple[str, str, str]], list[epub_xml.TocEntry]]:
     if split_level == "none":
         href = epub_xml.chapter_href(start, markdown)
-        return [(href, Path(markdown).stem, body)], [epub_xml.TocEntry(epub_xml.chapter_label(markdown), href)]
+        return [(href, Path(markdown).stem, sections.normalize_body(body))], [
+            epub_xml.TocEntry(epub_xml.chapter_label(markdown), href)]
 
     parts = sections.split_sections(body, Path(markdown).stem, split_level, hints)
     hrefs = []

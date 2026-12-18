@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Epubmaxxing.Models;
@@ -105,7 +106,11 @@ public partial class MainViewModel : ViewModelBase
     private bool CanEditQueue() => !IsConverting;
 
     [RelayCommand]
-    private void ShowLibrary() => CurrentPage = AppPage.Library;
+    private async Task ShowLibraryAsync()
+    {
+        CurrentPage = AppPage.Library;
+        await RefreshLibraryCommand.ExecuteAsync(null);
+    }
 
     [RelayCommand]
     private void ShowImport() => CurrentPage = AppPage.Import;

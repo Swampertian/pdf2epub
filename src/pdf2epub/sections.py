@@ -2,22 +2,20 @@
 import re
 import unicodedata
 from dataclasses import dataclass, field
-from html.entities import html5
+from html import escape
 from urllib.parse import quote, unquote
 from xml.dom import Node, minidom
 from xml.parsers.expat import ExpatError
+
+import html5lib
 
 SPLIT_LEVELS = ("auto", "1", "2", "3", "4", "5", "6", "none")
 _HEADING = re.compile(r"h([1-6])\Z")
 _SPACED = re.compile(r"(?<!\w)[^\W\d_](?:\s+[^\W\d_]){2,}(?!\w)")
 _KIND = re.compile(r"^(introdu[çc][ãa]o|introduction|parte|part|cap[íi]tulo|chapter)\b", re.I)
 _ROMAN = re.compile(r"M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})")
-_VOID = re.compile(
-    r'<(?:area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)'
-    r'''(?=[\s/>])(?:[^>"']|"[^"]*"|'[^']*')*>''', re.I,
-)
-_RAW_MARKUP = re.compile(r"<!--.*?-->|<!\[CDATA\[.*?\]\]>|\&(?!amp;|lt;|gt;|quot;|apos;)(\w+;)|" + _VOID.pattern,
-                         re.S | re.I)
+_BODY_START = '<body xmlns:epub="http://www.idpf.org/2007/ops" xmlns:m="http://www.w3.org/1998/Math/MathML">'
+_GENERIC_TYPE = re.compile(r"<[a-zA-Z][\w.]*,\s*[^<>\n]+>")
 
 
 def normalize_label(text: str) -> str:
@@ -63,22 +61,22 @@ class Section:
     subheadings: list[Heading] = field(default_factory=list)
 
 
-def _repair_markup(match: re.Match) -> str:
-    markup = match[0]
-    if markup.startswith("&"):
-        return "".join(f"&#{ord(c)};" for c in html5.get(match[1], markup))
-    if markup.startswith("<!") or markup.endswith("/>"):
-        return markup
-    return markup[:-1] + "/>"
-
-
-def _parse_body(body: str) -> minidom.Element:
-    wrapped = f'<body xmlns:epub="http://www.idpf.org/2007/ops" xmlns:m="http://www.w3.org/1998/Math/MathML">{body}</body>'
+def _parse_body(body: str) -> tuple[minidom.Element, str]:
     try:
-        return minidom.parseString(wrapped).documentElement
+        root = minidom.parseString(f"{_BODY_START}{body}</body>").documentElement
     except ExpatError:
-        # Marker emits raw HTML breaks in its Markdown tables.
-        return minidom.parseString(_RAW_MARKUP.sub(_repair_markup, wrapped)).documentElement
+        # Marker Markdown can contain raw HTML, including unbalanced tags.
+        # OCR also drops code formatting, leaving examples like TreeMap<A, B>.
+        body = _GENERIC_TYPE.sub(lambda match: escape(match[0], quote=False), body)
+        fragment = html5lib.parseFragment(body, treebuilder="dom", namespaceHTMLElements=False)
+        body = "".join(node.toxml() for node in fragment.childNodes)
+        root = minidom.parseString(f"{_BODY_START}{body}</body>").documentElement
+    return root, body
+
+
+def normalize_body(body: str) -> str:
+    """Keep well-formed XHTML unchanged; repair raw HTML before packaging."""
+    return _parse_body(body)[1]
 
 
 def _text(node: Node) -> str:
@@ -201,7 +199,7 @@ def split_sections(body: str, fallback: str, mode: str = "auto",
     can corroborate chapter peers under a lone title). A numeric mode splits
     at that rank and shallower. Preserve any preamble in the first section.
     """
-    root = _parse_body(body)
+    root, _ = _parse_body(body)
     nodes = list(root.childNodes)
     headings = _headings(root)
     boundaries = _boundaries(headings, mode, hints or set()) if headings else {}

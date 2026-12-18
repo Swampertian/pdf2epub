@@ -60,20 +60,42 @@
       <!-- Library page -->
       <Border Grid.Column="1" Classes="glass" Margin="{StaticResource PageMargin}" Padding="28"
               IsVisible="{Binding IsLibrary}">
-        <Grid RowDefinitions="Auto,*">
-          <StackPanel Spacing="{StaticResource SpaceSmall}">
-            <TextBlock Text="Library" FontSize="{StaticResource DisplayFontSize}" FontWeight="SemiBold" />
-            <TextBlock Text="Recent conversions and groups" Classes="muted" />
+        <Grid RowDefinitions="Auto,Auto,*" RowSpacing="{StaticResource SpaceLarge}">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceMedium}">
+            <StackPanel Spacing="{StaticResource SpaceSmall}">
+              <TextBlock Text="Library" FontSize="{StaticResource DisplayFontSize}" FontWeight="SemiBold" />
+              <TextBlock Text="PDFs and saved conversions" Classes="muted" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="{StaticResource SpaceSmall}"
+                        VerticalAlignment="Center">
+              <Button Classes="ghost" Content="Choose PDF folder" Click="OnChooseLibraryFolderClicked" />
+              <Button Classes="ghost" Content="Refresh" Command="{Binding RefreshLibraryCommand}" />
+              <Button Classes="primary" Content="Import PDFs" Command="{Binding ShowImportCommand}" />
+            </StackPanel>
+          </Grid>
+          <StackPanel Grid.Row="1" Spacing="4">
+            <TextBlock Text="{Binding OutputDirectory, StringFormat='Conversions: {0}'}"
+                       Classes="caption" TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding LibraryPdfDirectory, StringFormat='PDF folder: {0}', TargetNullValue='Choose a folder to find more PDFs.'}"
+                       Classes="caption" TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding LibraryStatus}" Classes="muted" TextWrapping="Wrap" />
           </StackPanel>
-          <StackPanel Grid.Row="1" Spacing="{StaticResource SpaceLarge}"
-                      HorizontalAlignment="Center" VerticalAlignment="Center">
-            <PathIcon Data="{StaticResource IconLibrary}" Width="40" Height="40"
-                      Foreground="{StaticResource TextMutedBrush}" />
-            <TextBlock Text="Your conversion history will appear here." Classes="muted"
-                       HorizontalAlignment="Center" />
-            <Button Classes="primary" Content="Import PDFs" HorizontalAlignment="Center"
-                    Command="{Binding ShowImportCommand}" />
-          </StackPanel>
+          <ListBox Grid.Row="2" Classes="queue" ItemsSource="{Binding LibraryEntries}">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="models:LibraryFile">
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                  <StackPanel VerticalAlignment="Center" Spacing="2" ToolTip.Tip="{Binding Path}">
+                    <TextBlock Text="{Binding FileName}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding Path}" Classes="caption" TextTrimming="CharacterEllipsis" />
+                  </StackPanel>
+                  <Button Grid.Column="1" Classes="ghost" Content="Add to queue" IsVisible="{Binding IsPdf}"
+                          Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).QueueLibraryPdfCommand}"
+                          CommandParameter="{Binding}" />
+                  <Button Grid.Column="2" Classes="ghost" Content="Open" Click="OnOpenLibraryFileClicked" />
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
         </Grid>
       </Border>
 

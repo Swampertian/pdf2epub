@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -6,6 +7,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
+using Epubmaxxing.Models;
 using Epubmaxxing.ViewModels;
 
 namespace Epubmaxxing.Views;
@@ -27,6 +29,11 @@ public partial class MainWindow : Window
         ImportPage.AddHandler(DragDrop.DragEnterEvent, OnDragEnter);
         ImportPage.AddHandler(DragDrop.DragLeaveEvent, OnDragLeave);
         ImportPage.AddHandler(DragDrop.DropEvent, OnDrop);
+        Opened += async (_, _) =>
+        {
+            if (ViewModel is { } viewModel)
+                await viewModel.RefreshLibraryCommand.ExecuteAsync(null);
+        };
         Closing += OnClosing;
     }
 
@@ -55,6 +62,46 @@ public partial class MainWindow : Window
         {
             _workerStopped = true;
             Dispatcher.UIThread.Post(Close);
+        }
+    }
+
+    private async void OnChooseLibraryFolderClicked(object? sender, RoutedEventArgs e)
+    {
+        if (ViewModel is not { } viewModel)
+            return;
+
+        try
+        {
+            var folders = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
+            {
+                Title = "Select a folder to scan for PDFs",
+            });
+            if (LocalPaths(folders).FirstOrDefault() is { } path)
+            {
+                viewModel.LibraryPdfDirectory = path;
+                await viewModel.RefreshLibraryCommand.ExecuteAsync(null);
+            }
+        }
+        catch (Exception error)
+        {
+            viewModel.LibraryStatus = $"Could not choose a PDF folder: {error.Message}";
+        }
+    }
+
+    private async void OnOpenLibraryFileClicked(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { DataContext: LibraryFile entry } || ViewModel is not { } viewModel)
+            return;
+
+        try
+        {
+            using var file = await StorageProvider.TryGetFileFromPathAsync(entry.Path);
+            if (file is null || !await Launcher.LaunchFileAsync(file))
+                viewModel.LibraryStatus = $"Could not open {entry.FileName}.";
+        }
+        catch (Exception error)
+        {
+            viewModel.LibraryStatus = $"Could not open {entry.FileName}: {error.Message}";
         }
     }
 

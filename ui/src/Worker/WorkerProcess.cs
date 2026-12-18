@@ -233,6 +233,19 @@ public sealed class WorkerProcess : IAsyncDisposable
         }
     }
 
+    public async Task DisconnectAsync()
+    {
+        await _lifecycle.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            await StopAsync().ConfigureAwait(false);
+        }
+        finally
+        {
+            _lifecycle.Release();
+        }
+    }
+
     public async ValueTask DisposeAsync()
     {
         // Stop provisioning before waiting for the connection lock.

@@ -30,6 +30,7 @@ public partial class MainViewModel
     [NotifyCanExecuteChangedFor(nameof(ConvertCommand))]
     [NotifyCanExecuteChangedFor(nameof(RemoveFileCommand))]
     [NotifyCanExecuteChangedFor(nameof(ClearQueueCommand))]
+    [NotifyCanExecuteChangedFor(nameof(QueueLibraryPdfCommand))]
     [NotifyCanExecuteChangedFor(nameof(ResetOutputDirectoryCommand))]
     [NotifyPropertyChangedFor(nameof(CanChangeDevice))]
     private bool _isConverting;
@@ -86,12 +87,6 @@ public partial class MainViewModel
 
     private bool CanConvert() => HasFiles && !IsConnecting && !IsConverting;
     private bool CanCancelConversion() => _activeJobId is not null && !_cancelRequested;
-
-    partial void OnDeviceChanged(string value)
-    {
-        if (_client is not null && !_worker.IsPackaged)
-            _ = ConnectWorkerAsync();
-    }
 
     private async Task<(WorkerClient Client, WorkerInfo Info, string? Fallback)?> ConnectWorkerAsync()
     {
@@ -156,10 +151,12 @@ public partial class MainViewModel
         _cancelRequested = false;
         ConversionStatus = "Preparing conversion…";
         StartElapsedClock();
+        var workerConnected = false;
         try
         {
             if (await ConnectWorkerAsync() is not { } connection)
                 return;
+            workerConnected = true;
 
             Settings.ApplyWorkerInfo(connection.Info);
             var mode = Settings.Mode;
@@ -201,7 +198,27 @@ public partial class MainViewModel
         {
             StopElapsedClock();
             IsProgressIndeterminate = false;
-            IsConverting = false;
+            try
+            {
+                if (workerConnected)
+                {
+                    _client = null;
+                    WorkerStatus = "Stopping worker…";
+                    await _worker.DisconnectAsync();
+                    WorkerStatus = "Worker not connected";
+                }
+            }
+            catch (Exception error)
+            {
+                WorkerStatus = $"Could not stop worker: {error.Message}";
+                Trace.TraceError($"Worker shutdown: {error}");
+            }
+            finally
+            {
+                IsConverting = false;
+                if (IsLibrary)
+                    _ = RefreshLibraryCommand.ExecuteAsync(null);
+            }
         }
     }
 
@@ -384,7 +401,8 @@ public partial class MainViewModel
         }
 
         // The worker stops a job between batches; one that never gets there is killed.
-        if (await Task.WhenAny(job, Task.Delay(CancelGracePeriod)) != job)
+        if (await Task.WhenAny(job, Task.Delay(CancelGracePeriod)) != job
+            && ReferenceEquals(_activeJobCompletion, job))
         {
             ConversionStatus = "The worker did not stop; restarting it…";
             await _worker.TerminateAsync();

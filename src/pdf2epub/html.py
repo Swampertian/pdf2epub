@@ -13,13 +13,16 @@ MARKDOWN_EXTENSION_CONFIGS = {"codehilite": {"guess_lang": False}}
 
 _IMAGE_REF = re.compile(r'!\[(.*?)\]\((.*?)\)')
 _CODE_BLOCK = re.compile(r'<pre[\s\S]*?</pre>|<code[\s\S]*?</code>', flags=re.DOTALL)
-_DISPLAY_PARAGRAPH = re.compile(r'<p>\s*\$\$(.*?)\$\$\s*</p>', flags=re.DOTALL)
-_DISPLAY_INLINE = re.compile(r'\$\$(.*?)\$\$', flags=re.DOTALL)
+# Skip tags and their attributes when looking for math in text, including URLs
+# with dollar signs. Never let a formula extend across an HTML tag.
+_SKIP_TAG = r'''(?:<!--[\s\S]*?-->|</?[a-zA-Z](?:[^"'><]|"[^"]*"|'[^']*')*>)(*SKIP)(*F)|'''
+_DISPLAY_PARAGRAPH = re.compile(r'<p>\s*\$\$([^<]*?)\$\$\s*</p>')
+_DISPLAY_INLINE = re.compile(_SKIP_TAG + r'\$\$([^<]*?)\$\$')
 # Inline $...$ follows pandoc's tex_math_dollars rules so prose like
 # "costs $5 and $10" is left alone: the opening $ must be followed by a
 # non-space, the closing $ preceded by a non-space and not followed by a
 # digit, and the math may not span lines. \$ is a literal dollar.
-_INLINE_MATH = re.compile(r'(?<![\\$])\$(?![\s$])([^\n$]*?[^\s\\$])\$(?![$\d])')
+_INLINE_MATH = re.compile(_SKIP_TAG + r'(?<![\\$])\$(?![\s$])([^\n$<]*?[^\s\\$<])\$(?![$\d])')
 
 
 @dataclass(frozen=True)
