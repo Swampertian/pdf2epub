@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace Epubmaxxing.Worker;
 
 public sealed record WorkerInfo(int ProtocolVersion, string? WorkerVersion, string? Device,
@@ -8,7 +10,8 @@ public sealed record WorkerCapabilities(bool Text, bool Comic, bool Enhance);
 public sealed record WorkerProfile(string Name, int Width, int Height);
 
 public sealed record ConvertRequest(string PdfPath, string Mode, string? OutputDir = null,
-    int? StartPage = null, int? MaxPages = null, string? Language = null);
+    int? StartPage = null, int? MaxPages = null, string? Language = null,
+    IReadOnlyDictionary<string, object>? Options = null);
 
 public sealed record ConvertReply(string JobId);
 public sealed record CancelRequest(string JobId);

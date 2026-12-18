@@ -7,6 +7,14 @@ The Settings page selects the device; changing it replaces the connected
 worker. EPUBs go to `Documents/Epubmaxxing/<pdf name>/` by default; the
 Settings page changes that folder (not saved between runs yet).
 
+The settings card on the Import page exposes every option of the worker's
+`convert` method (`ConversionSettingsViewModel`): content type (comic or
+book), page range, language, and per mode the CLI's flags — output format,
+chapter split, OCR, images, cover and paragraph cleanup for books; device
+profile, reading direction, margins, spreads, grayscale and Real-ESRGAN for
+comics. They apply to every PDF in the queue. Device profiles and split levels
+come from the worker's `initialize` reply once it connects.
+
 Run the C# protocol tests with:
 
 ```sh

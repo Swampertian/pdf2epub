@@ -22,9 +22,6 @@ public partial class MainViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(HasSelection))]
     private QueuedPdf? _selectedFile;
 
-    [ObservableProperty]
-    private bool _isComic = true;
-
     /// <summary>Feedback from the last import, such as folders without PDFs.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasImportNotice))]
@@ -44,6 +41,9 @@ public partial class MainViewModel : ViewModelBase
     }
 
     public ObservableCollection<QueuedPdf> Files { get; } = [];
+
+    /// <summary>Options sent with every PDF of the next conversion.</summary>
+    public ConversionSettingsViewModel Settings { get; } = new();
 
     public bool IsLibrary => CurrentPage == AppPage.Library;
     public bool IsImport => CurrentPage == AppPage.Import;

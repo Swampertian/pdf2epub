@@ -22,7 +22,6 @@
     </PackageReference>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="StreamJsonRpc" Version="2.25.29" />
-    <!-- StreamJsonRpc pulls MessagePack 2.5.302 (GHSA-qhrr-8q5h-9q3h); patched in 2.5.303. -->
     <PackageReference Include="MessagePack" Version="2.5.307" />
   </ItemGroup>
   <ItemGroup Condition="'$(Configuration)' == 'Debug'">

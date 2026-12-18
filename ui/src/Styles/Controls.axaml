@@ -145,6 +145,60 @@
     <Setter Property="Background" Value="{StaticResource GlassFillPressedBrush}" />
   </Style>
 
+  <!-- Option card (RadioButton with icon, title and subtitle) -->
+  <Style Selector="RadioButton.option-card">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="CardBorder" Background="{StaticResource GlassFillBrush}"
+                BorderBrush="{StaticResource DividerBrush}" BorderThickness="1"
+                CornerRadius="{StaticResource RadiusControl}" Padding="12,10">
+          <Border.Transitions>
+            <Transitions>
+              <BrushTransition Property="Background" Duration="0:0:0.15" />
+              <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+            </Transitions>
+          </Border.Transitions>
+          <ContentPresenter Content="{TemplateBinding Content}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="RadioButton.option-card:pointerover /template/ Border#CardBorder">
+    <Setter Property="Background" Value="{StaticResource GlassFillHoverBrush}" />
+  </Style>
+  <Style Selector="RadioButton.option-card:checked /template/ Border#CardBorder">
+    <Setter Property="Background" Value="{StaticResource AccentSoftBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+  </Style>
+  <Style Selector="RadioButton.option-card PathIcon">
+    <Setter Property="Width" Value="14" />
+    <Setter Property="Height" Value="14" />
+    <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+  </Style>
+  <Style Selector="RadioButton.option-card:checked PathIcon">
+    <Setter Property="Foreground" Value="{StaticResource AccentBrush}" />
+  </Style>
+
+  <!-- Read-only info strip under a picker (e.g. screen resolution) -->
+  <Style Selector="Border.info">
+    <Setter Property="Background" Value="{StaticResource InsetBrush}" />
+    <Setter Property="CornerRadius" Value="{StaticResource RadiusControl}" />
+    <Setter Property="Padding" Value="12,8" />
+  </Style>
+
+  <!-- Settings inputs stretch to the card width -->
+  <Style Selector="Border.glass ComboBox, Border.glass NumericUpDown, Border.glass TextBox">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+  </Style>
+
+  <!-- Advanced options -->
+  <Style Selector="Expander.advanced">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="CornerRadius" Value="{StaticResource RadiusControl}" />
+  </Style>
+
   <!-- Queue list -->
   <Style Selector="ListBox.queue">
     <Setter Property="Background" Value="Transparent" />
