@@ -70,7 +70,7 @@ public sealed class WorkerProcess : IAsyncDisposable
             RedirectStandardOutput = true,
             RedirectStandardError = true,
         };
-        // Use the environment already provisioned for the selected Torch build.
+ 
         startInfo.ArgumentList.Add("run");
         startInfo.ArgumentList.Add("--no-sync");
         startInfo.ArgumentList.Add("pdf2epub-worker");
