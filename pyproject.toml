@@ -7,7 +7,6 @@ license = "MIT"
 requires-python = ">=3.11"
 dependencies = [
     "marker-pdf==1.10.2",
-    # marker imports six without declaring it as a dependency
     "six==1.17.0",
     "markdown==3.11.3",
     "transformers==4.57.6",
