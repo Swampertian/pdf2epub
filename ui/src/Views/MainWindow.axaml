@@ -370,8 +370,13 @@
                   </StackPanel>
 
                   <TextBlock Text="{Binding ConversionStatus}" Classes="caption" TextWrapping="Wrap" />
-                  <ProgressBar IsVisible="{Binding IsConverting}" Value="{Binding ProgressPercent}"
-                               IsIndeterminate="{Binding IsProgressIndeterminate}" />
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceSmall}"
+                        IsVisible="{Binding IsConverting}">
+                    <ProgressBar Value="{Binding ProgressPercent}" VerticalAlignment="Center"
+                                 IsIndeterminate="{Binding IsProgressIndeterminate}" />
+                    <TextBlock Grid.Column="1" Text="{Binding ElapsedText}" Classes="caption"
+                               VerticalAlignment="Center" ToolTip.Tip="Time spent on this file" />
+                  </Grid>
                 </StackPanel>
               </ScrollViewer>
               <StackPanel Grid.Row="1" Spacing="{StaticResource SpaceSmall}">

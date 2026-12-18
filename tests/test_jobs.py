@@ -136,7 +136,7 @@ def test_text_conversion_runs_marker_then_skips_epub_when_asked(tmp_path, monkey
     result = jobs.run_conversion(request, FakeModels(), on_progress=events.append)
     assert result.epub_path is None
     assert (result.work_dir / "book.md").read_text(encoding="utf-8").startswith("# Title")
-    assert seen == {"models": {"fake": True}, "config": {"page_range": [0, 1], "force_ocr": True}}
+    assert seen == {"models": {"fake": True}, "config": {"pdftext_workers": 1, "page_range": [0, 1], "force_ocr": True}}
     assert [e.stage for e in events] == [Stage.LOADING_MODELS, Stage.EXTRACTING, Stage.SAVING]
 
 

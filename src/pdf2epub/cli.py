@@ -93,7 +93,7 @@ def conversion_request(pdf_path: Path, args: argparse.Namespace) -> jobs.Convers
 
 def print_progress(event: ProgressEvent) -> None:
     """Terminal progress: stage changes, and every PAGES_REPORT_EVERY comic pages."""
-    if event.stage is Stage.EXTRACTING:
+    if event.stage is Stage.EXTRACTING and event.detail is None:
         print("Converting PDF to Markdown...")
     elif event.stage is Stage.PACKAGING:
         print("Building EPUB...")

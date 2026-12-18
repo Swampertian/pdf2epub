@@ -254,6 +254,13 @@ def test_throttle_lets_stage_changes_and_last_units_through():
     assert throttle.should_send("j", ProgressEvent(Stage.PACKAGING))
 
 
+def test_throttle_lets_a_new_marker_step_through():
+    throttle = ProgressThrottle(interval=1.0, clock=lambda: 0.0)
+    assert throttle.should_send("j", ProgressEvent(Stage.EXTRACTING, 1, 9, "Recognizing Layout"))
+    assert not throttle.should_send("j", ProgressEvent(Stage.EXTRACTING, 2, 9, "Recognizing Layout"))
+    assert throttle.should_send("j", ProgressEvent(Stage.EXTRACTING, 0, 40, "Recognizing Text"))
+
+
 def test_out_of_memory_is_recognised_by_name_or_message():
     OutOfMemoryError = type("OutOfMemoryError", (RuntimeError,), {})
     assert is_out_of_memory(OutOfMemoryError("x"))
@@ -324,7 +331,7 @@ def test_convert_replies_with_the_job_id_before_any_job_notification(server_part
     sent = messages.all()
     assert sent[0] == {"jsonrpc": "2.0", "id": 1, "result": {"jobId": "job-1"}}
     assert [m.get("method") for m in sent[1:]] == ["job/started", "job/progress", "job/finished"]
-    assert sent[2]["params"] == {"jobId": "job-1", "stage": "pages", "current": 1, "total": 2}
+    assert sent[2]["params"] == {"jobId": "job-1", "stage": "pages", "current": 1, "total": 2, "detail": None}
     assert sent[3]["params"]["epubPath"] == str(pdf.with_suffix(".epub"))
 
 

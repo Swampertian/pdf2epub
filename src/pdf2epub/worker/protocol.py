@@ -208,7 +208,8 @@ def expect_no_params(params: JsonObject) -> None:
 
 
 def encode_progress(job_id: str, event: ProgressEvent) -> JsonObject:
-    return {"jobId": job_id, "stage": event.stage.value, "current": event.current, "total": event.total}
+    return {"jobId": job_id, "stage": event.stage.value, "current": event.current, "total": event.total,
+            "detail": event.detail}
 
 
 def encode_result(job_id: str, result: ConversionResult) -> JsonObject:
