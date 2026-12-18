@@ -1,0 +1,30 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Epubmaxxing.App"
+             xmlns:local="using:Epubmaxxing"
+             RequestedThemeVariant="Dark">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="avares://Epubmaxxing/Styles/Palette.axaml" />
+                <ResourceInclude Source="avares://Epubmaxxing/Styles/DesignTokens.axaml" />
+                <ResourceInclude Source="avares://Epubmaxxing/Styles/Icons.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.DataTemplates>
+        <local:ViewLocator />
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <FluentTheme>
+            <!-- Fluent controls follow the app accent from Palette.axaml -->
+            <FluentTheme.Palettes>
+                <ColorPaletteResources x:Key="Dark" Accent="{StaticResource AccentColor}" />
+            </FluentTheme.Palettes>
+        </FluentTheme>
+        <StyleInclude Source="avares://Epubmaxxing/Styles/Controls.axaml" />
+    </Application.Styles>
+</Application>
