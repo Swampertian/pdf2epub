@@ -211,18 +211,164 @@
           <Border Grid.Column="2" Classes="glass">
             <Grid RowDefinitions="*,Auto" RowSpacing="{StaticResource SpaceLarge}">
               <ScrollViewer HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Spacing="{StaticResource SpaceLarge}">
+                <StackPanel Spacing="{StaticResource SpaceLarge}" Margin="0,0,12,0">
                   <TextBlock Text="Settings" Classes="section-title" />
-                  <StackPanel Spacing="{StaticResource SpaceMedium}" IsEnabled="{Binding !IsConverting}">
-                    <TextBlock Text="CONTENT TYPE" Classes="overline" />
-                    <Border Classes="segmented">
-                      <UniformGrid Columns="2">
-                        <RadioButton Classes="segment" GroupName="ContentType" Content="Comic" ToolTip.Tip="Comics and manga"
-                                     IsChecked="{Binding IsComic, Mode=TwoWay}" />
-                        <RadioButton Classes="segment" GroupName="ContentType" Content="Book" />
+
+                  <StackPanel Spacing="{StaticResource SpaceLarge}" IsEnabled="{Binding !IsConverting}">
+                    <!-- Content type -->
+                    <StackPanel Spacing="{StaticResource SpaceMedium}">
+                      <TextBlock Text="CONTENT TYPE" Classes="overline" />
+                      <Border Classes="segmented">
+                        <UniformGrid Columns="2">
+                          <RadioButton Classes="segment" GroupName="ContentType" Content="Comic"
+                                       ToolTip.Tip="Comics and manga: one screen-sized image per page, no OCR"
+                                       IsChecked="{Binding Settings.IsComic, Mode=TwoWay}" />
+                          <RadioButton Classes="segment" GroupName="ContentType" Content="Book"
+                                       ToolTip.Tip="Reflowable text extracted with Marker (OCR, layout, images)"
+                                       IsChecked="{Binding Settings.IsBook, Mode=TwoWay}" />
+                        </UniformGrid>
+                      </Border>
+                    </StackPanel>
+
+                    <!-- Book: output format -->
+                    <StackPanel Spacing="{StaticResource SpaceMedium}" IsVisible="{Binding Settings.IsBook}">
+                      <TextBlock Text="OUTPUT FORMAT" Classes="overline" />
+                      <UniformGrid Columns="2" ColumnSpacing="{StaticResource SpaceMedium}">
+                        <RadioButton Classes="option-card" GroupName="OutputFormat"
+                                     IsChecked="{Binding Settings.IsEpubOutput, Mode=TwoWay}">
+                          <StackPanel Spacing="2">
+                            <PathIcon Data="{StaticResource IconBook}" HorizontalAlignment="Left" />
+                            <TextBlock Text="EPUB" FontWeight="SemiBold" />
+                            <TextBlock Text="E-book" Classes="caption" />
+                          </StackPanel>
+                        </RadioButton>
+                        <RadioButton Classes="option-card" GroupName="OutputFormat"
+                                     ToolTip.Tip="Stop after the Markdown, metadata and images (no EPUB)"
+                                     IsChecked="{Binding Settings.IsMarkdownOutput, Mode=TwoWay}">
+                          <StackPanel Spacing="2">
+                            <PathIcon Data="{StaticResource IconCode}" HorizontalAlignment="Left" />
+                            <TextBlock Text="Markdown" FontWeight="SemiBold" />
+                            <TextBlock Text="Text" Classes="caption" />
+                          </StackPanel>
+                        </RadioButton>
                       </UniformGrid>
-                    </Border>
+                    </StackPanel>
+
+                    <!-- Comic: device profile and reading direction -->
+                    <StackPanel Spacing="{StaticResource SpaceMedium}" IsVisible="{Binding Settings.IsComic}">
+                      <TextBlock Text="DEVICE PROFILE" Classes="overline" />
+                      <ComboBox ItemsSource="{Binding Settings.Profiles}"
+                                SelectedItem="{Binding Settings.SelectedProfile}">
+                        <ComboBox.ItemTemplate>
+                          <DataTemplate x:DataType="vm:DeviceProfileOption">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                              <PathIcon Data="{StaticResource IconDevice}" Width="14" Height="14" />
+                              <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            </StackPanel>
+                          </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                      </ComboBox>
+                      <Border Classes="info">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <TextBlock Text="{Binding Settings.SelectedProfile.Resolution}" FontWeight="SemiBold" />
+                          <TextBlock Grid.Column="1" Text="Pages fit this screen" Classes="caption"
+                                     VerticalAlignment="Center" />
+                        </Grid>
+                      </Border>
+                    </StackPanel>
+
+                    <StackPanel Spacing="{StaticResource SpaceMedium}" IsVisible="{Binding Settings.IsComic}">
+                      <TextBlock Text="READING DIRECTION" Classes="overline" />
+                      <Border Classes="segmented">
+                        <UniformGrid Columns="2">
+                          <RadioButton Classes="segment" GroupName="Direction" Content="Right to left"
+                                       ToolTip.Tip="Manga order: page turns and split spreads read right to left"
+                                       IsChecked="{Binding Settings.IsRightToLeft, Mode=TwoWay}" />
+                          <RadioButton Classes="segment" GroupName="Direction" Content="Left to right"
+                                       ToolTip.Tip="Western comics order"
+                                       IsChecked="{Binding Settings.IsLeftToRight, Mode=TwoWay}" />
+                        </UniformGrid>
+                      </Border>
+                    </StackPanel>
+
+                    <!-- Pages and language (both modes) -->
+                    <StackPanel Spacing="{StaticResource SpaceMedium}">
+                      <TextBlock Text="PAGES" Classes="overline" />
+                      <UniformGrid Columns="2" ColumnSpacing="{StaticResource SpaceMedium}">
+                        <StackPanel Spacing="{StaticResource SpaceSmall}">
+                          <TextBlock Text="First page" Classes="caption" />
+                          <NumericUpDown Value="{Binding Settings.FirstPage}" Minimum="1" Increment="1"
+                                         FormatString="0" PlaceholderText="1"
+                                         ToolTip.Tip="First page to convert (empty: the first page)" />
+                        </StackPanel>
+                        <StackPanel Spacing="{StaticResource SpaceSmall}">
+                          <TextBlock Text="Page count" Classes="caption" />
+                          <NumericUpDown Value="{Binding Settings.MaxPages}" Minimum="1" Increment="1"
+                                         FormatString="0" PlaceholderText="All"
+                                         ToolTip.Tip="Maximum number of pages to convert (empty: until the end)" />
+                        </StackPanel>
+                      </UniformGrid>
+                    </StackPanel>
+
+                    <StackPanel Spacing="{StaticResource SpaceMedium}">
+                      <TextBlock Text="LANGUAGE" Classes="overline" />
+                      <TextBox Text="{Binding Settings.Language}" PlaceholderText="Automatic (e.g. pt-BR, en)"
+                               ToolTip.Tip="dc:language of the EPUB. Empty: from description.json, then detected from the text, then en" />
+                    </StackPanel>
+
+                    <!-- Advanced options -->
+                    <Expander Classes="advanced">
+                      <Expander.Header>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                          <PathIcon Data="{StaticResource IconTune}" Width="14" Height="14" />
+                          <TextBlock Text="Advanced options" FontWeight="SemiBold" />
+                        </StackPanel>
+                      </Expander.Header>
+
+                      <StackPanel Spacing="{StaticResource SpaceMedium}">
+                        <!-- Book -->
+                        <StackPanel Spacing="{StaticResource SpaceMedium}" IsVisible="{Binding Settings.IsBook}">
+                          <TextBlock Text="Chapter split" Classes="caption" />
+                          <ComboBox ItemsSource="{Binding Settings.SplitLevels}"
+                                    SelectedItem="{Binding Settings.SelectedSplitLevel}"
+                                    IsEnabled="{Binding Settings.IsEpubOutput}"
+                                    ToolTip.Tip="Split the EPUB at detected headings, at the given heading rank and above, or not at all">
+                            <ComboBox.ItemTemplate>
+                              <DataTemplate x:DataType="vm:SplitLevelOption">
+                                <TextBlock Text="{Binding Label}" />
+                              </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                          </ComboBox>
+                          <CheckBox Content="Recognize text (force OCR)" IsChecked="{Binding Settings.ForceOcr}"
+                                    ToolTip.Tip="OCR every page, even those with usable embedded text" />
+                          <CheckBox Content="Extract images" IsChecked="{Binding Settings.ExtractImages}"
+                                    ToolTip.Tip="Keep the PDF's figures and pictures in the book" />
+                          <CheckBox Content="Use first page as cover" IsChecked="{Binding Settings.UseCover}"
+                                    IsEnabled="{Binding Settings.IsEpubOutput}" />
+                          <CheckBox Content="Join paragraphs split by page breaks" IsChecked="{Binding Settings.CleanParagraphs}"
+                                    IsEnabled="{Binding Settings.IsEpubOutput}"
+                                    ToolTip.Tip="Off: keep the paragraphs as Marker produced them" />
+                          <CheckBox Content="Reuse existing Markdown" IsChecked="{Binding Settings.ReuseMarkdown}"
+                                    IsEnabled="{Binding Settings.CanReuseMarkdown}"
+                                    ToolTip.Tip="Skip extraction and rebuild the EPUB from the Markdown already in the output folder" />
+                        </StackPanel>
+
+                        <!-- Comic -->
+                        <StackPanel Spacing="{StaticResource SpaceMedium}" IsVisible="{Binding Settings.IsComic}">
+                          <CheckBox Content="Remove margins" IsChecked="{Binding Settings.CropMargins}"
+                                    ToolTip.Tip="Crop the blank margins of each page" />
+                          <CheckBox Content="Split double pages" IsChecked="{Binding Settings.SplitSpreads}"
+                                    ToolTip.Tip="Cut two-page spreads into two screens, in reading order" />
+                          <CheckBox Content="Grayscale" IsChecked="{Binding Settings.Grayscale}"
+                                    ToolTip.Tip="Convert to grayscale for e-ink; off keeps colors (Kindle Colorsoft)" />
+                          <CheckBox Content="Enhance (Real-ESRGAN)" IsChecked="{Binding Settings.Enhance}"
+                                    IsEnabled="{Binding Settings.CanEnhance}"
+                                    ToolTip.Tip="Denoise and upscale pages on the GPU; downloads a 17 MB model on first use" />
+                        </StackPanel>
+                      </StackPanel>
+                    </Expander>
                   </StackPanel>
+
                   <TextBlock Text="{Binding ConversionStatus}" Classes="caption" TextWrapping="Wrap" />
                   <ProgressBar IsVisible="{Binding IsConverting}" Value="{Binding ProgressPercent}"
                                IsIndeterminate="{Binding IsProgressIndeterminate}" />

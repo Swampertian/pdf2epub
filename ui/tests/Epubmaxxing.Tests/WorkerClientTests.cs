@@ -1,5 +1,6 @@
 using System.IO.Pipelines;
 using System.Text.Json;
+using Epubmaxxing.ViewModels;
 using Epubmaxxing.Worker;
 using StreamJsonRpc;
 using Xunit;
@@ -83,6 +84,23 @@ public sealed class WorkerClientTests
         var error = await Assert.ThrowsAsync<RemoteMethodNotFoundException>(
             () => convert.WaitAsync(FakeWorker.Timeout));
         Assert.Equal("pdfPath must be absolute", error.Message);
+    }
+
+    [Fact]
+    public async Task SendsOptionsAsCamelCaseObject()
+    {
+        using var worker = new FakeWorker();
+        var settings = new ConversionSettingsViewModel { CropMargins = false };
+
+        var convert = worker.Client.ConvertAsync(settings.BuildRequest("/books/a.pdf", "/out"));
+        await worker.ReplyAsync("convert", """{"jobId":"1"}""", args =>
+        {
+            var options = args.GetProperty("options");
+            Assert.False(options.GetProperty("crop").GetBoolean());
+            Assert.Equal("kindle-paperwhite", options.GetProperty("profile").GetString());
+            Assert.Equal("rtl", options.GetProperty("direction").GetString());
+        });
+        Assert.Equal("1", (await convert.WaitAsync(FakeWorker.Timeout)).JobId);
     }
 
     private sealed class FakeWorker : IDisposable

@@ -138,8 +138,9 @@ public partial class MainViewModel
             if (await ConnectWorkerAsync() is not { } connection)
                 return;
 
-            var mode = IsComic ? "comic" : "text";
-            if (IsComic ? !connection.Info.Capabilities.Comic : !connection.Info.Capabilities.Text)
+            Settings.ApplyWorkerInfo(connection.Info);
+            var mode = Settings.Mode;
+            if (Settings.IsComic ? !connection.Info.Capabilities.Comic : !connection.Info.Capabilities.Text)
             {
                 ConversionStatus = $"The worker does not support {mode} conversion.";
                 return;
@@ -150,7 +151,7 @@ public partial class MainViewModel
             foreach (var file in Files.ToArray())
             {
                 SelectedFile = file;
-                var outcome = await ConvertFileAsync(connection.Client, file, mode);
+                var outcome = await ConvertFileAsync(connection.Client, file);
                 if (outcome.Result == JobResult.Cancelled)
                     return;
                 if (outcome.Result == JobResult.Finished)
@@ -193,7 +194,7 @@ public partial class MainViewModel
 
     private enum JobResult { Finished, Failed, Cancelled }
 
-    private async Task<(JobResult Result, string Status)> ConvertFileAsync(WorkerClient client, QueuedPdf file, string mode)
+    private async Task<(JobResult Result, string Status)> ConvertFileAsync(WorkerClient client, QueuedPdf file)
     {
         // Subscribe before sending convert: a short job can finish before the UI resumes after the reply.
         var finished = new TaskCompletionSource<(JobResult Result, string Status)>(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -252,8 +253,8 @@ public partial class MainViewModel
             ConvertReply reply;
             try
             {
-                reply = await client.ConvertAsync(new ConvertRequest(Path.GetFullPath(file.Path), mode,
-                    OutputDir: Path.GetFullPath(OutputDirectory)));
+                reply = await client.ConvertAsync(Settings.BuildRequest(Path.GetFullPath(file.Path),
+                    Path.GetFullPath(OutputDirectory)));
             }
             catch (RemoteInvocationException error)
             {
