@@ -9,6 +9,7 @@ import logging
 import tempfile
 from collections.abc import Iterator
 from contextlib import contextmanager
+from itertools import count
 from pathlib import Path, PureWindowsPath
 from typing import Any, BinaryIO
 
@@ -21,6 +22,7 @@ log = logging.getLogger(__name__)
 IMAGES_DIR = "images"
 CSS_DIR = "css"
 DESCRIPTION_FILE = "description.json"
+SOURCE_FILE = ".source-pdf"
 IMAGE_EXTENSIONS = ("gif", "jpg", "jpeg", "png")
 COVER_IMAGE = "cover.jpg"
 COVER_JPEG_QUALITY = 90
@@ -33,6 +35,50 @@ class InputError(Exception):
 def default_output_dir(pdf_path: Path) -> Path:
     """Directory named after the PDF, next to it."""
     return pdf_path.parent / pdf_path.stem
+
+
+def reserve_directory(preferred: Path, pdf_path: Path) -> Path:
+    """Reserve a new directory without modifying any existing conversion."""
+    preferred.parent.mkdir(parents=True, exist_ok=True)
+    for number in count(1):
+        candidate = preferred if number == 1 else preferred.with_name(f"{preferred.name}-{number}")
+        try:
+            candidate.mkdir()
+        except FileExistsError:
+            continue
+        (candidate / SOURCE_FILE).write_text(str(pdf_path.resolve()), encoding="utf-8")
+        return candidate
+
+
+def existing_markdown_directory(preferred: Path, pdf_path: Path) -> Path:
+    """Find the latest extracted workspace for this PDF, including legacy layouts."""
+    source = str(pdf_path.resolve())
+    prefix = f"{preferred.name}-"
+    matches: list[tuple[int, Path]] = []
+    legacy = None
+    if preferred.parent.is_dir():
+        root = preferred.parent.resolve()
+        for candidate in preferred.parent.iterdir():
+            suffix = candidate.name.removeprefix(prefix)
+            if candidate.name == preferred.name:
+                number = 1
+            elif candidate.name.startswith(prefix) and suffix.isascii() and suffix.isdecimal():
+                number = int(suffix)
+            else:
+                continue
+            if not candidate.is_dir() or candidate.resolve() != root / candidate.name:
+                continue
+            marker = member_path(candidate, SOURCE_FILE)
+            if marker.is_file():
+                if marker.read_text(encoding="utf-8") == source and markdown_files(candidate):
+                    matches.append((number, candidate))
+            elif candidate.name == preferred.name and markdown_files(candidate):
+                legacy = candidate
+    if matches:
+        return max(matches)[1]
+    if legacy is not None:
+        return legacy
+    raise FileNotFoundError(f"Markdown directory not found for {pdf_path} in {preferred.parent}")
 
 
 def member_path(directory: Path, name: str) -> Path:

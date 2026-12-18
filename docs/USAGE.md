@@ -76,6 +76,12 @@ markdown files stay as marker wrote them.
 
 ## Output layout
 
+A new conversion reserves a folder based on the PDF name. If `book/` already
+exists, it uses `book-2/`, `book-3/`, and so on, preserving previous results.
+`--skip-md` reuses the latest completed extraction for the same PDF path.
+Chapter and CSS paths in `description.json` must stay within the workspace
+and its `css/` directory, respectively.
+
 ```
 book/
 ├── book.md                 # extracted markdown

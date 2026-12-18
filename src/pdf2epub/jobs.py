@@ -68,7 +68,9 @@ class ConversionRequest:
 
     @property
     def work_dir(self) -> Path:
-        """Directory named after the PDF, inside output_root or next to the PDF."""
+        """Preferred directory inside output_root or next to the PDF."""
+        if self.pdf_path.stem in {".", ".."}:
+            raise ValueError(f"Invalid PDF filename: {self.pdf_path.name}")
         if self.output_root is not None:
             return self.output_root / self.pdf_path.stem
         return workspace.default_output_dir(self.pdf_path)
@@ -108,24 +110,24 @@ def _run_comic(request: ConversionRequest, settings: ComicSettings, models: Mode
         on_progress(ProgressEvent(Stage.LOADING_MODELS))
         enhancer = models.enhancer()
         cancel.check()
+    work_dir = workspace.reserve_directory(request.work_dir, request.pdf_path)
     epub_path = comic_convert.convert_comic(
-        request.pdf_path, request.work_dir, settings.layout, pages=pages, language=request.language,
+        request.pdf_path, work_dir, settings.layout, pages=pages, language=request.language,
         enhancer=enhancer, on_progress=on_progress, cancel=cancel)
-    return ConversionResult(request.work_dir, epub_path)
+    return ConversionResult(work_dir, epub_path)
 
 
 def _run_text(request: ConversionRequest, settings: TextSettings, models: ModelProvider,
               on_progress: ProgressCallback, cancel: CancelToken) -> ConversionResult:
-    work_dir = request.work_dir
     if settings.skip_markdown:
-        if not work_dir.exists():
-            raise FileNotFoundError(f"Markdown directory not found: {work_dir}")
+        work_dir = workspace.existing_markdown_directory(request.work_dir, request.pdf_path)
         log.info("Using existing markdown files from: %s", work_dir)
     else:
         pages = select_pages(request.pdf_path, request.pages)
         on_progress(ProgressEvent(Stage.LOADING_MODELS))
         marker_models = models.marker_models()
         cancel.check()
+        work_dir = workspace.reserve_directory(request.work_dir, request.pdf_path)
         convert_to_markdown(request.pdf_path, work_dir, marker_models, pages, settings, on_progress)
     if settings.skip_epub:
         return ConversionResult(work_dir, None)

@@ -71,6 +71,26 @@ def test_comic_conversion_reports_every_page_then_packaging(tmp_path):
     assert events[-1].stage is Stage.PACKAGING
 
 
+def test_comic_conversions_preserve_existing_epubs_with_the_same_name(tmp_path):
+    out = tmp_path / "out"
+    first_source = tmp_path / "a"
+    second_source = tmp_path / "b"
+    first_source.mkdir()
+    second_source.mkdir()
+    first_pdf = write_comic_pdf(first_source / "Volume.pdf", 1)
+    second_pdf = write_comic_pdf(second_source / "Volume.pdf", 2)
+
+    first = jobs.run_conversion(comic_request(first_pdf, out), FakeModels())
+    assert first.epub_path is not None
+    original = first.epub_path.read_bytes()
+    second = jobs.run_conversion(comic_request(second_pdf, out), FakeModels())
+
+    assert first.work_dir == out / "Volume"
+    assert second.work_dir == out / "Volume-2"
+    assert second.epub_path is not None and second.epub_path.is_file()
+    assert first.epub_path.read_bytes() == original
+
+
 def test_comic_enhance_borrows_the_enhancer_from_the_provider(tmp_path):
     pdf = write_comic_pdf(tmp_path / "manga.pdf", 1)
     models = FakeModels()
@@ -124,6 +144,32 @@ def test_skip_markdown_needs_an_existing_work_dir(tmp_path):
     request = jobs.ConversionRequest(tmp_path / "book.pdf", jobs.TextSettings(skip_markdown=True))
     with pytest.raises(FileNotFoundError):
         jobs.run_conversion(request, FakeModels())
+
+
+def test_skip_markdown_reuses_the_workspace_for_its_pdf(tmp_path, monkeypatch):
+    out = tmp_path / "out"
+    first_pdf = tmp_path / "a" / "book.pdf"
+    second_pdf = tmp_path / "b" / "book.pdf"
+    monkeypatch.setattr(
+        extraction, "extract_pdf", lambda path, models, config: extraction.Extraction(markdown=path.parent.name)
+    )
+    extract = jobs.TextSettings(skip_epub=True)
+    reuse = jobs.TextSettings(skip_epub=True, skip_markdown=True)
+    first = jobs.run_conversion(jobs.ConversionRequest(first_pdf, extract, out), FakeModels())
+    second = jobs.run_conversion(jobs.ConversionRequest(second_pdf, extract, out), FakeModels())
+
+    assert first.work_dir != second.work_dir
+    for pdf, original in [(first_pdf, first), (second_pdf, second)]:
+        result = jobs.run_conversion(jobs.ConversionRequest(pdf, reuse, out), FakeModels())
+        assert result.work_dir == original.work_dir
+        assert (result.work_dir / "book.md").read_text(encoding="utf-8") == pdf.parent.name
+
+
+def test_skip_markdown_can_reuse_a_legacy_workspace(tmp_path):
+    request = jobs.ConversionRequest(tmp_path / "book.pdf", jobs.TextSettings(skip_markdown=True, skip_epub=True))
+    request.work_dir.mkdir()
+    (request.work_dir / "book.md").write_text("Existing Markdown", encoding="utf-8")
+    assert jobs.run_conversion(request, FakeModels()).work_dir == request.work_dir
 
 
 def test_registry_keeps_one_kind_of_model_resident():
