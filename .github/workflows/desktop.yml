@@ -1,0 +1,50 @@
+name: Desktop packages
+
+on:
+  workflow_dispatch:
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: ubuntu-24.04
+            target: linux-x64
+          - host: windows-latest
+            target: win-x64
+    runs-on: ${{ matrix.host }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: '0.13.10'
+
+      - name: Build the archive
+        run: uv run --no-project scripts/build-desktop.py ${{ matrix.target }}
+
+      - name: Check the extracted Linux app
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          tar -xzf out/desktop/Epubmaxxing-linux-x64.tar.gz -C "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          XDG_DATA_HOME="$RUNNER_TEMP/epubmaxxing-data" ./Epubmaxxing-linux-x64/Epubmaxxing --check-worker
+
+      - name: Check the extracted Windows app
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Expand-Archive out/desktop/Epubmaxxing-win-x64.zip -DestinationPath $env:RUNNER_TEMP
+          Set-Location $env:RUNNER_TEMP
+          $check = Start-Process .\Epubmaxxing-win-x64\Epubmaxxing.exe -ArgumentList '--check-worker' -Wait -PassThru
+          if ($check.ExitCode -ne 0) { exit $check.ExitCode }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Epubmaxxing-${{ matrix.target }}
+          path: out/desktop/Epubmaxxing-${{ matrix.target }}.*
+          if-no-files-found: error

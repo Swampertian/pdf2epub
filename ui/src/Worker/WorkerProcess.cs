@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -13,39 +14,60 @@ public sealed class WorkerProcess : IAsyncDisposable
     private static readonly TimeSpan ShutdownTimeout = TimeSpan.FromSeconds(5);
 
     private readonly SemaphoreSlim _lifecycle = new(1);
+    private readonly CancellationTokenSource _stopping = new();
+    private readonly DesktopRuntime? _runtime;
     private Process? _process;
     private WorkerClient? _client;
     private WorkerInfo? _info;
     private string? _device;
+    private string? _fallback;
     private bool _disposed;
 
-    public async Task<(WorkerClient Client, WorkerInfo Info)> ConnectAsync(string? device)
+    public WorkerProcess()
     {
-        await _lifecycle.WaitAsync().ConfigureAwait(false);
+        var engine = Path.Combine(AppContext.BaseDirectory, "engine");
+        if (Directory.Exists(engine))
+            _runtime = new DesktopRuntime(engine);
+    }
+
+    public bool IsPackaged => _runtime is not null;
+    public bool OffersCuda => _runtime?.OffersCuda == true;
+
+    public async Task<(WorkerClient Client, WorkerInfo Info, string? Fallback)> ConnectAsync(
+        string? device, IProgress<string>? progress = null)
+    {
+        var cancellation = _stopping.Token;
+        await _lifecycle.WaitAsync(cancellation).ConfigureAwait(false);
         try
         {
             ObjectDisposedException.ThrowIf(_disposed, this);
             if (_device == device && _client is { Completion.IsCompleted: false } client && _info is not null)
-                return (client, _info);
+                return (client, _info, _fallback);
 
             await StopAsync().ConfigureAwait(false);
             try
             {
-                _process = StartProcess(device);
+                var (startInfo, actualDevice, fallback) = await PrepareLaunchAsync(device, progress, cancellation)
+                    .ConfigureAwait(false);
+                cancellation.ThrowIfCancellationRequested();
+                progress?.Report("Connecting to worker…");
+                _process = StartProcess(startInfo, actualDevice);
                 _process.BeginErrorReadLine();
                 var connection = new WorkerClient(_process.StandardInput.BaseStream, _process.StandardOutput.BaseStream);
                 _client = connection;
                 connection.Log += entry => Trace.WriteLine($"[{entry.Level}] {entry.Logger}: {entry.Message}", "Worker");
                 connection.StartListening();
 
-                using var timeout = new CancellationTokenSource(StartupTimeout);
+                using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
+                timeout.CancelAfter(StartupTimeout);
                 var info = await connection.InitializeAsync(timeout.Token).WaitAsync(timeout.Token).ConfigureAwait(false);
                 if (info.ProtocolVersion != SupportedProtocolVersion)
                     throw new InvalidDataException($"Unsupported worker protocol {info.ProtocolVersion}; expected {SupportedProtocolVersion}.");
 
                 _info = info;
                 _device = device;
-                return (connection, info);
+                _fallback = fallback;
+                return (connection, info, fallback);
             }
             catch
             {
@@ -59,21 +81,47 @@ public sealed class WorkerProcess : IAsyncDisposable
         }
     }
 
-    private static Process StartProcess(string? device)
+    private async Task<(ProcessStartInfo StartInfo, string? Device, string? Fallback)> PrepareLaunchAsync(
+        string? device, IProgress<string>? progress, CancellationToken cancellation)
     {
-        var startInfo = new ProcessStartInfo("uv")
+        if (_runtime is null)
         {
-            WorkingDirectory = FindRepositoryRoot(),
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            RedirectStandardInput = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-        };
- 
-        startInfo.ArgumentList.Add("run");
-        startInfo.ArgumentList.Add("--no-sync");
-        startInfo.ArgumentList.Add("pdf2epub-worker");
+            var development = new ProcessStartInfo("uv") { WorkingDirectory = FindRepositoryRoot() };
+            development.ArgumentList.Add("run");
+            development.ArgumentList.Add("--no-sync");
+            development.ArgumentList.Add("pdf2epub-worker");
+            return (development, device, null);
+        }
+
+        string? fallback = null;
+        if (device == "cuda" || (device is null && _runtime.HasCudaRuntime))
+        {
+            if (!_runtime.OffersCuda || !NativeLibrary.TryLoad("libcuda.so.1", out var driver))
+            {
+                fallback = "NVIDIA driver unavailable";
+            }
+            else
+            {
+                NativeLibrary.Free(driver);
+                var cuda = await _runtime.PrepareAsync("cu132", progress, cancellation).ConfigureAwait(false);
+                progress?.Report("Checking CUDA…");
+                if (await _runtime.CanUseCudaAsync(cuda, cancellation).ConfigureAwait(false))
+                    return (_runtime.StartWorker(cuda), "cuda", null);
+                fallback = "CUDA check failed";
+            }
+        }
+
+        var cpu = await _runtime.PrepareAsync("cpu", progress, cancellation).ConfigureAwait(false);
+        return (_runtime.StartWorker(cpu), "cpu", fallback);
+    }
+
+    private static Process StartProcess(ProcessStartInfo startInfo, string? device)
+    {
+        startInfo.UseShellExecute = false;
+        startInfo.CreateNoWindow = true;
+        startInfo.RedirectStandardInput = true;
+        startInfo.RedirectStandardOutput = true;
+        startInfo.RedirectStandardError = true;
         if (device is not null)
         {
             startInfo.ArgumentList.Add("--device");
@@ -121,6 +169,7 @@ public sealed class WorkerProcess : IAsyncDisposable
         _client = null;
         _info = null;
         _device = null;
+        _fallback = null;
 
         if (process is null || process.HasExited)
             return;
@@ -151,6 +200,8 @@ public sealed class WorkerProcess : IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
+        // Stop provisioning before waiting for the connection lock.
+        await _stopping.CancelAsync().ConfigureAwait(false);
         await _lifecycle.WaitAsync().ConfigureAwait(false);
         try
         {

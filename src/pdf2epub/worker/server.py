@@ -311,3 +311,7 @@ def main(argv: list[str] | None = None) -> int:
     stdin = io.TextIOWrapper(sys.stdin.buffer, encoding="utf-8", errors="replace")
     server.serve(stdin)
     return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

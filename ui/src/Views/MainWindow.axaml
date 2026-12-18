@@ -393,6 +393,8 @@
           <TextBlock Text="Conversion device" Classes="caption" />
           <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding Device}"
                     IsEnabled="{Binding CanChangeDevice}" />
+          <TextBlock Text="{Binding DeviceHelp}" IsVisible="{Binding !!DeviceHelp}"
+                     Classes="caption" TextWrapping="Wrap" />
           <TextBlock Text="Output folder" Classes="caption" Margin="0,12,0,0" />
           <TextBlock Text="{Binding OutputDirectory}" TextWrapping="Wrap" />
           <StackPanel Orientation="Horizontal" Spacing="{StaticResource SpaceSmall}"

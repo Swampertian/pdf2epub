@@ -54,7 +54,11 @@ public partial class MainViewModel
     [ObservableProperty]
     private bool _isProgressIndeterminate;
 
-    public string[] Devices { get; } = ["Automatic", "CPU", "CUDA", "MPS"];
+    public string[] Devices => !_worker.IsPackaged ? ["Automatic", "CPU", "CUDA", "MPS"]
+        : _worker.OffersCuda ? ["Automatic", "CPU", "CUDA"] : ["Automatic", "CPU"];
+    public string? DeviceHelp => _worker.OffersCuda
+        ? "CUDA is optional. Selecting it downloads several GB on the next conversion. Automatic uses CUDA only once installed."
+        : null;
     public bool CanChangeDevice => !IsConverting && !IsConnecting;
 
     private static string DocumentsDirectory()
@@ -75,23 +79,31 @@ public partial class MainViewModel
 
     partial void OnDeviceChanged(string value)
     {
-        if (_client is not null)
+        if (_client is not null && !_worker.IsPackaged)
             _ = ConnectWorkerAsync();
     }
 
-    private async Task<(WorkerClient Client, WorkerInfo Info)?> ConnectWorkerAsync()
+    private async Task<(WorkerClient Client, WorkerInfo Info, string? Fallback)?> ConnectWorkerAsync()
     {
         IsConnecting = true;
         WorkerStatus = "Connecting to worker…";
         try
         {
-            var connection = await _worker.ConnectAsync(WorkerDevice);
+            var progress = new Progress<string>(status =>
+            {
+                if (IsConnecting)
+                    WorkerStatus = status;
+            });
+            var connection = await _worker.ConnectAsync(WorkerDevice, progress);
             if (!ReferenceEquals(_client, connection.Client))
             {
                 _client = connection.Client;
                 _ = ObserveConnectionAsync(connection.Client);
             }
-            WorkerStatus = $"Worker connected · {Device}";
+            var device = connection.Info.Device?.ToUpperInvariant() ?? Device;
+            WorkerStatus = connection.Fallback is { } reason
+                ? $"Worker connected · {device} ({reason})"
+                : $"Worker connected · {device}";
             return connection;
         }
         catch (Exception error)
