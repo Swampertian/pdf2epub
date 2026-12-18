@@ -1,4 +1,5 @@
 """PDF -> Markdown extraction with marker-pdf. No file output happens here."""
+import logging
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -7,6 +8,8 @@ from typing import Any, Optional
 from PIL import Image
 
 from . import marker_progress
+
+log = logging.getLogger(__name__)
 
 
 @dataclass
@@ -133,11 +136,24 @@ def render_cover(pdf_path: Path, height: int = 1600) -> Image.Image:
 
 
 def extract_pdf(pdf_path: Path, models: dict, config: Optional[dict[str, Any]] = None) -> Extraction:
-    """Run marker on one PDF (config from marker_config()) and return its output."""
+    """
+    Run marker on one PDF (config from marker_config()) and return its output.
+
+    Uses marker_memory.LeanPdfConverter, whose RAM does not grow with every
+    page image of the book, when the installed marker is the one it patches.
+    """
     from marker.converters.pdf import PdfConverter
 
+    from . import marker_memory
+
     config = dict(config or {})
-    converter = PdfConverter(config=config, artifact_dict=models)
+    converter_class = PdfConverter
+    if marker_memory.versions_supported():
+        converter_class = marker_memory.LeanPdfConverter
+    else:
+        log.warning("marker or surya is not the release marker_memory patches; "
+                    "page images stay in RAM for the whole conversion")
+    converter = converter_class(config=config, artifact_dict=models)
     marker_progress.install()  # after PdfConverter loaded its builders and processors
     rendered = converter(str(pdf_path))
     return Extraction(
