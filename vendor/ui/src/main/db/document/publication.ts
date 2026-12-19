@@ -41,7 +41,7 @@ export interface PublicationDocument extends Identifiable, Timestampable {
     lcpRightsPrints?: number[];
 
     hash: string;
-    sourceFormat?: "cbz";
+    sourceFormat?: "cbz" | "pdf2epub";
 
     opdsPublicationStringified?: string;
     opdsPublicationView?: IOpdsPublicationView;

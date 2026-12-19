@@ -15,11 +15,12 @@ import { diMainGet } from "readium-desktop/main/di";
 import type { IPdfMetadataFallback } from "readium-desktop/main/pdf/manifest";
 import { pdfPackager } from "readium-desktop/main/pdf/packager";
 import { cbzPackager } from "readium-desktop/main/cbz/packager";
+import { pdf2epubConvert, pdf2epubRoot } from "readium-desktop/main/pdf2epub/converter";
 import { lpfToAudiobookConverter } from "readium-desktop/main/w3c/lpf/toAudiobook";
 // eslint-disable-next-line local-rules/typed-redux-saga-use-typed-effects
 import { call } from "redux-saga/effects";
 import { SagaGenerator } from "typed-redux-saga";
-import { call as callTyped } from "typed-redux-saga/macro";
+import { call as callTyped, cancelled as cancelledTyped } from "typed-redux-saga/macro";
 
 import { importLcplFromFS } from "./importLcplFromFs";
 import { importPublicationFromFS } from "./importPublicationFromFs";
@@ -104,6 +105,18 @@ export function* importFromFsService(
             // convert .lpf to .audiobook === .webpub
             [publicationFilePath, cleanFct] = yield* callTyped(() => lpfToAudiobookConverter(filePath));
 
+        } else if (isPDF && pdf2epubRoot()) {
+
+            debug("SPIKE: PDF converted to EPUB by the pdf2epub worker");
+            const abort = new AbortController();
+            try {
+                [publicationFilePath, cleanFct] = yield* callTyped(() => pdf2epubConvert(filePath,
+                    (p) => debug("pdf2epub progress", p.stage, p.current, p.total), abort.signal));
+            } finally {
+                if (yield* cancelledTyped()) {
+                    abort.abort();
+                }
+            }
         } else if (isPDF) {
 
             debug("is a PDF file need a converter");
@@ -118,7 +131,7 @@ export function* importFromFsService(
 
         try {
             publicationDocument = yield* callTyped(
-                () => importPublicationFromFS(publicationFilePath, willBeImmediatelyFollowedByOpen, hash, lcpHashedPassphrase, preservedIdentifier, isCBZ ? "cbz" : undefined));
+                () => importPublicationFromFS(publicationFilePath, willBeImmediatelyFollowedByOpen, hash, lcpHashedPassphrase, preservedIdentifier, isCBZ ? "cbz" : (isPDF && pdf2epubRoot() ? "pdf2epub" : undefined)));
         } finally {
             if (cleanFct) {
                 yield call(() => cleanFct());

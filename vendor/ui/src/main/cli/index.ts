@@ -201,7 +201,7 @@ const yargsInit = () =>
 
                         const ext = path.extname(fp);
                         const isPDF = isAcceptedExtension("pdf", ext);
-                        if (isPDF) {
+                        if (isPDF && !process.env.PDF2EPUB_ROOT) { // SPIKE
                             process.stderr.write("import PDF from CLI is not allowed: " + fp + EOL);
                             __returnCode = 1;
                             continue;
