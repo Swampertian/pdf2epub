@@ -1,0 +1,1548 @@
+{
+    "accessibility": {
+        "annotationNote": "Nota de anotação",
+        "bookMenu": "Menu",
+        "bookmarkNote": "Nota de marcador",
+        "cancelDownload": "Cancelar download: {{- title}}",
+        "closeDialog": "Fechar",
+        "closeNotification": "Fechar notificação",
+        "copyNotificationInstruction": "Copiar notificação",
+        "decreaseSetting": "Diminuir {{- setting}}",
+        "downloadProgress": "Progresso do download: {{- title}}",
+        "downloadProgressUnknown": "O progresso do download é desconhecido.",
+        "editTag": "Editar etiqueta {{- tag}}",
+        "favoriteCatalog": "Catálogo favorito: {{- title}}",
+        "increaseSetting": "Aumentar {{- setting}}",
+        "leftSlideButton": "Deslizar para a esquerda",
+        "loading": "Carregando…",
+        "mainContent": "conteúdo principal",
+        "notificationCopied": "Copiado para a área de transferência:",
+        "notificationCopyFailed": "Não foi possível copiar a notificação",
+        "printPage": "Página {{page}}",
+        "publicationDetails": "{{- field}}: {{- title}}",
+        "resetSetting": "Redefinir {{- setting}}",
+        "rightSlideButton": "Deslizar para a direita",
+        "searching": "Pesquisando…",
+        "skipLink": "Ir para o conteúdo",
+        "toolbar": "barra de ferramentas"
+    },
+    "apiapp": {
+        "documentation": "Documentação do Thorium",
+        "howItWorks": "Como funciona?",
+        "informations": "No Brasil, ainda não há bibliotecas públicas que fornecem um catálogo legível por máquina (semelhante ao OPDS, mas não idêntico), permitindo aos utilizadores descarregar publicações digitais da sua estante pessoal. A integração desta tecnologia no Thorium Reader permite que você baixe um e-book ou audiolivro diretamente no Thorium Reader para leitura instantânea.\nComo conectar sua conta da biblioteca pública brasileira ao Thorium Reader quando for viável? É simples. Insira uma cidade ('São Paulo') ou parte do nome da biblioteca no campo Pesquisar e clique no botão Pesquisar. Uma lista de bibliotecas públicas correspondentes à sua pesquisa aparecerá. Selecione uma biblioteca e clique em Adicionar. Na lista atualizada de catálogos, selecione esta biblioteca: um formulário de autenticação é exibido. Digite seu nome de usuário/endereço de e-mail e senha e clique em Login. Agora você pode ver o conteúdo da sua estante pessoal, da qual pode baixar e ler os e-books e audiolivros emprestados anteriormente.",
+        "noLibraryFound": "Nenhuma biblioteca encontrada ({{- name}})"
+    },
+    "app": {
+        "edit": {
+            "copy": "Copiar",
+            "cut": "Cortar",
+            "paste": "Colar",
+            "print": "Imprimir",
+            "redo": "Refazer",
+            "selectAll": "Selecionar tudo",
+            "title": "Editar",
+            "undo": "Desfazer"
+        },
+        "hide": "Ocultar {{- appName}}",
+        "quit": "Sair de {{- appName}}",
+        "session": {
+            "exit": {
+                "askBox": {
+                    "button": {
+                        "no": "Não",
+                        "yes": "Sim"
+                    },
+                    "help": "Ative isso se quiser que as janelas do leitor estejam abertas quando fechar o aplicativo para reabrir automaticamente no próximo lançamento.",
+                    "message": "Salvar e restaurar a sessão de leitura",
+                    "title": "Salvar sessão?"
+                }
+            }
+        },
+        "update": {
+            "message": "Nova versão disponível, clique para saber mais.",
+            "title": "Atualização de software da {{- appName}}.",
+            "whatsnew": "Uma nova versão foi instalada; clique para saber mais"
+        },
+        "window": {
+            "showLibrary": "Mostrar biblioteca / estante",
+            "trayHint": "O {{- appName}} continua em execução na área de notificação. Clique no ícone na bandeja para exibir a biblioteca.",
+            "trayTooltip": "{{- appName}} - clique para exibir ou ocultar a biblioteca"
+        }
+    },
+    "catalog": {
+        "AddToFavorites": "Adicionar aos favoritos",
+        "about": {
+            "title": "Sobre {{- appName}}"
+        },
+        "addBookToLib": "Importar",
+        "addTags": "Adicionar tag",
+        "addTagsButton": "Adicionar",
+        "allBooks": "Todos os livros",
+        "bookInfo": "Sobre este livro",
+        "column": {
+            "ascending": "ascendente",
+            "descending": "descendente",
+            "unsorted": "não ordenado"
+        },
+        "customization": {
+            "fallback": {
+                "description": "Nenhuma descrição do perfil",
+                "publications": "Publicações do perfil",
+                "screen": "Sem título",
+                "title": "Título do perfil"
+            }
+        },
+        "delete": "Apagar",
+        "deleteBook": "Remover",
+        "deleteTag": "Apagar a tag",
+        "description": "Descrição",
+        "downloaded": "Baixado",
+        "emptyTagList": "Você não tem livro marcado.",
+        "entry": {
+            "continueReading": "Retomar a leitura",
+            "lastAdditions": "Adicionado recentemente"
+        },
+        "export": "Exportar",
+        "exportAnnotation": "Exportar notas",
+        "format": "Formato",
+        "importAnnotation": "Importar notas",
+        "lang": "Idioma",
+        "lastRead": "Última leitura",
+        "logout": "Logout",
+        "missing": "Arquivos ausentes",
+        "missingUnavailableDescription": "Não é possível abrir esta publicação porque os arquivos armazenados nela estão indisponíveis. Importe-a novamente ou acesse Configurações e, em seguida, Armazenamento, para adicionar ou alterar o armazenamento adicional.",
+        "moreInfo": "Detalhes da publicação",
+        "myBooks": "Meus livros",
+        "noPublicationHelpL1": "Solte um arquivo aqui",
+        "noPublicationHelpL2": "ou use o botão \"{{- importTitle }}\" acima.",
+        "noPublicationHelpL3": "Arquivos protegidos por LCP são suportados.",
+        "noPublicationHelpL4": "Extensões suportadas:",
+        "numberOfPages": "Número de páginas",
+        "opds": {
+            "auth": {
+                "alternativeLogin": "Login alternativo",
+                "cancel": "Cancelar",
+                "external": "A página de login será aberta em seu navegador, siga as instruções. Uma vez conectado, o navegador web irá devolvê-lo a esta aplicação.",
+                "externalBrowserInstructions": "Se o navegador não abrir automaticamente, clique no link a seguir.",
+                "fallback": "Em caso de problemas de login com o método padrão do navegador web, tente novamente com o método alternativo da aplicação.",
+                "login": "Login",
+                "openExternalBrowser": "Abrir navegador externo",
+                "password": "Senha",
+                "register": "Registrar-se",
+                "retry": "Tente novamente",
+                "unauthorized": "Não autorizado",
+                "username": "Usuário / E-mail"
+            },
+            "info": {
+                "availableSince": "Desde {{- date}}",
+                "availableState": {
+                    "available": "Disponível",
+                    "ready": "Pronto",
+                    "reserved": "Reservado",
+                    "unavailable": "Indisponível",
+                    "unknown": "Desconhecido"
+                },
+                "availableUntil": "Até {{- date}}",
+                "copyAvalaible": "Disponível",
+                "copyTotal": "Cópias",
+                "holdPosition": "Sua posição de espera",
+                "holdTotal": "Reservado",
+                "numberOfItems": "Número de ítens",
+                "priveValue": "Preço",
+                "state": "Estado"
+            }
+        },
+        "openFolder": "Abrir diretório",
+        "publisher": "Editora",
+        "readBook": "Ler",
+        "released": "Publicado em",
+        "removeFromFavorites": "Remover dos favoritos",
+        "selectTableHeaders": "Selecionar colunas para exibir",
+        "sort": "Ordenar por",
+        "tag": "Tag",
+        "tags": "Tags",
+        "update": "Editar",
+        "userProfile": {
+            "available": "Disponível: {{count}}",
+            "edit": "Editar perfil",
+            "holds": "Retenções",
+            "loading": "Carregando conta…",
+            "loans": "Empréstimos",
+            "title": "Conta",
+            "unavailable": "As informações do perfil não estão disponíveis."
+        }
+    },
+    "dialog": {
+        "annotations": {
+            "descAuthor": "por '{{- author}} '",
+            "descCreator": "criado por",
+            "descList_one": "{{- count}} A nota de {{- creator}} será importada em '{{- title}}' {{- author}}",
+            "descList_many": "{{- count}} As notas de {{- creator}} serão importadas em '{{- title}}' {{- author}}",
+            "descList_other": "{{- count}} As notas de {{- creator}} serão importadas em '{{- title}}' {{- author}}",
+            "descNewer_one": "Conflito: {{- count}} nota mais recente",
+            "descNewer_many": "Conflito(s): {{- count}} notas mais recentes",
+            "descNewer_other": "Conflito(s): {{- count}} notas mais recentes",
+            "descOlder_one": "Conflito: {{- count}} nota mais antiga",
+            "descOlder_many": "Conflito(s): {{- count}} notas mais antigas",
+            "descOlder_other": "Conflito(s): {{- count}} notas mais antigas",
+            "descTitle": "Título de anotações: ",
+            "importAll": "Importar todas as notas",
+            "importWithoutConflict": "Importar apenas notas sem conflito",
+            "origin": "Publicação de origem: '{{- title}}' {{- author}}",
+            "title": "Importar notas?"
+        },
+        "cancel": "Cancelar",
+        "customization": {
+            "splashscreen": {
+                "dontShow": "Não mostre mais",
+                "fallbackWelcomeScreen": "Nenhuma tela de boas-vindas fornecida",
+                "state": "Estado: {{- state}}",
+                "title": "Provisionar e ativar o perfil de personalização"
+            }
+        },
+        "deleteAnnotations": "Excluir anotações?",
+        "deleteAnnotationsText_one": "Tem certeza de que deseja excluir {{- count}} nota?",
+        "deleteAnnotationsText_many": "Tem certeza de que deseja excluir {{- count}} notas?",
+        "deleteAnnotationsText_other": "Tem certeza de que deseja excluir {{- count}} notas?",
+        "deleteBookmarks": "Excluir marcadores?",
+        "deleteBookmarksText_one": "Tem certeza de que deseja excluir {{- count}} marcador?",
+        "deleteBookmarksText_many": "Tem certeza de que deseja excluir {{- count}} marcadores?",
+        "deleteBookmarksText_other": "Tem certeza de que deseja excluir {{- count}} marcadores?",
+        "deleteFeed": "Deseja excluir este catálogo?",
+        "deletePublication": "Deseja excluir esta publicação?",
+        "deletePublicationWithNotes": "Aviso: esta publicação tem anotações e/ou marcadores, eles serão excluídos também! (se você quiser mantê-los, certifique-se de exportar as notas antes de remover a publicação)",
+        "import": "Deseja importar estes arquivos:",
+        "importError": "ocorreu um erro, verifique a extensão do arquivo ({{acceptedExtension}})",
+        "renew": "Renovar/estender o empréstimo?",
+        "return": "Devolver publicação?",
+        "yes": "Sim"
+    },
+    "error": {
+        "errorBox": {
+            "error": "Mensagem de erro:",
+            "message": "Erro em {{- filename}}",
+            "title": "Erro interno em {{- appName}}"
+        }
+    },
+    "header": {
+        "allBooks": "Todos os livros",
+        "catalogs": "Catálogos",
+        "downloads": "Downloads",
+        "fitlerTagTitle": "Filtrar por tag",
+        "gridTitle": "Grade",
+        "home": "Menu Estante",
+        "homeTitle": "Início",
+        "importTitle": "Importar publicação",
+        "listTitle": "Tabela",
+        "myCatalogs": "Meus catálogos",
+        "refreshTitle": "Recarregar",
+        "searchPlaceholder": "Buscar",
+        "searchTitle": "Iniciar uma busca",
+        "settings": "Configurações",
+        "settingsLabel": "Configurações do aplicativo",
+        "viewMode": "Modo de visualização"
+    },
+    "library": {
+        "filter": {
+            "addFilters": "Adicionar filtros",
+            "filterBy": "Filtrar por",
+            "selectOption": "Selecionar um item"
+        },
+        "lcp": {
+            "hidePassphrase": "Esconder a senha",
+            "hint": "Dica :",
+            "open": "Abrir",
+            "password": "Senha",
+            "sentence": "Insira a senha desta publicação protegida por LCP",
+            "showPassphrase": "Mostrar a senha",
+            "urlHint": "Esqueceu sua senha? O suporte está disponível.",
+            "whatIsLcp?": "O que é LCP?",
+            "whatIsLcpInfoDetails": "LCP significa 'Proteção de Conteúdo Licenciado'.",
+            "whatIsLcpInfoDetailsLink": "Para saber mais, clique neste link para o site do EDRLab."
+        },
+        "sorting": {
+            "addSorting": "Adicionar ordenação",
+            "author": "Autor",
+            "language": "Idioma",
+            "readingState": "Estado da leitura",
+            "sortBy": "Ordenar por: ",
+            "title": "Título"
+        }
+    },
+    "message": {
+        "annotations": {
+            "alreadyImported": "Todas as notas já estão importadas.",
+            "emptyFile": "Não há notas disponíveis no arquivo.",
+            "nothing": "Não há nota pronta para ser importada, abortando a importação",
+            "success": "Importação concluída com sucesso."
+        },
+        "diagnostics": {
+            "category": "Categoria: {{- category}}",
+            "causedBy": "Causado por:",
+            "downloadSource": "Fonte de download: {{- source}}",
+            "error": "Erro",
+            "httpStatus": "Status HTTP: {{- status}}",
+            "invalidUrl": "[URL inválida]",
+            "source": "Fonte: {{- source}}",
+            "url": "URL: {{- url}}"
+        },
+        "download": {
+            "cancelled": "Download cancelado.",
+            "errors": {
+                "failed": "Download falhou.",
+                "hashMismatch": "Falha na verificação de integridade do arquivo baixado: hash SHA-256 esperado {{- expected}}, obtido {{- actual}}.",
+                "httpGet": "Falha no download HTTP: {{- statusMessage}} ({{- statusCode}}) [{{- url}}]",
+                "invalidFilename": "O nome do arquivo de download temporário é inválido.",
+                "invalidLink": "O link de download é inválido.",
+                "invalidTempDirectory": "O diretório temporário de download é inválido.",
+                "lengthMismatch": "Falha na verificação de integridade do arquivo baixado: esperavam-se {{- expected}} bytes, foram obtidos {{- actual}} bytes.",
+                "pathMissing": "O caminho do arquivo baixado está ausente.",
+                "publicationLinkMissing": "A licença não contém um link para download da publicação.",
+                "readStreamMissing": "O fluxo de download está indisponível.",
+                "streamClosed": "O fluxo de download foi encerrado antes da conclusão.",
+                "tooManyFilenameAttempts": "Não foi possível criar um nome de arquivo temporário exclusivo para download: {{- path}}"
+            },
+            "failed": "Não foi possível baixar de “{{- hostname}}”. Tente novamente.",
+            "integrityFailed": "O download a partir de “{{- hostname}}” está incompleto ou corrompido. Tente novamente.",
+            "saveFailed": "Não foi possível salvar o download. Verifique o armazenamento disponível e as permissões.",
+            "startedWithTitle": "Baixando {{- title}}."
+        },
+        "import": {
+            "alreadyImport": "{{- title}} já foi importado.",
+            "errors": {
+                "acquisitionUrlMissing": "A URL de download da publicação está ausente ou é inválida.",
+                "cbzNoImages": "O arquivo CBZ não contém nenhuma imagem compatível.",
+                "contextMissing": "ausente",
+                "daisyConversionFailed": "Não foi possível converter a publicação DAISY.",
+                "manifestContext": "Manifesto de publicação não reconhecido: @context em {{- url}}: {{- ctx}}",
+                "manifestImportFailed": "A importação do manifesto da publicação falhou.",
+                "manifestInvalidJson": "JSON inválido no manifesto da publicação em {{- url}}.",
+                "manifestMissing": "O manifesto da publicação está ausente.",
+                "manifestNotFound": "Nenhum manifesto de publicação foi encontrado em {{- url}}.",
+                "manifestParsingFailed": "Não foi possível analisar o manifesto da publicação em {{- url}}.",
+                "noImportResult": "A importação não retornou uma publicação.",
+                "notImported": "A publicação não pôde ser adicionada à biblioteca.",
+                "profileAssetUrl": "URL de publicação de perfil inválida: {{- path}}",
+                "profileEmpty": "O arquivo ZIP do perfil personalizado está vazio.",
+                "profileEntryMissing": "Publicação não encontrada no perfil personalizado: {{- path}}",
+                "profileMissing": "Perfil personalizado não encontrado: {{- id}}",
+                "profileNotZip": "O perfil personalizado não é um arquivo ZIP."
+            },
+            "failed": "Não foi possível importar “{{- name}}”.",
+            "invalidLicense": "Não foi possível importar “{{- name}}”. A licença da publicação é inválida.",
+            "invalidPublication": "Não foi possível importar “{{- name}}”. O manifesto da publicação está ausente.",
+            "lcpLicenseMalformed": "Licença LCP malformada.",
+            "success": "A importação de {{- title}} terminou.",
+            "unsupportedFormat": "Não foi possível importar “{{- name}}”. Este formato de arquivo não é compatível."
+        },
+        "notifications": {
+            "annotationImportFailed": "Não foi possível importar as anotações. Verifique se o arquivo é uma exportação de anotações válido.",
+            "annotationPublicationUnavailable": "Não foi possível importar as anotações porque a publicação está indisponível. Tente importar a publicação novamente.",
+            "annotationStopPlayback": "Interrompa a leitura em voz alta ou a reprodução de áudio antes de criar uma anotação.",
+            "authenticationFailed": "Não foi possível entrar neste catálogo. Verifique sua conexão e tente novamente.",
+            "catalogLinkFailed": "Não foi possível adicionar este catálogo. Verifique o link e sua conexão.",
+            "catalogUpdateFailed": "Não foi possível atualizar este catálogo. Verifique as configurações dele e tente novamente.",
+            "copyLimit": "A cota de exemplares para esta publicação foi esgotada.",
+            "deleteFailed": "Não foi possível excluir esta publicação. Tente novamente.",
+            "exportFailed": "Não é possível exportar esta publicação. Verifique a pasta de destino e o espaço em disco disponível.",
+            "openFileFailed": "Não é possível abrir este arquivo. Verifique se ele está disponível e se utiliza um formato compatível.",
+            "openLinkFailed": "Não foi possível abrir este link de publicação. Verifique o link e tente novamente.",
+            "printLimit": "A cota de impressão para esta publicação foi esgotada.",
+            "profileActivationFailed": "Não é possível ativar este perfil. Verifique o pacote do perfil ou entre em contato com o fornecedor dele.",
+            "profileBusy": "Outra operação de perfil está em andamento. Aguarde a conclusão e tente novamente.",
+            "profileDeleteFailed": "",
+            "profileOlderVersion": "",
+            "profileProvisionFailed": "Não foi possível instalar este perfil. Verifique o pacote do perfil ou entre em contato com o fornecedor dele.",
+            "profileTimeout": "A instalação do perfil excedeu o tempo limite. Verifique sua conexão e tente novamente.",
+            "profileVersionConflict": "",
+            "publicationUnavailable": "Esta publicação está indisponível. Tente importá-la novamente.",
+            "readingPositionFailed": "Não foi possível determinar sua posição de leitura. Tente novamente.",
+            "recoveryPartialFailure": "{{- recovered}} publicações recuperadas; {{- failed}} publicações não puderam ser recuperadas.",
+            "renewFailed": "Não é possível renovar este empréstimo. Tente novamente ou entre em contato com sua biblioteca.",
+            "returnFailed": "Não foi possível devolver este empréstimo. Tente novamente ou entre em contato com sua biblioteca.",
+            "storageRefreshFailed": "A configuração de armazenamento foi salva, mas não foi possível atualizar a biblioteca. Tente atualizar a biblioteca.",
+            "tagsFailed": "Não foi possível salvar as etiquetas da publicação. Tente novamente."
+        },
+        "open": {
+            "failed": "Não foi possível abrir esta publicação.",
+            "folderNotFound": "O diretório de publicação não pôde ser encontrado. Importe-o novamente ou configure o armazenamento adicional em Configurações > Armazenamento.",
+            "missingLicense": "Não foi possível abrir esta publicação. Ela está criptografada, mas a sua licença LCP está ausente."
+        },
+        "storage": {
+            "recovery": {
+                "failure": "A recuperação da publicação falhou.",
+                "success_one": "{{- count}} publicação recuperada.",
+                "success_many": "{{- count}} publicações recuperadas.",
+                "success_other": "{{- count}} publicações recuperadas."
+            },
+            "removed": "Diretório de publicação removido.",
+            "updateFailed": "Falha ao atualizar o diretório de publicação: {{- message}}",
+            "updated": "Diretório de publicações atualizado."
+        },
+        "wipeData": "Os dados de login foram limpos (tokens e cookies de acesso)"
+    },
+    "opds": {
+        "addForm": {
+            "addButton": "Adicionar",
+            "name": "Nome:",
+            "namePlaceholder": "Nome",
+            "url": "Link:",
+            "urlPlaceholder": "Link"
+        },
+        "addFormApiapp": {
+            "title": "Adicionar conta de biblioteca"
+        },
+        "addMenu": "Adicionar origem OPDS",
+        "breadcrumbRoot": "Catálogos",
+        "browserMenu": {
+            "history": "Histórico",
+            "options": "Opções do catálogo",
+            "profile": "Perfil do usuário",
+            "wishlist": "Lista de desejos"
+        },
+        "color": {
+            "blue": "Azul",
+            "gray": "Cinza",
+            "green": "Verde",
+            "orange": "Laranja",
+            "pink": "Rosa",
+            "purple": "Roxo",
+            "red": "Vermelho",
+            "title": "Cor do catálogo",
+            "yellow": "Amarelo"
+        },
+        "documentation": "Site oficial do OPDS",
+        "empty": "Nenhuma publicação encontrada",
+        "firstPage": "Primeira",
+        "informations": "Imagine um mundo onde você possa explorar e baixar publicações digitais de bibliotecas públicas e livrarias digitais com apenas alguns cliques. Isso é exatamente o que o formato de catálogo Open Publication Distribution System (OPDS) oferece. Com o OPDS, você pode navegar por catálogos de vários fornecedores de e-books, inscrever-se, pedir emprestado, comprar uma publicação ou visitar sua estante pessoal. Você pode até baixar um e-book ou audiolivro diretamente no Thorium Reader para leitura instantânea.\nEntão, como você encontra um catálogo OPDS? É simples. Procure um hiperlink (URL) que leva ao catálogo. Copie este URL no campo Link acima. Lembre-se de que não existe um balcão único para todos os catálogos OPDS ativos. Você precisará entrar em contato com a biblioteca ou livraria de sua preferência e solicitar o URL do catálogo OPDS. Se você não sabe por onde começar, a Wikipedia possui alguns registros de catálogos OPDS em vários idiomas que podem ser úteis.\nO campo Nome é deixado conforme sua conveniência; ele fornece uma maneira fácil de identificar o feed no Thorium Reader.",
+        "lastPage": "Última",
+        "menu": {
+            "aboutBook": "Sobre este livro",
+            "addExtract": "Importar o excerto",
+            "cancelHold": "Cancelar retenção",
+            "cancelHoldError": "Não é possível cancelar esta retenção. Tente novamente.",
+            "goBuyBook": "Comprar este livro",
+            "goLoanBook": "Emprestar publicação",
+            "goRevokeLoanBook": "Revogar empréstimo",
+            "goSubBook": "Subscrever",
+            "placeHold": "Colocar uma retenção"
+        },
+        "network": {
+            "error": "Erro ao acessar o feed",
+            "noInternet": "Sem Internet",
+            "noInternetMessage": "Tente: checar o cabo de rede, modem, router ou wifi",
+            "reject": "Desculpe, erro inesperado!",
+            "timeout": "Houve um timeout na rede, por favor tente novamente mais tarde"
+        },
+        "next": "Próximo",
+        "previous": "Anterior",
+        "registry": {
+            "empty": "Nenhum catálogo encontrado.",
+            "error": "Não foi possível pesquisar no registro. Tente novamente.",
+            "loading": "Pesquisando em catálogos…",
+            "title": "Pesquisar em catálogos"
+        },
+        "resumeBrowsing": "Retornar à navegação",
+        "shelf": "Estante",
+        "updateForm": {
+            "name": "Nome:",
+            "title": "Editar catálogo OPDS",
+            "updateButton": "Editar",
+            "url": "Link:"
+        },
+        "whatIsOpds": "O que é OPDS?"
+    },
+    "publ-a11y-display-guide": {
+        "accessibility-summary": {
+            "accessibility-summary-title": "informações suplementares de acessbilidade fornecidas pelo editor"
+        },
+        "additional-accessibility-information": {
+            "additional-accessibility-information-aria": {
+                "compact": "Funções de acessibilidade ARIA incluídas",
+                "descriptive": "O conteúdo está aprimorado com funções da ARIA para otimizar a organização e facilitar a navegação"
+            },
+            "additional-accessibility-information-audio-descriptions": {
+                "compact": "Audiodescrições",
+                "descriptive": "Audiodescrições"
+            },
+            "additional-accessibility-information-braille": {
+                "compact": "Braille",
+                "descriptive": "Braille"
+            },
+            "additional-accessibility-information-full-ruby-annotations": {
+                "compact": "Anotações ruby completas",
+                "descriptive": "Anotações ruby completas"
+            },
+            "additional-accessibility-information-high-contrast-between-foreground-and-background-audio": {
+                "compact": "Alto contraste entre o primeiro plano e o áudio de fundo",
+                "descriptive": "Alto contraste entre o primeiro plano e o áudio de fundo"
+            },
+            "additional-accessibility-information-high-contrast-between-text-and-background": {
+                "compact": "Alto contraste entre texto e fundo",
+                "descriptive": "Alto contraste entre texto e fundo"
+            },
+            "additional-accessibility-information-large-print": {
+                "compact": "Caracteres ampliados",
+                "descriptive": "Caracteres ampliados"
+            },
+            "additional-accessibility-information-page-breaks": {
+                "compact": "Quebras de página incluídas",
+                "descriptive": "Quebras de página da fonte impressa original incluídas"
+            },
+            "additional-accessibility-information-ruby-annotations": {
+                "compact": "Algumas anotações Ruby",
+                "descriptive": "Algumas anotações Ruby"
+            },
+            "additional-accessibility-information-sign-language": {
+                "compact": "Língua de Sinais",
+                "descriptive": "Língua de Sinais"
+            },
+            "additional-accessibility-information-tactile-graphics": {
+                "compact": "Gráficos táteis incluídos",
+                "descriptive": "Gráficos táteis foram integrados para facilitar o acesso a elementos visuais para pessoas cegas"
+            },
+            "additional-accessibility-information-tactile-objects": {
+                "compact": "Objetos táteis em 3D",
+                "descriptive": "Objetos táteis em 3D"
+            },
+            "additional-accessibility-information-text-to-speech-hinting": {
+                "compact": "Dicas de texto-para-fala fornecidas",
+                "descriptive": "Dicas de texto-para-fala fornecidas"
+            },
+            "additional-accessibility-information-title": "Informações adicionais de acessibilidade"
+        },
+        "conformance": {
+            "conformance-a": {
+                "compact": "Esta publicação atende aos padrões mínimos de acessibilidade",
+                "descriptive": "A publicação contém uma declaração de conformidade que atende à acessibilidade EPUB e à norma WCAG 2 Level A"
+            },
+            "conformance-aa": {
+                "compact": "Esta publicação atende às normas de acessibilidade reconhecidas",
+                "descriptive": "A publicação contém uma declaração de conformidade que atende ao padrão EPUB Accessibility e WCAG 2 Level AA"
+            },
+            "conformance-aaa": {
+                "compact": "Esta publicação excede as normas de acessibilidade reconhecidas",
+                "descriptive": "A publicação contém uma declaração de conformidade de que atende ao padrão EPUB Accessibility e WCAG 2 Level AAA"
+            },
+            "conformance-certifier": {
+                "compact": "A publicação foi certificada por "
+            },
+            "conformance-certifier-credentials": {
+                "compact": "A credencial do certificado é "
+            },
+            "conformance-details-certifier-report": {
+                "compact": "Para mais informações consulte o relatório do certificador"
+            },
+            "conformance-details-claim": {
+                "compact": "Esta publicação indica respeitar",
+                "descriptive": "Esta publicação indica respeitar"
+            },
+            "conformance-details-epub-accessibility-1-0": {
+                "compact": "Acessibilidade EPUB 1.0",
+                "descriptive": "Acessibilidade EPUB 1.0"
+            },
+            "conformance-details-epub-accessibility-1-1": {
+                "compact": "Acessibilidade EPUB 1.1",
+                "descriptive": "Acessibilidade EPUB 1.1"
+            },
+            "conformance-details-level-a": {
+                "compact": "Nível A",
+                "descriptive": "Nível A"
+            },
+            "conformance-details-level-aa": {
+                "compact": "Nível AA",
+                "descriptive": "Nível AA"
+            },
+            "conformance-details-level-aaa": {
+                "compact": "Nível AAA",
+                "descriptive": "Nível AAA"
+            },
+            "conformance-details-wcag-2-0": {
+                "compact": "WCAG 2.0"
+            },
+            "conformance-details-wcag-2-1": {
+                "compact": "WCAG 2.1",
+                "descriptive": "Diretrizes de Acessibilidade de Conteúdo Web (WCAG) 2.1"
+            },
+            "conformance-details-wcag-2-2": {
+                "compact": "WCAG 2.2",
+                "descriptive": "Diretrizes de acessibilidade de conteúdo web (WCAG) 2.2"
+            },
+            "conformance-no": {
+                "compact": "Nenhuma informação disponível",
+                "descriptive": "Nenhuma informação disponível"
+            },
+            "conformance-title": "Conformidade",
+            "conformance-unknown-standard": {
+                "compact": "A conformidade com as normas aceitas para a acessibilidade desta publicação não pode ser determinada",
+                "descriptive": "A conformidade com as normas aceitas para a acessibilidade desta publicação não pode ser determinada"
+            }
+        },
+        "hazards": {
+            "hazards-flashing": {
+                "compact": "Conteúdo piscando",
+                "descriptive": "A publicação contém conteúdo que pode causar convulsões fotossensíveis"
+            },
+            "hazards-flashing-none": {
+                "compact": "Sem conteúdo piscando",
+                "descriptive": "A publicação não contém conteúdo piscando"
+            },
+            "hazards-flashing-unknown": {
+                "compact": "A presença de conteúdo piscando é desconhecida",
+                "descriptive": "A presença de conteúdo piscando é desconhecida"
+            },
+            "hazards-motion": {
+                "compact": "Simulação de movimento",
+                "descriptive": "A publicação contém simulações de movimento que podem causar vertigem"
+            },
+            "hazards-motion-none": {
+                "compact": "Sem simulação de movimento",
+                "descriptive": "A publicação não contém simulação de movimento"
+            },
+            "hazards-motion-unknown": {
+                "compact": "A presença de simulação de movimento é desconhecida",
+                "descriptive": "A presença de simulação de movimento é desconhecida"
+            },
+            "hazards-no-metadata": {
+                "compact": "Nenhuma informação está disponível",
+                "descriptive": "Nenhuma informação está disponível"
+            },
+            "hazards-none": {
+                "compact": "Sem perigos",
+                "descriptive": "A publicação não contém perigos"
+            },
+            "hazards-sound": {
+                "compact": "Sons",
+                "descriptive": "A publicação contém sons que podem ser desconfortáveis"
+            },
+            "hazards-sound-none": {
+                "compact": "Sem sons",
+                "descriptive": "A publicação não contém sons"
+            },
+            "hazards-sound-unknown": {
+                "compact": "A presença de sons é desconhecida",
+                "descriptive": "A presença de sons é desconhecida"
+            },
+            "hazards-title": "Perigos",
+            "hazards-unknown": {
+                "compact": "A presença de perigos é desconhecida",
+                "descriptive": "A presença de perigos é desconhecida"
+            }
+        },
+        "legal-considerations": {
+            "legal-considerations-exempt": {
+                "compact": "Alega isenção de requisitos de acessibilidade em algumas jurisdições",
+                "descriptive": "A editora alega isenção dos requisitos de acessibilidade em algumas jurisdições."
+            },
+            "legal-considerations-title": "Considerações legais"
+        },
+        "navigation": {
+            "navigation-index": {
+                "compact": "Índice",
+                "descriptive": "Índice com links para entradas referenciadas"
+            },
+            "navigation-no-metadata": {
+                "compact": "Nenhuma informação está disponível",
+                "descriptive": "Nenhuma informação está disponível"
+            },
+            "navigation-page-navigation": {
+                "compact": "Ir para a página",
+                "descriptive": "Lista de páginas para ir da versão impressa"
+            },
+            "navigation-structural": {
+                "compact": "Títulos",
+                "descriptive": "Elementos como títulos, tabelas, etc para navegação estruturada"
+            },
+            "navigation-title": "Navegação",
+            "navigation-toc": {
+                "compact": "Índice",
+                "descriptive": "Tabela de conteúdos para todos os capítulos do texto através de links"
+            }
+        },
+        "rich-content": {
+            "rich-content-accessible-chemistry-as-latex": {
+                "compact": "Fórmulas químicas em LaTeX",
+                "descriptive": "Fórmulas químicas em formato acessível (LaTeX)"
+            },
+            "rich-content-accessible-chemistry-as-mathml": {
+                "compact": "Fórmulas químicas em MathML",
+                "descriptive": "Fórmulas químicas em formato acessível (MathML)"
+            },
+            "rich-content-accessible-math-as-latex": {
+                "compact": "Matemática em LaTeX",
+                "descriptive": "Fórmulas matemáticas em formato acessível (LaTeX)"
+            },
+            "rich-content-accessible-math-as-mathml": {
+                "compact": "Matemática como MathML",
+                "descriptive": "Fórmulas matemáticas em formato acessível (MathML)"
+            },
+            "rich-content-accessible-math-described": {
+                "compact": "Descrições de texto de matemática são fornecidas",
+                "descriptive": "Descrições de texto de matemática são fornecidas"
+            },
+            "rich-content-closed-captions": {
+                "compact": "Os vídeos possuem legendas ocultas (closed captions)",
+                "descriptive": "Os vídeos incluídos nas publicações possuem legendas ocultas (closed captions)"
+            },
+            "rich-content-extended": {
+                "compact": "Imagens ricas em informações são descritas por descrições estendidas",
+                "descriptive": "Imagens ricas em informações são descritas por descrições estendidas"
+            },
+            "rich-content-open-captions": {
+                "compact": "Vídeos têm legendas",
+                "descriptive": "Vídeos incluídos nas publicações têm legendas"
+            },
+            "rich-content-title": "Conteúdo rico",
+            "rich-content-transcript": {
+                "compact": "Transcrição(s) fornecida",
+                "descriptive": "Transcrição(s) fornecida(s)"
+            },
+            "rich-content-unknown": {
+                "compact": "Nenhuma informação está disponível",
+                "descriptive": "Nenhuma informação está disponível"
+            }
+        },
+        "ways-of-reading": {
+            "ways-of-reading-nonvisual-reading-alt-text": {
+                "compact": "imagens têm texto alternativo",
+                "descriptive": "Imagens têm descrições de texto alternativo"
+            },
+            "ways-of-reading-nonvisual-reading-no-metadata": {
+                "compact": "Nenhuma informação sobre leitura não visual está disponível",
+                "descriptive": "Nenhuma informação sobre leitura não visual está disponível"
+            },
+            "ways-of-reading-nonvisual-reading-none": {
+                "compact": "Não legível em leitura por voz digital ou linha braille",
+                "descriptive": "O conteúdo não é legível por voz digital ou linha braille"
+            },
+            "ways-of-reading-nonvisual-reading-not-fully": {
+                "compact": "Não totalmente legível por voz digital ou linha braille",
+                "descriptive": "Nem todo o conteúdo é legível por voz digital ou linha braille"
+            },
+            "ways-of-reading-nonvisual-reading-readable": {
+                "compact": "Legível por voz digital ou linha braille",
+                "descriptive": "Todo o conteúdo pode ser lido por voz digital ou linha braille"
+            },
+            "ways-of-reading-prerecorded-audio-complementary": {
+                "compact": "Clipes de áudio pré-gravados",
+                "descriptive": "Clipes de áudio pré-gravados estão incorporados ao conteúdo"
+            },
+            "ways-of-reading-prerecorded-audio-only": {
+                "compact": "Apenas áudio pré-gravado",
+                "descriptive": "Audiolivro sem alternativa de texto"
+            },
+            "ways-of-reading-prerecorded-audio-synchronized": {
+                "compact": "Áudio pré-gravado sincronizado com texto",
+                "descriptive": "Todo o conteúdo está disponível como áudio pré-gravado sincronizado com texto"
+            },
+            "ways-of-reading-title": "Modos de leitura",
+            "ways-of-reading-visual-adjustments-modifiable": {
+                "compact": "A aparência pode ser modificada",
+                "descriptive": "A aparência do layout do texto e da página pode ser modificada de acordo com as capacidades do sistema de leitura (família e tamanho da fonte, espaços entre parágrafos, frases, palavras e letras, bem como cor de fundo e texto)"
+            },
+            "ways-of-reading-visual-adjustments-unknown": {
+                "compact": "Nenhuma informação sobre a capacidade de modificação da aparência está disponível",
+                "descriptive": "Nenhuma informação sobre a capacidade de modificação da aparência está disponível"
+            },
+            "ways-of-reading-visual-adjustments-unmodifiable": {
+                "compact": "A aparência não pode ser modificada",
+                "descriptive": "O texto e a diagramação da página não podem ser alterados, uma vez que a experiência de leitura se aproxima da de uma versão impressa; contudo, os sistemas de leitura ainda podem oferecer opções de ampliação"
+            }
+        }
+    },
+    "publication": {
+        "accessibility": {
+            "accessModeSufficient": {
+                "textual": "Todo o conteúdo pode ser lido por meio de voz sintetizada ou em braile dinâmico"
+            },
+            "accessibilityFeature": {
+                "alternativeText": "Contém texto alternativo",
+                "displayTransformability": "Texto e layout adaptáveis",
+                "longDescription": "Recursos gráficos totalmente descritos",
+                "printPageNumbers": "Referência de paginação de livro impresso",
+                "readingOrder": "Apresenta ordem de leitura",
+                "synchronizedAudioText": "Texto e áudio sincronizados",
+                "tableOfContents": "Contém um índice"
+            },
+            "accessibilityHazard": {
+                "flashing": "Piscante",
+                "motionSimulation": "Simulação de movimento",
+                "name": "Perigo:",
+                "noFlashing": "Não piscante",
+                "noMotionSimulation": "Sem simulação de movimento",
+                "noSound": "Sem som",
+                "none": "Nenhum",
+                "sound": "Som",
+                "unknown": "Desconhecido"
+            },
+            "certifierReport": "Relatório do certificador:",
+            "conformsTo": "Conforme a:",
+            "moreInformation": "Mais Informações",
+            "name": "Acessibilidade",
+            "noA11y": "Nenhuma informação de acessibilidade disponível"
+        },
+        "actions": "Ações",
+        "audio": {
+            "tracks": "Faixas"
+        },
+        "author": "Autor",
+        "cancelledLcp": "A licença LCP foi cancelada.",
+        "certificateRevoked": "O certificado foi revogado.",
+        "certificateSignatureInvalid": "A assinatura do certificado é inválida.",
+        "cover": {
+            "img": "imagem de capa",
+            "zoom": "Ampliar imagem da capa"
+        },
+        "day": "dia",
+        "days": "dias",
+        "duration": {
+            "title": "Duração"
+        },
+        "expired": "Empréstimo expirado",
+        "expiredLcp": "A licença LCP desta publicação expirou.",
+        "incorrectPassphrase": "Nenhuma senha armazenada funciona na publicação, ou a senha inserida é errada.",
+        "lcpNotSupported": "AVISO: esta é uma versão de pré-lançamento do leitor Thorium Desktop que não oferece suporte a licenças LCP de produção; ela suporta apenas a descriptografia LCP de 'perfil básico', sem validação de certificado.",
+        "lcpRightsCopy": "Caracteres copiados",
+        "lcpRightsPrint": "Páginas impressas",
+        "lcpStart": "Iniciar",
+        "licenceLCP": "Licença (LCP)",
+        "licenseCertificateDateInvalid": "Certificado do provedor LCP expirado. ({{- dateTime}}).",
+        "licenseOutOfDate": "Licença LCP vencida.",
+        "licenseSignatureInvalid": "A assinatura da licença LCP é inválida.",
+        "licensed": "Licenciado",
+        "markAsRead": "Marcar como lido",
+        "notStarted": "Não iniciado",
+        "onGoing": "Em andamento",
+        "progression": {
+            "remoteDescription": "Uma posição de leitura mais recente em {{- device}} está disponível em {{- progression}}%.",
+            "remoteTitle": "Retomar de outro dispositivo?",
+            "title": "Andamento",
+            "useRemote": "Ir para a posição"
+        },
+        "read": "Finalizado",
+        "remainingTime": "Empréstimos (dias restantes)",
+        "remoteProgression": {
+            "checking": "Ativado e verificando o serviço...",
+            "disabled": "Não habilitado para esta publicação.",
+            "empty": "Nenhum progresso remoto salvo.",
+            "position": "Progresso remoto: {{percent}}% ({{device}}).",
+            "ready": "Ativado e pronto.",
+            "title": "Sincronização do progresso de leitura:",
+            "unavailable": "Ativado, mas o serviço está indisponível."
+        },
+        "renewButton": "Renovar",
+        "returnButton": "Retornar",
+        "returnedLcp": "Publicação protegida por LCP devolvida.",
+        "revokedLcp": "A licença LCP desta publicação foi revogada.",
+        "seeLess": "Veja menos",
+        "seeMore": "Veja mais",
+        "timeLeft": "Tempo restante",
+        "title": "Título",
+        "userKeyCheckInvalid": "A senha está incorreta."
+    },
+    "reader": {
+        "annotations": {
+            "Color": "Cor",
+            "addNote": "Anotar",
+            "advancedMode": "Modo instantâneo (criação automática após seleção)",
+            "annotationsExport": {
+                "description": "Nomeie as notas exportadas:",
+                "title": "Título"
+            },
+            "annotationsOptions": "Opções",
+            "date": "Data de modificação",
+            "error": {
+                "pdf": {
+                    "validationSelection": "Não foi possível criar uma anotação em PDF a partir desta seleção."
+                }
+            },
+            "export": "Salvar notas como...",
+            "filter": {
+                "all": "Todos",
+                "filterByColor": "Filtrar por Cor",
+                "filterByCreator": "Filtro por Criador",
+                "filterByDrawtype": "Filtrar por Tipo",
+                "filterByTag": "Filtrar por Tag",
+                "filterOptions": "Opções de filtro",
+                "none": "Nenhum"
+            },
+            "hide": "Não mostrar",
+            "highlight": "Destaque",
+            "noSelectionToast": "Selecione o texto antes de criar uma anotação.",
+            "note": "Nota {{- color}}",
+            "quickAnnotations": "Criação rápida (pular editor)",
+            "saveNote": "Salvar",
+            "sorting": {
+                "lastcreated": "Última criação",
+                "lastmodified": "Última modificação",
+                "progression": "Andamento",
+                "sortingOptions": "Opções de classificação"
+            },
+            "toggleMarginMarks": "Exibir nas margens",
+            "type": {
+                "outline": "Contorno",
+                "solid": "Fundo sólido",
+                "strikethrough": "Riscado",
+                "underline": "Sublinhado"
+            }
+        },
+        "bookmarks": {
+            "index": "Marcador {{- index}}"
+        },
+        "divina": {
+            "mute": "silenciar áudio",
+            "unmute": "ativar áudio"
+        },
+        "dock": {
+            "dockDefault": "Exibir painel como uma janela modal",
+            "dockLeft": "Ancorar painel à esquerda",
+            "dockRight": "Ancorar painel à direita"
+        },
+        "fxl": {
+            "fit": "Ajustar"
+        },
+        "goToContent": "Ir para o conteúdo",
+        "imgViewer": {
+            "title": "Visualizador de imagem (zoom)",
+            "zoomIn": "Aumentar zoom",
+            "zoomOut": "Diminuir zoom",
+            "zoomReset": "Redefinir zoom"
+        },
+        "marks": {
+            "annotations": "Anotações",
+            "annotationsReadium": "Anotações (Readium)",
+            "bookmarks": "Marcadores",
+            "delete": "Apagar",
+            "edit": "Editar",
+            "goTo": "Ir para página",
+            "landmarks": "Pontos de referência",
+            "saveMark": "Salvar marcador",
+            "search": "Buscas",
+            "searchResult": "Busca [{{- searchText}}]",
+            "toc": "Índice"
+        },
+        "media-overlays": {
+            "activate": "Ativar Narração",
+            "captions": "Legendas/visualização limpa",
+            "captionsDescription": "Visualização de texto simplificada com estilo mínimo de legendas.",
+            "disableContinuousPlay": "Desativar a reprodução contínua",
+            "disableContinuousPlayDescription": "Não reproduza automaticamente o próximo item, pare imediatamente após o item atual terminado a reprodução.",
+            "ignoreAndUseTTS": "Ignorar audio pré gravado, usar TTS",
+            "ignoreAndUseTTSDescription": "Ignorar Media Overlays, ler com Text to Speech",
+            "next": "Próxima narração",
+            "pause": "Pausar narração",
+            "play": "Tocar narração",
+            "previous": "Narração anterior",
+            "skip": "Saltabilidade",
+            "skipDescription": "Saltar/ignorar conteúdo auxiliar, como quebras de página, notas de rodapé/notas finais, etc.",
+            "speed": "Velocidade de reprodução da narração",
+            "stop": "Parar narração",
+            "title": "Narração",
+            "useTTSHighlightsForMO": "Destaque personalizado",
+            "useTTSHighlightsForMODescription": "Desativar estilos definidos pelo autor"
+        },
+        "navigation": {
+            "ZenModeExit": "Sair do modo Zen",
+            "ZenModeTitle": "Modo Zen",
+            "annotationTitle": "Anotação",
+            "backHomeTitle": "voltar à estante",
+            "bookmarkTitle": "Marcador",
+            "currentPage": "Página atual: {{- current}}",
+            "currentPageTotal": "Página atual: {{- current}}/{{- total}}",
+            "goTo": "Ir para",
+            "goToError": "Esta quebra de página não existe",
+            "goToPlaceHolder": "Digite um número de página",
+            "goToTitle": "Ir para a página",
+            "history": "Histórico de navegação",
+            "historyNext": "Avançar no histórico de navegação",
+            "historyPrevious": "Retornar no histórico de navegação",
+            "infoTitle": "Informação",
+            "magnifyingGlassButton": "Buscar publicação",
+            "openTableOfContentsTitle": "Navegação",
+            "page": "Página",
+            "pdfscalemode": "Ajustar página ou largura",
+            "print": "Imprimir",
+            "printDisabled": "Impressão proibida",
+            "screenNext": "Avançar",
+            "screenPrevious": "Retornar",
+            "settingsTitle": "Configurações do leitor"
+        },
+        "notes": {
+            "colors": {
+                "cyan": "Azul-ciano",
+                "darkorange": "Laranja escuro",
+                "darkyellow": "Amarelo escuro",
+                "green": "Verde",
+                "orange": "Laranja",
+                "purple": "Roxo",
+                "red": "Vermelho",
+                "yellow": "Amarelo"
+            }
+        },
+        "picker": {
+            "search": {
+                "founds_one": "{{- count}} correspondência",
+                "founds_many": "{{- count}} correspondências",
+                "founds_other": "{{- count}} correspondências",
+                "input": "texto para correspondência",
+                "next": "Próximo",
+                "notFound": "sem correspondências",
+                "previous": "Anterior",
+                "results": "Resultados",
+                "submit": "Encontrar"
+            },
+            "searchTitle": "Buscar:"
+        },
+        "print": {
+            "descriptionLcpCount": "Limite de páginas restante: {{- count}}",
+            "descriptionLcpPrintable": "Páginas impressas anteriormente: {{- printable}} ({{- count}})",
+            "howTo": "Como selecionar um intervalo de páginas para impressão",
+            "lcpInfo": "O número de páginas que você pode imprimir nesta publicação é limitado a {{- count}}. Escolha as páginas que você precisa aqui.",
+            "noPagesLcpLimitReached": "Você alcançou o limite LCP",
+            "noPrintablePages": "Sem páginas imprimíveis",
+            "pageHelpInfo": "Sintaxe do seletor de páginas:",
+            "pageHelpInfo1": "Digite um número de página para referenciar uma única página (por exemplo, \"6\")",
+            "pageHelpInfo2": "Digite dois números de página separados por um hífen para indicar um intervalo de páginas consecutivas (por exemplo, “6-13”)",
+            "pageHelpInfo3": "use o ponto e vírgula para separar páginas individuais ou intervalos de páginas (por exemplo, “5;14-20;37”)",
+            "pageHelpInfo4": "Deixe em branco o primeiro ou o último número de um intervalo para indicar a primeira ou a última página da publicação (por exemplo, “-16” equivale a “1-16”, e “34-” equivale a “34-100”, considerando um livro com um total de 100 páginas)",
+            "pages": "Páginas",
+            "preview": "Pré-visualização",
+            "print": "Imprimir",
+            "printablePages": "Páginas imprimíveis (total)",
+            "title": "Seleção de páginas imprimíveis"
+        },
+        "settings": {
+            "column": {
+                "auto": "Padrão",
+                "one": "1 coluna",
+                "title": "Colunas",
+                "two": "2 colunas"
+            },
+            "customFontSelected": "Você escolheu uma fonte personalizada",
+            "deactivateTextFormatting": "Desativar formatação de texto",
+            "display": "Exibição",
+            "disposition": {
+                "title": "Layout"
+            },
+            "enablePageBreakMarginIndicators": "Exibir quebras de página na margem",
+            "font": "Fonte",
+            "fontSize": "Tamanho de fonte",
+            "increaseFontSize": "Aumentar o tamanho da fonte",
+            "infoCustomFont": "Selecione a fonte personalizada do sistema operacional digitando seu nome",
+            "justification": "Alinhamento",
+            "justify": "Justificar",
+            "letterSpacing": "Espaçamento de letras",
+            "lineSpacing": "Espaçamento de linhas",
+            "margin": "Margem",
+            "mathjax": "Habilitar MathJax",
+            "noFootnotes": "Desativar notas de rodapé popup",
+            "noRTLFlip": "Desativar UI da direita para a esquerda",
+            "noRuby": "Ocultar Ruby Japonês",
+            "noTemporaryNavTargetOutline": "Desativar indicadores de navegação visual",
+            "paginated": "Paginado",
+            "paraSpacing": "Espaçamento entre parágrafos",
+            "pdfZoom": {
+                "name": {
+                    "100pct": "100%",
+                    "150pct": "150%",
+                    "200pct": "200%",
+                    "300pct": "300%",
+                    "500pct": "500%",
+                    "50pct": "50%",
+                    "fit": "ajuste de página",
+                    "width": "largura da página"
+                },
+                "title": "Ampliação"
+            },
+            "preset": {
+                "apply": "Aplicar",
+                "applyDetails": "Aplicar sua configuração preferida à publicação atual.",
+                "reset": "Redefinir",
+                "resetDetails": "Redefinir a configuração preferida (configurações padrão).",
+                "save": "Salvar",
+                "saveDetails": "Esta ação salva a configuração atual, ou seja, suas opções de exibição e formatação de texto preferidas. As configurações podem então ser aplicadas a outras publicações clicando no botão \"aplicar\" em outras janelas do leitor."
+            },
+            "preview": "pré-visualização",
+            "reduceFontSize": "Diminuir o tamanho da fonte",
+            "reduceMotion": "Reduzir o movimento",
+            "scrolled": "Escroleável",
+            "spacing": "Espaçamento",
+            "spacingCustomButton": "Opções de espaçamento personalizadas",
+            "spreadModeEven": "Espalhamento de páginas: par (o padrão é ímpar)",
+            "text": "Texto",
+            "theme": {
+                "name": {
+                    "Contrast1": "Contraste 1",
+                    "Contrast2": "Contraste 2",
+                    "Contrast3": "Contraste 3",
+                    "Contrast4": "Contraste 4",
+                    "Neutral": "Neutro",
+                    "Night": "Noturno",
+                    "Paper": "Papel",
+                    "Sepia": "Sépia"
+                },
+                "title": "Tema"
+            },
+            "wordSpacing": "Espaçamento de palavras"
+        },
+        "svg": {
+            "left": "Esquerda",
+            "right": "Direita"
+        },
+        "toc": {
+            "publicationNoToc": "Sem índice"
+        },
+        "tts": {
+            "activate": "Ativar Texto para fala",
+            "language": "Idioma do TTS",
+            "next": "Próximo Texto para fala",
+            "options": "Opções de TTS",
+            "pause": "Pausar Texto para fala",
+            "play": "Tocar Texto para fala",
+            "previous": "Texto para fala anterior",
+            "sentenceDetect": "Dividir texto TTS",
+            "sentenceDetectDescription": "Dividir parágrafos longos em frases.",
+            "speed": "Velocidade de Texto para fala",
+            "stop": "Parar Texto para fala",
+            "voice": "Voz TTS"
+        }
+    },
+    "settings": {
+        "annotationCreator": {
+            "creator": "Criador de notas (opcional)",
+            "help": "Se especificado, este nome será incluído nos metadados das notas exportadas.",
+            "name": "Nome",
+            "organization": "Organização",
+            "person": "Pessoa",
+            "type": "Tipo:"
+        },
+        "auth": {
+            "help": "Esta ação exclui todas as credenciais de login OPDS.",
+            "title": "Acesso a catálogos de publicação",
+            "wipeData": "Limpar dados de login"
+        },
+        "keyboard": {
+            "advancedMenu": "Menu",
+            "cancel": "Cancelar",
+            "disableTooltips": "Desativar dicas de atalhos de teclado",
+            "disclaimer": "Os atalhos foram definidos a partir do layout de teclado QWERTY",
+            "editUserJson": "Editar arquivo de usuário...",
+            "exportToHTML": "Exportar em HTML",
+            "keyboardShortcuts": "Atalhos de teclado",
+            "list": {
+                "AddBookmarkWithLabel": {
+                    "description": "Abra a caixa de diálogo de criação de marcadores e edite o rótulo textual (nota), a cor e a etiqueta",
+                    "name": "Criar Marcador com etiqueta"
+                },
+                "AnnotationsCreate": {
+                    "description": "Abra a caixa de diálogo de criação de anotações para o texto selecionado e edite a nota textual, a cor e o tipo de destaque, e a etiqueta",
+                    "name": "Criar uma anotação"
+                },
+                "AnnotationsCreateQuick": {
+                    "description": "Crie rapidamente uma anotação para o texto selecionado, usando a última cor e o último tipo de destaque utilizados (a nota e a etiqueta ficarão vazias)",
+                    "name": "Criar uma anotação rápida"
+                },
+                "AnnotationsToggleMargin": {
+                    "description": "Alterne os indicadores visuais de anotações e marcadores, exibindo-os na margem do documento ou no próprio texto",
+                    "name": "Ativar/desativar margem de anotações"
+                },
+                "AudioNext": {
+                    "description": "Ir para o próximo segmento de áudio da narração (Media Overlays do EPUB 3, TTS ou audiolivro pré-gravado)",
+                    "name": "Próximo segmento de áudio"
+                },
+                "AudioNextAlt": {
+                    "description": "Avançar para o próximo segmento de áudio da narração (Media Overlays do EPUB 3, leitura em voz alta por texto-para-fala ou audiolivro pré-gravado). Essa ação ignora qualquer estrutura atualmente pulável",
+                    "name": "Avançar para o próximo segmento de áudio (pular)"
+                },
+                "AudioPlayPause": {
+                    "description": "Alternar reproduzir/pausar a narração atual (Media Overlays do EPUB 3, leitura em voz alta por texto-para-fala ou audiolivro pré-gravado)",
+                    "name": "Reproduzir/Pausar áudio"
+                },
+                "AudioPrevious": {
+                    "description": "Ir para o segmento anterior de áudio da narração (Media Overlays do EPUB 3, leitura em voz alta por texto-para-fala ou audiolivro pré-gravado)",
+                    "name": "Segmento de áudio anterior"
+                },
+                "AudioPreviousAlt": {
+                    "description": "Ir para o segmento anterior de áudio da narração (Media Overlays do EPUB 3, leitura em voz alta por texto-para-fala ou audiolivro pré-gravado). Ignora estruturas marcadas como puláveis",
+                    "name": "Segmento anterior de áudio (pular)"
+                },
+                "AudioSpeedDecrease": {
+                    "description": "Reduzir a velocidade da reprodução de áudio do EPUB3 Media Overlays ou a taxa de leitura em voz alta (TTS)",
+                    "name": "Diminuir a velocidade do áudio"
+                },
+                "AudioSpeedIncrease": {
+                    "description": "Aumentar a velocidade da reprodução de áudio do EPUB3 Media Overlays ou a taxa de leitura em voz alta (TTS)",
+                    "name": "Aumentar a velocidade do áudio"
+                },
+                "AudioSpeedReset": {
+                    "description": "Redefinir a velocidade de reprodução de áudio do EPUB3 Media Overlays ou taxa de fala de leitura em voz alta (TTS)",
+                    "name": "Redefinir velocidade do áudio"
+                },
+                "AudioStop": {
+                    "description": "Parar o áudio atual (Media Overlays do EPUB 3, leitura em voz alta por texto-para-fala ou audiolivro pré-gravado)",
+                    "name": "Parar áudio"
+                },
+                "CloseReader": {
+                    "description": "Fechar a janela do leitor e retornar à biblioteca",
+                    "name": "Fechar o leitor"
+                },
+                "FXLZoomIn": {
+                    "description": "Aplicar zoom em uma página única ou dupla de layout fixo.",
+                    "name": "Ampliar zoom em FXL"
+                },
+                "FXLZoomOut": {
+                    "description": "Reduzir o zoom de uma página única ou dupla de layout fixo.",
+                    "name": "Reduzir o zoom de FXL"
+                },
+                "FXLZoomReset": {
+                    "description": "Redefinir o zoom de uma página única oudupla de layout fixo.",
+                    "name": "Redefinir zoom de FXL"
+                },
+                "FocusMain": {
+                    "description": "Mover o foco do teclado para o marco “principal” (main) da interface gráfica do usuário. Na janela do leitor, isso desloca o foco para o conteúdo da publicação",
+                    "name": "Focar no conteúdo principal"
+                },
+                "FocusMainDeep": {
+                    "description": "Na janela do leitor, isso move o foco do teclado para o conteúdo da publicação utilizando uma técnica mais confiável para leitores de tela",
+                    "name": "Foco profundo no conteúdo principal"
+                },
+                "FocusReaderGotoPage": {
+                    "description": "Mover o foco do teclado para a seção 'ir para a página' do painel de navegação da janela do leitor",
+                    "name": "Focar em 'Ir para a Página '"
+                },
+                "FocusReaderNavigation": {
+                    "description": "Mover o foco do teclado para o painel de navegação da janela do leitor",
+                    "name": "Focar no Painel de Navegação"
+                },
+                "FocusReaderNavigationAnnotations": {
+                    "description": "Mover o foco do teclado para a seção 'annotações' do painel de navegação da janela do leitor",
+                    "name": "Focar em 'Anotações '"
+                },
+                "FocusReaderNavigationBookmarks": {
+                    "description": "Mover o foco do teclado para a seção 'marcadores' do painel de navegação da janela do leitor",
+                    "name": "Focar em 'Marcadores'"
+                },
+                "FocusReaderNavigationSearch": {
+                    "description": "Mover o foco do teclado para a seção 'buscar' do painel de navegação da janela do leitor",
+                    "name": "Focar em 'Busca'"
+                },
+                "FocusReaderNavigationTOC": {
+                    "description": "Mover o foco do teclado para a seção \"Índice\" do painel de navegação da janela do leitor",
+                    "name": "Focar no 'Índice'"
+                },
+                "FocusReaderSettings": {
+                    "description": "Mover o foco do teclado para o painel de configurações da janela do leitor (exibir preferências, etc.)",
+                    "name": "Focar nas Configurações do Leitor"
+                },
+                "FocusSearch": {
+                    "description": "Mover o foco do teclado para a entrada de pesquisa de texto da janela do leitor, ou na janela da biblioteca isso pesquisa a estante ou o feed OPDS ativo",
+                    "name": "Comando de Busca"
+                },
+                "FocusToolbar": {
+                    "description": "Mover o foco do teclado para a área de marco (landmark) da interface gráfica do usuário imediatamente anterior ao 'ink de pular' (skip link), que por sua vez move o foco para a área de conteúdo principal da biblioteca ou da janela do leitor",
+                    "name": "Focar na barra de ferramentas"
+                },
+                "NavigateNextChapter": {
+                    "description": "Na janela do leitor, navegue até o próximo documento na ordem de leitura da publicação (por exemplo, o próximo capítulo no spine do livro). Observe que existe um atalho de teclado alternativo a este atalho padrão",
+                    "name": "Ir para o Próximo Capítulo"
+                },
+                "NavigateNextChapterAlt": {
+                    "description": "Na janela do leitor, navegar até o próximo documento na ordem de leitura da publicação (por exemplo, o próximo capítulo no spine do livro). Este é um atalho de teclado alternativo ao padrão",
+                    "name": "Ir para o próximo capítulo (Alternativa)"
+                },
+                "NavigateNextHistory": {
+                    "description": "Na janela do leitor, pule um passo adiante no histórico de navegação",
+                    "name": "Ir para o Próximo Histórico"
+                },
+                "NavigateNextLibraryPage": {
+                    "description": "Na janela da biblioteca, mostrar a próxima página de uma lista paginada de publicações. Note que há um atalho de teclado alternativo para este padrão",
+                    "name": "Ir para a próxima página da biblioteca"
+                },
+                "NavigateNextLibraryPageAlt": {
+                    "description": "Na janela da biblioteca, mostrar a próxima página de uma lista paginada de publicações. Este é um atalho de teclado alternativo para o padrão",
+                    "name": "Ir para a próxima página da Biblioteca (Alternativa)"
+                },
+                "NavigateNextOPDSPage": {
+                    "description": "Na janela da biblioteca para catálogos / feeds OPDS, seguir o próximo link de paginação. Note que há um atalho de teclado alternativo para este padrão",
+                    "name": "Ir para a próxima página OPDS"
+                },
+                "NavigateNextOPDSPageAlt": {
+                    "description": "Na janela da biblioteca para catálogos / feeds OPDS, seguir o próximo link de paginação. Este é um atalho de teclado alternativo para o padrão",
+                    "name": "Ir para a proxima página OPDS (Alternativa)"
+                },
+                "NavigateNextPage": {
+                    "description": "Na janela do leitor, ir para a próxima 'página' na publicação. Note que há um atalho de teclado alternativo para este padrão",
+                    "name": "Ir para a próxima página"
+                },
+                "NavigateNextPageAlt": {
+                    "description": "Na janela do leitor, ir para a próxima 'página' na publicação. Este é um atalho de teclado alternativo para o padrão",
+                    "name": "Ir para a próxima página (Alternativa)"
+                },
+                "NavigatePreviousChapter": {
+                    "description": "Na janela do leitor, navegar até o documento anterior na ordem de leitura da publicação (por exemplo, capítulo no spine do livro). Note que há um atalho de teclado alternativo para este padrão",
+                    "name": "Ir para o capítulo anterior"
+                },
+                "NavigatePreviousChapterAlt": {
+                    "description": "Na janela do leitor, navegar até o documento anterior na ordem de leitura da publicação (por exemplo, capítulo no spine do livro). Este é um atalho de teclado alternativo para o padrão",
+                    "name": "Ir para o Capítulo Anterior (Alternativa)"
+                },
+                "NavigatePreviousHistory": {
+                    "description": "Na janela do leitor, pule um passo para trás no histórico de navegação",
+                    "name": "Ir para o Histórico anterior"
+                },
+                "NavigatePreviousLibraryPage": {
+                    "description": "Na janela da biblioteca, mostrar a página anterior de uma lista paginada de publicações. Note que há um atalho de teclado alternativo para este padrão",
+                    "name": "Ir para a página anterior da Biblioteca"
+                },
+                "NavigatePreviousLibraryPageAlt": {
+                    "description": "Na janela da biblioteca, mostrar a página anterior de uma lista paginada de publicações. Este é um atalho de teclado alternativo para o padrão",
+                    "name": "Ir para página anterior da Biblioteca (Alternativa)"
+                },
+                "NavigatePreviousOPDSPage": {
+                    "description": "Na janela da biblioteca para catálogos / feeds OPDS, seguir o link de paginação anterior. Note que há um atalho de teclado alternativo para este padrão",
+                    "name": "Ir para a página anterior do OPDS"
+                },
+                "NavigatePreviousOPDSPageAlt": {
+                    "description": "Na janela da biblioteca para catálogos / feeds OPDS, seguir o link de paginação anterior. Este é um atalho de teclado alternativo para o padrão",
+                    "name": "Ir para a página anterior do OPDS (Alternativa)"
+                },
+                "NavigatePreviousPage": {
+                    "description": "Na janela do leitor, ir para a página anterior na publicação. Note que há um atalho de teclado alternativo para este padrão",
+                    "name": "Ir para página anterior"
+                },
+                "NavigatePreviousPageAlt": {
+                    "description": "Na janela do leitor, ir para a página anterior na publicação. Este é um atalho de teclado alternativo para o padrão",
+                    "name": "Ir para a página anterior (Alternativa)"
+                },
+                "NavigateToBegin": {
+                    "description": "Na janela do leitor, vá ao início da publicação",
+                    "name": "Ir para o início"
+                },
+                "NavigateToEnd": {
+                    "description": "Na janela do leitor, vá ao fim da publicação",
+                    "name": "Ir para o fim"
+                },
+                "OpenReaderInfo": {
+                    "description": "Na janela do leitor, abra o diálogo de informações para a publicação",
+                    "name": "Exibir informações da publicação"
+                },
+                "OpenReaderInfoWhereAmI": {
+                    "description": "Na janela do leitor, abrir a caixa de diálogo pop-up que exibe informações sobre a publicação e focar o teclado na seção que mostra o contexto do local de leitura atual",
+                    "name": "Exibir as informações da publicação, mostrar localização de leitura"
+                },
+                "Print": {
+                    "description": "Na janela do leitor, abra a caixa de diálogo de impressão",
+                    "name": "imprimir"
+                },
+                "SearchNext": {
+                    "description": "Na ferramenta de pesquisa da janela do leitor, vá para o próximo resultado de busca. Note que há um atalho de teclado alternativo para este padrão",
+                    "name": "Próximo resultado da busca"
+                },
+                "SearchNextAlt": {
+                    "description": "Na ferramenta de pesquisa da janela do leitor, ir para o próximo resultado de busca. Este é um atalho de teclado alternativo para o padrão",
+                    "name": "Próximo resultado da busca (Alternativa)"
+                },
+                "SearchPrevious": {
+                    "description": "Na ferramenta de pesquisa da janela do leitor, ir para o resultado de busca anterior. Note que há um atalho de teclado alternativo para este padrão",
+                    "name": "Resultado anterior da busca"
+                },
+                "SearchPreviousAlt": {
+                    "description": "Na ferramenta de pesquisa da janela do leitor, ir para o resultado de busca anterior. Este é um atalho de teclado alternativo para o padrão",
+                    "name": "Resultado anterior da busca (Alternativa)"
+                },
+                "SpeakReaderInfoWhereAmI": {
+                    "description": "Na janela do leitor, descrever o contexto do local de leitura atual, usando texto de fala compatível com leitores de tela",
+                    "name": "Descrever localização de leitura (com voz)"
+                },
+                "ToggleBookmark": {
+                    "description": "Adicionar um novo marcador ou remover um existente se ele estiver selecionado atualmente",
+                    "name": "Ativar/desativar marcador"
+                },
+                "ToggleReaderFullscreen": {
+                    "description": "Na janela do leitor, ativar a tela cheia do sistema ou restaurar o modo normal. Note que isso é diferente do 'modo Zen' que simplifica a interface do usuário",
+                    "name": "Ativar/desativar Tela Cheia"
+                },
+                "ToggleReaderZenMode": {
+                    "description": "Na janela de leitura, ativar ou sair do modo zen, simplificando a interface do usuário durante a leitura",
+                    "name": "Alternar modo Zen"
+                },
+                "ToggleScreenReaderOptimize": {
+                    "description": "Na janela da biblioteca, alterna o suporte otimizado para leitores de tela",
+                    "name": "Alternar otimizações para leitor de tela"
+                }
+            },
+            "loadUserJson": "Carregar de arquivo de usuário",
+            "noShortcutFound": "Nenhum atalho encontrado com este rótulo",
+            "resetDefaults": "Redefinir (carregar padrões)",
+            "save": "Salvar",
+            "searchPlaceholder": "Digite para procurar um atalho"
+        },
+        "language": {
+            "languageChoice": "Idioma"
+        },
+        "library": {
+            "enableAPIAPP": "Activar o sistema de bibliotecas 'PNB'",
+            "title": "Acesso às contas da biblioteca francesa"
+        },
+        "note": {
+            "export": {
+                "applyDefaultTemplate": "Carregar modelo padrão",
+                "enableCheckbox": "Personalizar o modelo HTML",
+                "overrideHTMLTemplate": "Exportação de Notas (anotações e marcadores)"
+            }
+        },
+        "profiles": {
+            "info": "Mudar perfis para personalizar o aplicativo com marca e cores de um fornecedor parceiro. Cada perfil oferece uma experiência personalizada.",
+            "thorium": {
+                "description": "O perfil Thorium Vanilla é o original, projetado por EDRLab.",
+                "title": "Thorium vanilla"
+            },
+            "update": {
+                "check": "",
+                "checking": "",
+                "invalid": "",
+                "lastChecked": "",
+                "nextRetry": "",
+                "older": "",
+                "retry": "",
+                "timeout": "",
+                "unavailable": "",
+                "unchanged": "",
+                "updated": ""
+            },
+            "version": "Versão: {{- version}}"
+        },
+        "screenReaderActivate": {
+            "help": "Quando o aplicativo detecta a presença de tecnologia assistiva, a interface do usuário funciona melhor com leitores de tela",
+            "invite": "Otimizar para leitor de tela",
+            "message": "Suporte otimizado para leitores de tela",
+            "title": "Melhorar a experiência do leitor de tela"
+        },
+        "session": {
+            "title": "Salvar sessão"
+        },
+        "sharedComputer": {
+            "lcpAutoDeleteExpiredPublications": "Remover automaticamente publicações expiradas e dados de usuário associados",
+            "lcpAutoDeleteExpiredPublicationsDescription": "Garante que empréstimos expirados sejam excluídos automaticamente (incluindo anotações pessoais, marcadores de leitura, etc.). Isso é útil em ambientes com \"computadores compartilhados\", como bibliotecas ou salas em universidades.",
+            "title": "Modo de computador compartilhado"
+        },
+        "storage": {
+            "actions": {
+                "addDirectory": "Selecionar um armazenamento adicional",
+                "changeDirectory": "Atualizar armazenamento adicional",
+                "removeStorageDirectory": "Remover armazenamento adicional"
+            },
+            "beta": {
+                "availability": "Este recurso funciona apenas com versões recentes do Thorium; livros em pastas externas não aparecerão no Thorium 3.4 ou em versões anteriores.",
+                "integrity": "Você deve manter este diretório seguro e acessível. Evite excluí-lo, restringir o acesso a ele ou utilizar um armazenamento lento ou instável, como unidades de rede.",
+                "migration": "O Thorium não transfere seus livros automaticamente: se você atualizar o armazenamento adicional, deverá mover manualmente suas publicações para o novo local. Se você removê-lo, deverá mover manualmente suas publicações para o armazenamento original.",
+                "summary": "Saiba mais sobre este recurso, atualmente em versão beta",
+                "warning": "Não altere manualmente os arquivos nesta pasta, pois isso pode causar problemas com seus livros ou com o leitor. Considere esta pasta como uma biblioteca segura gerenciada pelo Thorium."
+            },
+            "configuration": {
+                "chooseFolderDescription": "Escolha o diretório que o Thorium deve usar como armazenamento adicional.",
+                "configuredDescription": "O armazenamento adicional está configurado e pronto para uso para publicações recém-armazenadas.",
+                "notConfiguredDescription": "As publicações importadas para o Thorium Reader serão armazenadas no diretório selecionado. As publicações importadas anteriormente permanecerão no local de armazenamento original do sistema."
+            },
+            "dialogs": {
+                "add": {
+                    "confirm": "Continuar",
+                    "description": "Esta funcionalidade está atualmente em versão beta. Deseja continuar e configurar um armazenamento adicional selecionando um diretório?",
+                    "title": "Selecionar um armazenamento adicional"
+                },
+                "edit": {
+                    "confirm": "Editar diretório",
+                    "description": "A atualização do armazenamento adicional exige cuidado. O Thorium não migrará as publicações existentes para você; será necessário fazer isso manualmente. Deseja continuar?",
+                    "title": "Atualizar o armazenamento adicional"
+                },
+                "remove": {
+                    "confirm": "Remover diretório",
+                    "description": "A remoção do armazenamento adicional exige cuidado. O Thorium não migrará as publicações existentes para você; será necessário fazer isso manualmente. Deseja continuar?",
+                    "title": "Remover armazenamento adicional"
+                }
+            },
+            "locations": {
+                "defaultDescription": "As publicações gerenciadas pelo aplicativo são, por padrão, armazenadas em:",
+                "defaultInternal": "Armazenamento do sistema",
+                "externalStorage": "Armazenamento externo",
+                "title": "Locais"
+            },
+            "recovery": {
+                "actions": {
+                    "check": "Verificar se há publicações recuperáveis",
+                    "checkAgain": "Verificar novamente",
+                    "recover": "Recuperar publicações",
+                    "recovering": "Recuperando..."
+                },
+                "available": "Uma ou mais publicações foram encontradas no disco, mas não constam no banco de dados. A recuperação é possível.",
+                "checking": "Verificando o armazenamento de publicações...",
+                "description": "Verifica o armazenamento de publicações para encontrar publicações que possam ser recuperadas com segurança.",
+                "dialog": {
+                    "confirm": "Recuperar",
+                    "description_one": "O Thorium encontrou {{- count}} publicação no disco que não constam no banco de dados. Você deseja importá-la novamente para o Thorium?",
+                    "description_many": "O Thorium encontrou {{- count}} publicações no disco que não constam no banco de dados. Você deseja importá-las novamente para o Thorium?",
+                    "description_other": "O Thorium encontrou {{- count}} publicações no disco que não constam no banco de dados. Você deseja importá-las novamente para o Thorium?",
+                    "title": "Recuperar publicações"
+                },
+                "none": "Não foram encontradas publicações recuperáveis.",
+                "recoverableCount_one": "{{- count}} publicação pode ser recuperada com o identificador de armazenamento original.",
+                "recoverableCount_many": "{{- count}} publicações podem ser recuperadas com o identificador de armazenamento original.",
+                "recoverableCount_other": "{{- count}} publicações podem ser recuperadas com o identificador de armazenamento original.",
+                "title": "Recuperação"
+            }
+        },
+        "tabs": {
+            "advanced": "Avançado",
+            "general": "Geral",
+            "keyboardShortcuts": "Atalhos do teclado",
+            "profiles": "Perfis",
+            "storage": "Armazenamento"
+        },
+        "telemetry": {
+            "disableTelemetryMeasurements": "Desativar medições de telemetria",
+            "disableTelemetryMeasurementsDescription": "Quando ativado, o Thorium não envia medições de telemetria.",
+            "title": "Telemetria"
+        },
+        "theme": {
+            "auto": "Automático",
+            "dark": "Escuro",
+            "description": "O tema do aplicativo corresponde ao sistema operacional.",
+            "light": "Claro",
+            "title": "Tema do aplicativo"
+        },
+        "window": {
+            "keepLibraryWindowInBackgroundOnReaderClose": "Manter a biblioteca em segundo plano após fechar janelas de leitura",
+            "keepLibraryWindowInBackgroundOnReaderCloseDescription": "Quando ativado, fechar uma janela de leitura não restaura nem traz a janela da biblioteca para frente.",
+            "keepLibraryWindowInBackgroundOnReaderOpen": "Minimizar a biblioteca após abrir janelas de leitura",
+            "keepLibraryWindowInBackgroundOnReaderOpenDescription": "Quando ativado, abrir uma janela de leitura minimiza a janela da biblioteca.",
+            "minimizeLibraryToTray": "Minimizar a biblioteca para a área de notificação",
+            "minimizeLibraryToTrayDescription": "Quando ativado, minimizar a janela da biblioteca mantém o Thorium em execução na área de notificação do Windows.",
+            "oneReaderWindowPerPublication": "Usar uma única janela de leitura por publicação",
+            "oneReaderWindowPerPublicationDescription": "Quando ativado, abrir uma publicação que já está aberta foca a janela de leitura dela em vez de abrir outra.",
+            "title": "Comportamento das janelas"
+        }
+    },
+    "tts": {
+        "highlight": {
+            "mainColor": "Cor principal",
+            "maskBlockWordOutline": "Mascarar bloco, sublinhar palavra",
+            "maskBlockWordSolidBackground": "Mascarar bloco, palavra com fundo sólido",
+            "maskBlockWordUnderline": "Mascarar bloco, palavra sublinhada",
+            "maskWordOutline": "Máscara, palavra com contorno",
+            "maskWordSolidBackground": "Máscara, palavra com fundo sólido",
+            "maskWordUnderline": "Máscara, palavra sublinhada",
+            "outlineWordOutline": "Contorno, palavra com contorno",
+            "outlineWordSolidBackground": "Contorno, palavra com fundo sólido",
+            "outlineWordUnderline": "Contorno, palavra sublinhada",
+            "preview": "Visualização de estilo de destaque TTS",
+            "solidBackgroundWordOutline": "Fundo sólido, palavra com contorno",
+            "solidBackgroundWordSolidBackground": "Fundo sólido, palavra com fundo sólido",
+            "solidBackgroundWordUnderline": "Fundo sólido, palavra sublinhada",
+            "style": "Estilo de destaque do TTS",
+            "underlineWordOutline": "Sublinhar, palavra com contorno",
+            "underlineWordSolidBackground": "Contorno, palavra com fundo sólido",
+            "underlineWordUnderline": "Sublinhar, palavra com contorno",
+            "wordColor": "Cor da palavra"
+        }
+    }
+}
