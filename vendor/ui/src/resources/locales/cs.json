@@ -1,0 +1,1557 @@
+{
+    "accessibility": {
+        "annotationNote": "",
+        "bookMenu": "Menu",
+        "bookmarkNote": "",
+        "cancelDownload": "",
+        "closeDialog": "Zavřít",
+        "closeNotification": "",
+        "copyNotificationInstruction": "",
+        "decreaseSetting": "",
+        "downloadProgress": "",
+        "downloadProgressUnknown": "",
+        "editTag": "",
+        "favoriteCatalog": "",
+        "increaseSetting": "",
+        "leftSlideButton": "Posunout doleva",
+        "loading": "",
+        "mainContent": "hlavní obsah",
+        "notificationCopied": "",
+        "notificationCopyFailed": "",
+        "printPage": "",
+        "publicationDetails": "",
+        "resetSetting": "",
+        "rightSlideButton": "Posunout doprava",
+        "searching": "",
+        "skipLink": "Přeskočit na obsah",
+        "toolbar": "panel nástrojů"
+    },
+    "apiapp": {
+        "documentation": "Dokumentace k aplikaci Thorium",
+        "howItWorks": "Jak to funguje?",
+        "informations": "Ve Francii nabízí mnoho veřejných knihoven strojově čitelný katalog (podobný OPDS, avšak ne identický), který umožňuje čtenářům stahovat digitální publikace z jejich osobní knihovny. Začlenění této technologie do Thorium Readeru umožňuje stahovat e-knihu nebo audioknihu přímo do Thorium Readeru.\nJak propojit účet francouzských veřejných knihoven s Thorium Readerem? Je to jednoduché. Zadejte název francouzského města (např. Paříž) nebo část názvu knihovny do vyhledávacího pole a stiskněte tlačítko Hledat. Zobrazí se seznam veřejných knihoven odpovídající vašemu vyhledávání. Zvolte vybranou knihovnu a stiskněte Přidat. V aktualizovaném seznamu katalogů vyberte tuto knihovnu: zobrazí se ověřovací formulář. Zadejte své uživatelské jméno, popřípadě e-mail, a stiskněte Přihlásit se. Nyní uvidíte obsah vaší osobní knihovny, ze kterého můžete stahovat vaše půjčené e-knihy a audioknihy.",
+        "noLibraryFound": "Knihovna {{- name}} nenalezena"
+    },
+    "app": {
+        "edit": {
+            "copy": "Kopírovat",
+            "cut": "Vyjmout",
+            "paste": "Vložit",
+            "print": "Vytisknout",
+            "redo": "Zpět",
+            "selectAll": "Vybrat vše",
+            "title": "Upravit",
+            "undo": "Znovu"
+        },
+        "hide": "Skrýt {{- appName}}",
+        "quit": "Odejít z {{- appName}}",
+        "session": {
+            "exit": {
+                "askBox": {
+                    "button": {
+                        "no": "Ne",
+                        "yes": "Ano"
+                    },
+                    "help": "Aktivujte, pokud chcete, aby se při příštím spuštění okna čtečky, která jsou při zavření aplikace otevřená, automaticky znovu otevřela.",
+                    "message": "Ukládání a obnovování relace čtení",
+                    "title": "Uložit relaci?"
+                }
+            }
+        },
+        "update": {
+            "message": "Nová verze je dostupná. Klikněte sem, abyste se dozvěděli více.",
+            "title": "Aktualizace softwaru {{- appName}}.",
+            "whatsnew": ""
+        },
+        "window": {
+            "showLibrary": "Zobrazit knihovnu / knihovničku",
+            "trayHint": "",
+            "trayTooltip": ""
+        }
+    },
+    "catalog": {
+        "AddToFavorites": "",
+        "about": {
+            "title": "O aplikaci {{- appName}} (on-line)"
+        },
+        "addBookToLib": "Nahrát",
+        "addTags": "Přidat štítek",
+        "addTagsButton": "Přidat",
+        "allBooks": "Všechny publikace",
+        "bookInfo": "O publikaci",
+        "column": {
+            "ascending": "vzestupně",
+            "descending": "sestupně",
+            "unsorted": "netříděno"
+        },
+        "customization": {
+            "fallback": {
+                "description": "Žádný popis profilu",
+                "publications": "Publikace profilu",
+                "screen": "",
+                "title": "Název profilu"
+            }
+        },
+        "delete": "Odstranit",
+        "deleteBook": "Odstranit",
+        "deleteTag": "Odstranit štítek",
+        "description": "Popis",
+        "downloaded": "",
+        "emptyTagList": "Žádné publikace se štítky.",
+        "entry": {
+            "continueReading": "Pokračovat ve čtení",
+            "lastAdditions": "Nedávno přidané"
+        },
+        "export": "Uložit jako",
+        "exportAnnotation": "Exportovat poznámky",
+        "format": "Formát",
+        "importAnnotation": "Importovat poznámky",
+        "lang": "Jazyk",
+        "lastRead": "Naposledy čteno",
+        "logout": "Odhlásit se",
+        "missing": "",
+        "missingUnavailableDescription": "",
+        "moreInfo": "Podropnosti o publikaci",
+        "myBooks": "Mé publikace",
+        "noPublicationHelpL1": "Sem přetáhněte soubory",
+        "noPublicationHelpL2": "nebo použijte tlačítko {{- importTitle }} nahoře.",
+        "noPublicationHelpL3": "Publikace chráněné protokolem LCP jsou podporovány.",
+        "noPublicationHelpL4": "Podporované přípony:",
+        "numberOfPages": "Počet stránek",
+        "opds": {
+            "auth": {
+                "alternativeLogin": "",
+                "cancel": "Zrušit",
+                "external": "Přihlašovací stránka se otevře ve webovém prohlížeči, postupujte prosím podle pokynů. Po přihlášení vás webový prohlížeč vrátí do této aplikace.",
+                "externalBrowserInstructions": "",
+                "fallback": "Poznámka: v případě problémů s přihlašováním metodou s výchozím webovým prohlížečem, zkuste to znovu alternativní metodou v aplikaci.",
+                "login": "Přihlásit se",
+                "openExternalBrowser": "",
+                "password": "Heslo",
+                "register": "Registrovat",
+                "retry": "Zkusit znovu",
+                "unauthorized": "",
+                "username": "Uživatelské jméno / e-mailová adresa"
+            },
+            "info": {
+                "availableSince": "Od {{- date}}",
+                "availableState": {
+                    "available": "Dostupný",
+                    "ready": "Připraveno",
+                    "reserved": "Rezervováno",
+                    "unavailable": "Nedostupné",
+                    "unknown": "Neznámé"
+                },
+                "availableUntil": "Do {{- date}}",
+                "copyAvalaible": "Dostupné",
+                "copyTotal": "Kopie",
+                "holdPosition": "Držet pozici",
+                "holdTotal": "Drženo",
+                "numberOfItems": "Počet položek",
+                "priveValue": "Cena",
+                "state": "Stav"
+            }
+        },
+        "openFolder": "",
+        "publisher": "Vydavatel",
+        "readBook": "Číst",
+        "released": "Publikováno",
+        "removeFromFavorites": "",
+        "selectTableHeaders": "",
+        "sort": "Třídit",
+        "tag": "Štítek",
+        "tags": "Štítky",
+        "update": "Upravit",
+        "userProfile": {
+            "available": "",
+            "edit": "",
+            "holds": "",
+            "loading": "",
+            "loans": "",
+            "title": "",
+            "unavailable": ""
+        }
+    },
+    "dialog": {
+        "annotations": {
+            "descAuthor": "autor: {{- author}}",
+            "descCreator": "vytvořil(a)",
+            "descList_one": "{{- count}} poznámek od {{- creator}} bude importováno do „{{- title}}“, {{- author}}",
+            "descList_few": "{{- count}} poznámek od {{- creator}} bude importováno do „{{- title}}“, {{- author}}",
+            "descList_many": "",
+            "descList_other": "{{- count}} poznámek od {{- creator}} bude importováno do „{{- title}}“, {{- author}}",
+            "descNewer_one": "Konflikt(y): {{- count}} novější poznámka (novější poznámky)",
+            "descNewer_few": "Konflikt(y): {{- count}} novější poznámka (novější poznámky)",
+            "descNewer_many": "",
+            "descNewer_other": "Konflikt(y): {{- count}} novější poznámka (novější poznámky)",
+            "descOlder_one": "Konflikt(y): {{- count}} starší poznámka (starší poznámky)",
+            "descOlder_few": "Konflikt(y): {{- count}} starší poznámka (starší poznámky)",
+            "descOlder_many": "",
+            "descOlder_other": "Konflikt(y): {{- count}} starší poznámka (starší poznámky)",
+            "descTitle": "Anotace titulu: ",
+            "importAll": "Importovat všechny poznámky",
+            "importWithoutConflict": "Importovat pouze poznámky bez konfliktů",
+            "origin": "Původní publikace: „{{- title}}“ {{- author}}",
+            "title": "Importovat poznámky?"
+        },
+        "cancel": "Zrušit",
+        "customization": {
+            "splashscreen": {
+                "dontShow": "Znovu nezobrazovat",
+                "fallbackWelcomeScreen": "Uvítací obrazovka nebyla poskytnuta",
+                "state": "Stav: {{- state}}",
+                "title": ""
+            }
+        },
+        "deleteAnnotations": "Odstranit anotace?",
+        "deleteAnnotationsText_one": "Opravdu chcete odstranit {{- count}} poznámek?",
+        "deleteAnnotationsText_few": "Opravdu chcete odstranit {{- count}} poznámek?",
+        "deleteAnnotationsText_many": "",
+        "deleteAnnotationsText_other": "Opravdu chcete odstranit {{- count}} poznámek?",
+        "deleteBookmarks": "Odstranit záložky?",
+        "deleteBookmarksText_one": "Jste si jisti, že chcete odstranit {{- count}} záložek?",
+        "deleteBookmarksText_few": "Jste si jisti, že chcete odstranit {{- count}} záložek?",
+        "deleteBookmarksText_many": "",
+        "deleteBookmarksText_other": "Jste si jisti, že chcete odstranit {{- count}} záložek?",
+        "deleteFeed": "Odstranit katalog?",
+        "deletePublication": "Odstranit publikaci?",
+        "deletePublicationWithNotes": "Upozornění: tato publikace obsahuje anotace a/nebo záložky, které budou taktéž smazány! (pokud si je chcete ponechat, před odstraněním publikace poznámky exportujte)",
+        "import": "Potvrdit import:",
+        "importError": "Vyskytla se chyba, ověřte příponu souboru {{acceptedExtension}}",
+        "renew": "Prodloužit výpůjčku?",
+        "return": "Vrátit publikaci?",
+        "yes": "Ano"
+    },
+    "error": {
+        "errorBox": {
+            "error": "Chyba:",
+            "message": "Chyba v souboru {{- filename}}",
+            "title": "Interní chyba {{- appName}}"
+        }
+    },
+    "header": {
+        "allBooks": "Všechny publikace",
+        "catalogs": "Katalogy",
+        "downloads": "Stahování",
+        "fitlerTagTitle": "Filtrovat podle štítku",
+        "gridTitle": "Mřížka",
+        "home": "Menu knihovničky",
+        "homeTitle": "Domů",
+        "importTitle": "Importovat publikace",
+        "listTitle": "Tabulka",
+        "myCatalogs": "Mé katalogy",
+        "refreshTitle": "znovu načíst",
+        "searchPlaceholder": "Hledat",
+        "searchTitle": "Hledat",
+        "settings": "Nastavení",
+        "settingsLabel": "",
+        "viewMode": "Mód zobrazení"
+    },
+    "library": {
+        "filter": {
+            "addFilters": "",
+            "filterBy": "",
+            "selectOption": ""
+        },
+        "lcp": {
+            "hidePassphrase": "",
+            "hint": "Nápověda:",
+            "open": "Otevřít",
+            "password": "Heslová fráze",
+            "sentence": "K otevření této publikace je třeba zadat heslovou frázi protokolu LCP",
+            "showPassphrase": "",
+            "urlHint": "Zapomněli jste svou heslovou frázi? Po získání podpory klikněte zde.",
+            "whatIsLcp?": "Co je LCP?",
+            "whatIsLcpInfoDetails": "LCP znamená „Licensed Content Protection“.",
+            "whatIsLcpInfoDetailsLink": "Pro více informací klikněte na tento odkaz na webovou stránku EDRLabu."
+        },
+        "sorting": {
+            "addSorting": "",
+            "author": "",
+            "language": "",
+            "readingState": "",
+            "sortBy": "",
+            "title": ""
+        }
+    },
+    "message": {
+        "annotations": {
+            "alreadyImported": "Všechny poznámky byly již importovány.",
+            "emptyFile": "V souboru nejsou dostupné žádné poznámky.",
+            "nothing": "Žádná poznámka k importu, přerušuji import",
+            "success": "Import úspěšně dokončen."
+        },
+        "diagnostics": {
+            "category": "",
+            "causedBy": "",
+            "downloadSource": "",
+            "error": "",
+            "httpStatus": "",
+            "invalidUrl": "",
+            "source": "",
+            "url": ""
+        },
+        "download": {
+            "cancelled": "",
+            "errors": {
+                "failed": "",
+                "hashMismatch": "",
+                "httpGet": "",
+                "invalidFilename": "",
+                "invalidLink": "",
+                "invalidTempDirectory": "",
+                "lengthMismatch": "",
+                "pathMissing": "",
+                "publicationLinkMissing": "",
+                "readStreamMissing": "",
+                "streamClosed": "",
+                "tooManyFilenameAttempts": ""
+            },
+            "failed": "",
+            "integrityFailed": "",
+            "saveFailed": "",
+            "startedWithTitle": ""
+        },
+        "import": {
+            "alreadyImport": "Publikace „{{- title}}“ je již nahráná.",
+            "errors": {
+                "acquisitionUrlMissing": "",
+                "cbzNoImages": "",
+                "contextMissing": "",
+                "daisyConversionFailed": "",
+                "manifestContext": "",
+                "manifestImportFailed": "",
+                "manifestInvalidJson": "",
+                "manifestMissing": "",
+                "manifestNotFound": "",
+                "manifestParsingFailed": "",
+                "noImportResult": "",
+                "notImported": "",
+                "profileAssetUrl": "",
+                "profileEmpty": "",
+                "profileEntryMissing": "",
+                "profileMissing": "",
+                "profileNotZip": ""
+            },
+            "failed": "",
+            "invalidLicense": "",
+            "invalidPublication": "",
+            "lcpLicenseMalformed": "",
+            "success": "Import publikace „{{- title}}“ dokončen.",
+            "unsupportedFormat": ""
+        },
+        "notifications": {
+            "annotationImportFailed": "",
+            "annotationPublicationUnavailable": "",
+            "annotationStopPlayback": "",
+            "authenticationFailed": "",
+            "catalogLinkFailed": "",
+            "catalogUpdateFailed": "",
+            "copyLimit": "",
+            "deleteFailed": "",
+            "exportFailed": "",
+            "openFileFailed": "",
+            "openLinkFailed": "",
+            "printLimit": "",
+            "profileActivationFailed": "",
+            "profileBusy": "",
+            "profileDeleteFailed": "",
+            "profileOlderVersion": "",
+            "profileProvisionFailed": "",
+            "profileTimeout": "",
+            "profileVersionConflict": "",
+            "publicationUnavailable": "",
+            "readingPositionFailed": "",
+            "recoveryPartialFailure": "",
+            "renewFailed": "",
+            "returnFailed": "",
+            "storageRefreshFailed": "",
+            "tagsFailed": ""
+        },
+        "open": {
+            "failed": "",
+            "folderNotFound": "",
+            "missingLicense": ""
+        },
+        "storage": {
+            "recovery": {
+                "failure": "",
+                "success_one": "",
+                "success_few": "",
+                "success_many": "",
+                "success_other": ""
+            },
+            "removed": "",
+            "updateFailed": "",
+            "updated": ""
+        },
+        "wipeData": "Přihlašovací údaje byly vymazány (přístupové tokeny a cookies)"
+    },
+    "opds": {
+        "addForm": {
+            "addButton": "Přidat",
+            "name": "Název:",
+            "namePlaceholder": "Název",
+            "url": "Odkaz:",
+            "urlPlaceholder": "Odkaz"
+        },
+        "addFormApiapp": {
+            "title": "Přidat účet knihovny"
+        },
+        "addMenu": "Přidat OPDS feed",
+        "breadcrumbRoot": "Katalogy",
+        "browserMenu": {
+            "history": "",
+            "options": "",
+            "profile": "",
+            "wishlist": ""
+        },
+        "color": {
+            "blue": "",
+            "gray": "",
+            "green": "",
+            "orange": "",
+            "pink": "",
+            "purple": "",
+            "red": "",
+            "title": "",
+            "yellow": ""
+        },
+        "documentation": "oficiální webová stránka OPDS",
+        "empty": "Nebyla nalezena žádná publikace",
+        "firstPage": "První",
+        "informations": "Představte si svět, kde můžete prozkoumávat a stahnovat digitální publikace z veřejných knihoven a digitálních knihkupců pomocí pár kliknutí. To je přesně to, co nabízí katalogový formát Open Publication Distribution System (OPDS). S OPDS můžete procházet katalogy od různých poskytovatelů e-knih, zaregistrovat se, půjčit si nebo si koupit publikaci nebo navštívit vaši osobní knihovnu. Dokonce si můžete stáhnout e-knihu nebo audioknihu přímo do Thorium Readeru pro okamžité čtení.\nJak najít katalog OPDS? Je to jednoduché. Hledejte hypertextový odkaz (URL) vedoucí do katalogu. Zkopírujte tuto URL do textového pole výše. Mějte na paměti, že neexistuje jedno kontaktní místo pro všechny aktivní katalogy OPDS. Budete muset kontaktovat svou preferovanou knihovnu nebo knihkupce a požádat o OPDS URL jejich katalogu. Pokud si nejste jisti, kde začít, Wikipedie má několik registrů katalogů OPDS v různých jazycích, které by mohly být užitečné.\nPole „Název“ je ponecháno pro vaše pohodlí; poskytuje snadný způsob, jak identifikovat feed v aplikaci Thorium Reader.",
+        "lastPage": "Poslední",
+        "menu": {
+            "aboutBook": "O publikaci",
+            "addExtract": "Importovat úryvek",
+            "cancelHold": "",
+            "cancelHoldError": "",
+            "goBuyBook": "Koupit publikaci",
+            "goLoanBook": "Zapůjčit si publikaci",
+            "goRevokeLoanBook": "Zrušit půjčku",
+            "goSubBook": "Odebírat",
+            "placeHold": ""
+        },
+        "network": {
+            "error": "Chyba při přístupu k feedu",
+            "noInternet": "Bez připojení k internetu",
+            "noInternetMessage": "Zkuste zkontrolovat síťový kabel, modem, router nebo wi-fi",
+            "reject": "Neočekávaná chyba!",
+            "timeout": "Vypršel časový limit sítě, zkuste to prosím znovu později"
+        },
+        "next": "Další",
+        "previous": "Předchozí",
+        "registry": {
+            "empty": "",
+            "error": "",
+            "loading": "",
+            "title": ""
+        },
+        "resumeBrowsing": "Pokračovat v prohlížení",
+        "shelf": "Polička",
+        "updateForm": {
+            "name": "Název:",
+            "title": "Upravit OPDS feed",
+            "updateButton": "Upravit",
+            "url": "Odkaz:"
+        },
+        "whatIsOpds": "Co je OPDS?"
+    },
+    "publ-a11y-display-guide": {
+        "accessibility-summary": {
+            "accessibility-summary-title": "Shrnutí přístupnosti"
+        },
+        "additional-accessibility-information": {
+            "additional-accessibility-information-aria": {
+                "compact": "Role ARIA zahrnuty",
+                "descriptive": "Obsah je vylepšení rolemi ARIA pro optimalizaci organizace a usnadnění navigace"
+            },
+            "additional-accessibility-information-audio-descriptions": {
+                "compact": "Popis audia",
+                "descriptive": "Popis audia"
+            },
+            "additional-accessibility-information-braille": {
+                "compact": "Braillovo písmo",
+                "descriptive": "Braillovo písmo"
+            },
+            "additional-accessibility-information-full-ruby-annotations": {
+                "compact": "Úplná anotace znaky rubi",
+                "descriptive": "Úplná anotace znaky rubi"
+            },
+            "additional-accessibility-information-high-contrast-between-foreground-and-background-audio": {
+                "compact": "Vysoký kontrast mezi zvukem v popředí a v pozadí",
+                "descriptive": "Vysoký kontrast mezi zvukem v popředí a v pozadí"
+            },
+            "additional-accessibility-information-high-contrast-between-text-and-background": {
+                "compact": "Vysoký kontrast mezi textem v popředí a pozadím",
+                "descriptive": "Vysoký kontrast mezi textem v popředí a pozadím"
+            },
+            "additional-accessibility-information-large-print": {
+                "compact": "Velký tisk",
+                "descriptive": "Velký tisk"
+            },
+            "additional-accessibility-information-page-breaks": {
+                "compact": "Konce stránky zahrnuty",
+                "descriptive": "Konce stránky zahrnuty z původního zdroje tisku"
+            },
+            "additional-accessibility-information-ruby-annotations": {
+                "compact": "Nějaké anotace znaky rubi",
+                "descriptive": "Nějaké anotace znaky rubi"
+            },
+            "additional-accessibility-information-sign-language": {
+                "compact": "Znaková řeč",
+                "descriptive": "Znaková řeč"
+            },
+            "additional-accessibility-information-tactile-graphics": {
+                "compact": "Zahrnuje hmatovou grafiku",
+                "descriptive": "Pro usnadnění přístupu nevidomých k vizuálním prvkům byla integrována hmatová grafika"
+            },
+            "additional-accessibility-information-tactile-objects": {
+                "compact": "Taktilní 3D objekty",
+                "descriptive": "Taktilní 3D objekty"
+            },
+            "additional-accessibility-information-text-to-speech-hinting": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-title": "Další informace o přístupnosti"
+        },
+        "conformance": {
+            "conformance-a": {
+                "compact": "Tato publikace splňuje minimální standardy přístupnosti",
+                "descriptive": "Publikace obsahuje prohlášení o shodě, že splňuje normu EPUB Accessibility a WCAG 2 Level A"
+            },
+            "conformance-aa": {
+                "compact": "Tato publikace splňuje schválené normy přístupnosti",
+                "descriptive": "Publikace obsahuje prohlášení o shodě, že splňuje normu EPUB Accessibility a WCAG 2 Level AA"
+            },
+            "conformance-aaa": {
+                "compact": "Tato publikace překračuje přijaté normy přístupnosti",
+                "descriptive": "Publikace obsahuje prohlášení o shodě, že splňuje normu EPUB Accessibility a WCAG 2 Level AAA"
+            },
+            "conformance-certifier": {
+                "compact": "Tuto publikaci certifikoval "
+            },
+            "conformance-certifier-credentials": {
+                "compact": ""
+            },
+            "conformance-details-certifier-report": {
+                "compact": ""
+            },
+            "conformance-details-claim": {
+                "compact": "Tato publikace tvrdí, že splňuje",
+                "descriptive": "Tato publikace tvrdí, že splňuje"
+            },
+            "conformance-details-epub-accessibility-1-0": {
+                "compact": "normu EPUB Accessibility 1.0",
+                "descriptive": "normu EPUB Accessibility 1.0"
+            },
+            "conformance-details-epub-accessibility-1-1": {
+                "compact": "normu EPUB Accessibility 1.1",
+                "descriptive": "normu EPUB Accessibility 1.1"
+            },
+            "conformance-details-level-a": {
+                "compact": "normu Level A",
+                "descriptive": "normu Level A"
+            },
+            "conformance-details-level-aa": {
+                "compact": "normu Level AA",
+                "descriptive": "normu Level AA"
+            },
+            "conformance-details-level-aaa": {
+                "compact": "normu Level AAA",
+                "descriptive": "normu Level AAA"
+            },
+            "conformance-details-wcag-2-0": {
+                "compact": "normu WCAG 2.0"
+            },
+            "conformance-details-wcag-2-1": {
+                "compact": "normu WCAG 2.1",
+                "descriptive": "normu Web Content Accessibility Guidelines (WCAG) 2.1"
+            },
+            "conformance-details-wcag-2-2": {
+                "compact": "normu WCAG 2.2",
+                "descriptive": "normu Web Content Accessibility Guidelines (WCAG) 2.2"
+            },
+            "conformance-no": {
+                "compact": "Nejsou k dispozici žádné informace",
+                "descriptive": "Nejsou k dispozici žádné informace"
+            },
+            "conformance-title": "Shoda",
+            "conformance-unknown-standard": {
+                "compact": "Shoda s přijatými normami pro přístupnost této publikace nemůže být určena",
+                "descriptive": "Shoda s přijatými normami pro přístupnost této publikace nemůže být určena"
+            }
+        },
+        "hazards": {
+            "hazards-flashing": {
+                "compact": "Blikající obsah",
+                "descriptive": "Tato publikace obsahuje blikající obsah, který může vyvolat fotosenzitivní záchvaty"
+            },
+            "hazards-flashing-none": {
+                "compact": "Žádný blikající obsah",
+                "descriptive": "Tato publikace neobsahuje žádný blikající obsah"
+            },
+            "hazards-flashing-unknown": {
+                "compact": "Přítomnost blikajícího obsahu je neznámá",
+                "descriptive": "Přítomnost blikajícího obsahu je neznámá"
+            },
+            "hazards-motion": {
+                "compact": "Simulace pohybu",
+                "descriptive": "Tato publikace obsahuje simulace pohybu, které mohou vyvolat nemoc z pohybu"
+            },
+            "hazards-motion-none": {
+                "compact": "Žádná simulace pohybu",
+                "descriptive": "Tato publikace neobsahuje žádnou simulaci pohybu"
+            },
+            "hazards-motion-unknown": {
+                "compact": "Přítomnost simulace pohybu je neznámá",
+                "descriptive": "Přítomnost simulace pohybu je neznámá"
+            },
+            "hazards-no-metadata": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-none": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-sound": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-sound-none": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-sound-unknown": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-title": "",
+            "hazards-unknown": {
+                "compact": "",
+                "descriptive": ""
+            }
+        },
+        "legal-considerations": {
+            "legal-considerations-exempt": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "legal-considerations-title": ""
+        },
+        "navigation": {
+            "navigation-index": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "navigation-no-metadata": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "navigation-page-navigation": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "navigation-structural": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "navigation-title": "",
+            "navigation-toc": {
+                "compact": "",
+                "descriptive": ""
+            }
+        },
+        "rich-content": {
+            "rich-content-accessible-chemistry-as-latex": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-accessible-chemistry-as-mathml": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-accessible-math-as-latex": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-accessible-math-as-mathml": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-accessible-math-described": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-closed-captions": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-extended": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-open-captions": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-title": "",
+            "rich-content-transcript": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-unknown": {
+                "compact": "",
+                "descriptive": ""
+            }
+        },
+        "ways-of-reading": {
+            "ways-of-reading-nonvisual-reading-alt-text": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-nonvisual-reading-no-metadata": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-nonvisual-reading-none": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-nonvisual-reading-not-fully": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-nonvisual-reading-readable": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-prerecorded-audio-complementary": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-prerecorded-audio-only": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-prerecorded-audio-synchronized": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-title": "",
+            "ways-of-reading-visual-adjustments-modifiable": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-visual-adjustments-unknown": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-visual-adjustments-unmodifiable": {
+                "compact": "",
+                "descriptive": ""
+            }
+        }
+    },
+    "publication": {
+        "accessibility": {
+            "accessModeSufficient": {
+                "textual": "Veškerý obsah je možné číst jako hlasité čtení nebo dynamické Brailleovo písmo"
+            },
+            "accessibilityFeature": {
+                "alternativeText": "",
+                "displayTransformability": "Vzhled textu a rozvržení stránky je možné upravit",
+                "longDescription": "",
+                "printPageNumbers": "Obsahuje seznam stránek pro přechod na stránky z verze zdroje tisku",
+                "readingOrder": "",
+                "synchronizedAudioText": "",
+                "tableOfContents": ""
+            },
+            "accessibilityHazard": {
+                "flashing": "",
+                "motionSimulation": "Simulace pohybu",
+                "name": "Nebezpečí:",
+                "noFlashing": "",
+                "noMotionSimulation": "",
+                "noSound": "Bez zvuku",
+                "none": "Žádné",
+                "sound": "Zvuk",
+                "unknown": "Neznámé"
+            },
+            "certifierReport": "Zpráva o certifikaci:",
+            "conformsTo": "",
+            "moreInformation": "Více informací",
+            "name": "Přístupnost",
+            "noA11y": "Nejsou k dispozici žádné informace o přístupnosti"
+        },
+        "actions": "Akce",
+        "audio": {
+            "tracks": ""
+        },
+        "author": "Autor",
+        "cancelledLcp": "",
+        "certificateRevoked": "",
+        "certificateSignatureInvalid": "",
+        "cover": {
+            "img": "titulní obrázek",
+            "zoom": ""
+        },
+        "day": "den",
+        "days": "dny",
+        "duration": {
+            "title": "Trvání"
+        },
+        "expired": "Výpůjčka vypršela",
+        "expiredLcp": "Licence LCP této publikace vypršela.",
+        "incorrectPassphrase": "",
+        "lcpNotSupported": "",
+        "lcpRightsCopy": "Zkopírováno znaků",
+        "lcpRightsPrint": "Vytištěné stránky",
+        "lcpStart": "Začít",
+        "licenceLCP": "Licence (LCP)",
+        "licenseCertificateDateInvalid": "",
+        "licenseOutOfDate": "Zastaralá LCP licence.",
+        "licenseSignatureInvalid": "Neplatný podpis LCP licence.",
+        "licensed": "Licencováno",
+        "markAsRead": "Označit jako přečtené",
+        "notStarted": "",
+        "onGoing": "",
+        "progression": {
+            "remoteDescription": "",
+            "remoteTitle": "",
+            "title": "Postup",
+            "useRemote": ""
+        },
+        "read": "Dokončeno",
+        "remainingTime": "Zápůjčka (zbývající čas)",
+        "remoteProgression": {
+            "checking": "",
+            "disabled": "",
+            "empty": "",
+            "position": "",
+            "ready": "",
+            "title": "",
+            "unavailable": ""
+        },
+        "renewButton": "Obnovit",
+        "returnButton": "Vrátit",
+        "returnedLcp": "Tato publikace chráněná protokolem LCP byla vrácena.",
+        "revokedLcp": "Licence LCP této publikace je zrušena.",
+        "seeLess": "Zobrazit méně",
+        "seeMore": "Zobrazit více",
+        "timeLeft": "Zbývající čas",
+        "title": "Název",
+        "userKeyCheckInvalid": ""
+    },
+    "reader": {
+        "annotations": {
+            "Color": "Barva",
+            "addNote": "Anotovat",
+            "advancedMode": "",
+            "annotationsExport": {
+                "description": "",
+                "title": "Název"
+            },
+            "annotationsOptions": "Možnosti anotace",
+            "date": "Datum úpravy",
+            "error": {
+                "pdf": {
+                    "validationSelection": ""
+                }
+            },
+            "export": "Uložit poznámky jako...",
+            "filter": {
+                "all": "Vše",
+                "filterByColor": "Filtrovat podle barvy",
+                "filterByCreator": "Filtrovat podle autora",
+                "filterByDrawtype": "Filtrovat podle typu",
+                "filterByTag": "Filtrovat podle štítku",
+                "filterOptions": "Možnosti filtrování",
+                "none": "Žádné"
+            },
+            "hide": "Nezobrazovat",
+            "highlight": "Zvýraznit",
+            "noSelectionToast": "Žádný výběr",
+            "note": "{{- color}} poznámka",
+            "quickAnnotations": "",
+            "saveNote": "Uložit",
+            "sorting": {
+                "lastcreated": "Naposled vytvořeno",
+                "lastmodified": "Naposled upraveno",
+                "progression": "Postup",
+                "sortingOptions": "Možnosti seřazení"
+            },
+            "toggleMarginMarks": "",
+            "type": {
+                "outline": "Osnova",
+                "solid": "Celistvé pozadí",
+                "strikethrough": "Přeškrtnout",
+                "underline": "Podtrhnout"
+            }
+        },
+        "bookmarks": {
+            "index": ""
+        },
+        "divina": {
+            "mute": "ztlumit zvuk",
+            "unmute": ""
+        },
+        "dock": {
+            "dockDefault": "",
+            "dockLeft": "",
+            "dockRight": ""
+        },
+        "fxl": {
+            "fit": ""
+        },
+        "goToContent": "Přejít na obsah",
+        "imgViewer": {
+            "title": "",
+            "zoomIn": "",
+            "zoomOut": "",
+            "zoomReset": ""
+        },
+        "marks": {
+            "annotations": "Anotace",
+            "annotationsReadium": "Anotace (Readium)",
+            "bookmarks": "Záložky",
+            "delete": "Odstranit",
+            "edit": "Upravit",
+            "goTo": "Jít na stránku",
+            "landmarks": "",
+            "saveMark": "Uložit záložku",
+            "search": "Hledat",
+            "searchResult": "Hledat {{- searchText}}",
+            "toc": "Obsah"
+        },
+        "media-overlays": {
+            "activate": "Aktivovat hlasité čtení",
+            "captions": "",
+            "captionsDescription": "",
+            "disableContinuousPlay": "Zakázat souvislé přehrávání",
+            "disableContinuousPlayDescription": "",
+            "ignoreAndUseTTS": "",
+            "ignoreAndUseTTSDescription": "",
+            "next": "",
+            "pause": "",
+            "play": "",
+            "previous": "",
+            "skip": "",
+            "skipDescription": "",
+            "speed": "",
+            "stop": "",
+            "title": "",
+            "useTTSHighlightsForMO": "",
+            "useTTSHighlightsForMODescription": ""
+        },
+        "navigation": {
+            "ZenModeExit": "Opustit zenový mód",
+            "ZenModeTitle": "Zenový mód",
+            "annotationTitle": "anotace",
+            "backHomeTitle": "Zavtřít toto čtecí okno (zpátky do knihovničky)",
+            "bookmarkTitle": "záložka",
+            "currentPage": "Aktuální stránka: {{- current}}",
+            "currentPageTotal": "Aktuální stránka: {{- current}}/{{- total}}",
+            "goTo": "Jít na",
+            "goToError": "Zalomení stránky neexistuje",
+            "goToPlaceHolder": "Zadejte číslo stránky",
+            "goToTitle": "Jít na stránku",
+            "history": "",
+            "historyNext": "",
+            "historyPrevious": "",
+            "infoTitle": "informace",
+            "magnifyingGlassButton": "hledat publikaci",
+            "openTableOfContentsTitle": "navigace",
+            "page": "Stránka",
+            "pdfscalemode": "",
+            "print": "",
+            "printDisabled": "",
+            "screenNext": "",
+            "screenPrevious": "",
+            "settingsTitle": "nastavení"
+        },
+        "notes": {
+            "colors": {
+                "cyan": "Azurová",
+                "darkorange": "",
+                "darkyellow": "",
+                "green": "Zelená",
+                "orange": "Oranžová",
+                "purple": "Fialová",
+                "red": "Červená",
+                "yellow": "Žlutá"
+            }
+        },
+        "picker": {
+            "search": {
+                "founds_one": "{{- count}} shod",
+                "founds_few": "{{- count}} shod",
+                "founds_many": "",
+                "founds_other": "{{- count}} shod",
+                "input": "přesná shoda",
+                "next": "Další",
+                "notFound": "žádná shoda",
+                "previous": "Předchozí",
+                "results": "Výsledky",
+                "submit": "Najít"
+            },
+            "searchTitle": "Hledat:"
+        },
+        "print": {
+            "descriptionLcpCount": "",
+            "descriptionLcpPrintable": "",
+            "howTo": "",
+            "lcpInfo": "",
+            "noPagesLcpLimitReached": "",
+            "noPrintablePages": "",
+            "pageHelpInfo": "",
+            "pageHelpInfo1": "",
+            "pageHelpInfo2": "",
+            "pageHelpInfo3": "",
+            "pageHelpInfo4": "",
+            "pages": "",
+            "preview": "",
+            "print": "",
+            "printablePages": "",
+            "title": ""
+        },
+        "settings": {
+            "column": {
+                "auto": "Výchozí",
+                "one": "1 sloupec",
+                "title": "Sloupce",
+                "two": "2 sloupce"
+            },
+            "customFontSelected": "Zvolili jste osobní písmo",
+            "deactivateTextFormatting": "",
+            "display": "Zobrazení",
+            "disposition": {
+                "title": "Rozložení"
+            },
+            "enablePageBreakMarginIndicators": "",
+            "font": "Písmo",
+            "fontSize": "Velikost písma",
+            "increaseFontSize": "",
+            "infoCustomFont": "Vyberte vlastní písmo z operačního systému zadáním jeho názvu",
+            "justification": "Zarovnání",
+            "justify": "Do bloku",
+            "letterSpacing": "Proložení písmen",
+            "lineSpacing": "Řádkování",
+            "margin": "Okraj",
+            "mathjax": "",
+            "noFootnotes": "Vypnout poznámky pod čarou",
+            "noRTLFlip": "",
+            "noRuby": "Skrýt japonské znaky rubi",
+            "noTemporaryNavTargetOutline": "",
+            "paginated": "",
+            "paraSpacing": "Mezery mezi odstavci",
+            "pdfZoom": {
+                "name": {
+                    "100pct": "100 %",
+                    "150pct": "150 %",
+                    "200pct": "200 %",
+                    "300pct": "300 %",
+                    "500pct": "500 %",
+                    "50pct": "50 %",
+                    "fit": "podle stránky",
+                    "width": "podle šírky"
+                },
+                "title": "Přiblížení"
+            },
+            "preset": {
+                "apply": "Použít",
+                "applyDetails": "Použít preferovanou konfiguraci na aktuální publikaci.",
+                "reset": "Obnovit",
+                "resetDetails": "Obnovit preferovanou konfiguraci (výchozí nastavení).",
+                "save": "Uložit",
+                "saveDetails": "Tento krok uloží aktuální konfiguraci, tj. vámi preferované možnosti zobrazení a formátování textu. Nastavení pak můžete použít na další publikace kliknutím na tlačítko „použít“ v ostatních čtecích oknech."
+            },
+            "preview": "Náhled",
+            "reduceFontSize": "",
+            "reduceMotion": "",
+            "scrolled": "",
+            "spacing": "",
+            "spacingCustomButton": "",
+            "spreadModeEven": "",
+            "text": "Text",
+            "theme": {
+                "name": {
+                    "Contrast1": "Kontrast 1",
+                    "Contrast2": "Kontrast 2",
+                    "Contrast3": "Kontrast 3",
+                    "Contrast4": "Kontrast 4",
+                    "Neutral": "Neutrální",
+                    "Night": "Noční",
+                    "Paper": "Papír",
+                    "Sepia": "Sépie"
+                },
+                "title": "Téma"
+            },
+            "wordSpacing": "Proložení slov"
+        },
+        "svg": {
+            "left": "Doleva",
+            "right": "Doprava"
+        },
+        "toc": {
+            "publicationNoToc": "Bez obsahu"
+        },
+        "tts": {
+            "activate": "Aktivovat funkci Text To Speech (TTS)",
+            "language": "Jazyk funkce TTS",
+            "next": "Další TTS",
+            "options": "Možnosti funkce TTS",
+            "pause": "Pozastavit TTS",
+            "play": "Spustit TTS",
+            "previous": "Předchozí TTS",
+            "sentenceDetect": "Rozdělit text funkce TTS",
+            "sentenceDetectDescription": "Rozdělit dlouhé odstavce do vět.",
+            "speed": "Rychlost přehrávání TTS",
+            "stop": "Zastavit TTS",
+            "voice": "Hlas funkce TTS"
+        }
+    },
+    "settings": {
+        "annotationCreator": {
+            "creator": "Autor anotací (volitelné)",
+            "help": "Pokud je zadáno, bude toto jméno zahrnuto v metadatech exportovaných poznámek.",
+            "name": "Jméno",
+            "organization": "Společnost",
+            "person": "Osoba",
+            "type": "Typ:"
+        },
+        "auth": {
+            "help": "Tento krok odstraní všechny přihlašovací údaje OPDS.",
+            "title": "",
+            "wipeData": "Vymazat přihlašovací údaje"
+        },
+        "keyboard": {
+            "advancedMenu": "",
+            "cancel": "Zrušit",
+            "disableTooltips": "",
+            "disclaimer": "",
+            "editUserJson": "Upravit uživatelský soubor...",
+            "exportToHTML": "",
+            "keyboardShortcuts": "Klávesové zkratky",
+            "list": {
+                "AddBookmarkWithLabel": {
+                    "description": "",
+                    "name": ""
+                },
+                "AnnotationsCreate": {
+                    "description": "",
+                    "name": ""
+                },
+                "AnnotationsCreateQuick": {
+                    "description": "",
+                    "name": ""
+                },
+                "AnnotationsToggleMargin": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioNext": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioNextAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioPlayPause": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioPrevious": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioPreviousAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioSpeedDecrease": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioSpeedIncrease": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioSpeedReset": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioStop": {
+                    "description": "",
+                    "name": ""
+                },
+                "CloseReader": {
+                    "description": "",
+                    "name": ""
+                },
+                "FXLZoomIn": {
+                    "description": "",
+                    "name": ""
+                },
+                "FXLZoomOut": {
+                    "description": "",
+                    "name": ""
+                },
+                "FXLZoomReset": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusMain": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusMainDeep": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderGotoPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderNavigation": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderNavigationAnnotations": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderNavigationBookmarks": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderNavigationSearch": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderNavigationTOC": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderSettings": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusSearch": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusToolbar": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextChapter": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextChapterAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextHistory": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextLibraryPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextLibraryPageAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextOPDSPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextOPDSPageAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextPageAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousChapter": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousChapterAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousHistory": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousLibraryPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousLibraryPageAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousOPDSPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousOPDSPageAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousPageAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateToBegin": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateToEnd": {
+                    "description": "",
+                    "name": ""
+                },
+                "OpenReaderInfo": {
+                    "description": "",
+                    "name": ""
+                },
+                "OpenReaderInfoWhereAmI": {
+                    "description": "",
+                    "name": ""
+                },
+                "Print": {
+                    "description": "",
+                    "name": ""
+                },
+                "SearchNext": {
+                    "description": "",
+                    "name": ""
+                },
+                "SearchNextAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "SearchPrevious": {
+                    "description": "",
+                    "name": ""
+                },
+                "SearchPreviousAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "SpeakReaderInfoWhereAmI": {
+                    "description": "",
+                    "name": ""
+                },
+                "ToggleBookmark": {
+                    "description": "",
+                    "name": ""
+                },
+                "ToggleReaderFullscreen": {
+                    "description": "",
+                    "name": ""
+                },
+                "ToggleReaderZenMode": {
+                    "description": "",
+                    "name": ""
+                },
+                "ToggleScreenReaderOptimize": {
+                    "description": "",
+                    "name": ""
+                }
+            },
+            "loadUserJson": "Načíst z uživatelského souboru",
+            "noShortcutFound": "",
+            "resetDefaults": "Obnovit (načíst výchozí)",
+            "save": "Uložit",
+            "searchPlaceholder": ""
+        },
+        "language": {
+            "languageChoice": "Jazyk"
+        },
+        "library": {
+            "enableAPIAPP": "Aktivovat knihovní systém „PNB“",
+            "title": "Přístup k účtům francouzských knihoven"
+        },
+        "note": {
+            "export": {
+                "applyDefaultTemplate": "",
+                "enableCheckbox": "",
+                "overrideHTMLTemplate": ""
+            }
+        },
+        "profiles": {
+            "info": "",
+            "thorium": {
+                "description": "",
+                "title": ""
+            },
+            "update": {
+                "check": "",
+                "checking": "",
+                "invalid": "",
+                "lastChecked": "",
+                "nextRetry": "",
+                "older": "",
+                "retry": "",
+                "timeout": "",
+                "unavailable": "",
+                "unchanged": "",
+                "updated": ""
+            },
+            "version": ""
+        },
+        "screenReaderActivate": {
+            "help": "",
+            "invite": "",
+            "message": "",
+            "title": ""
+        },
+        "session": {
+            "title": "Povolit ukládání relací"
+        },
+        "sharedComputer": {
+            "lcpAutoDeleteExpiredPublications": "",
+            "lcpAutoDeleteExpiredPublicationsDescription": "",
+            "title": ""
+        },
+        "storage": {
+            "actions": {
+                "addDirectory": "",
+                "changeDirectory": "",
+                "removeStorageDirectory": ""
+            },
+            "beta": {
+                "availability": "",
+                "integrity": "",
+                "migration": "",
+                "summary": "",
+                "warning": ""
+            },
+            "configuration": {
+                "chooseFolderDescription": "",
+                "configuredDescription": "",
+                "notConfiguredDescription": ""
+            },
+            "dialogs": {
+                "add": {
+                    "confirm": "",
+                    "description": "",
+                    "title": ""
+                },
+                "edit": {
+                    "confirm": "",
+                    "description": "",
+                    "title": ""
+                },
+                "remove": {
+                    "confirm": "",
+                    "description": "",
+                    "title": ""
+                }
+            },
+            "locations": {
+                "defaultDescription": "",
+                "defaultInternal": "",
+                "externalStorage": "",
+                "title": ""
+            },
+            "recovery": {
+                "actions": {
+                    "check": "",
+                    "checkAgain": "",
+                    "recover": "",
+                    "recovering": ""
+                },
+                "available": "",
+                "checking": "",
+                "description": "",
+                "dialog": {
+                    "confirm": "",
+                    "description_one": "",
+                    "description_few": "",
+                    "description_many": "",
+                    "description_other": "",
+                    "title": ""
+                },
+                "none": "",
+                "recoverableCount_one": "",
+                "recoverableCount_few": "",
+                "recoverableCount_many": "",
+                "recoverableCount_other": "",
+                "title": ""
+            }
+        },
+        "tabs": {
+            "advanced": "",
+            "general": "Obecné",
+            "keyboardShortcuts": "Klávesové zkratky",
+            "profiles": "",
+            "storage": ""
+        },
+        "telemetry": {
+            "disableTelemetryMeasurements": "",
+            "disableTelemetryMeasurementsDescription": "",
+            "title": ""
+        },
+        "theme": {
+            "auto": "Automatický",
+            "dark": "Tmavý",
+            "description": "Motiv aplikace bude odpovídat operačnímu systému.",
+            "light": "Světlý",
+            "title": "Motiv aplikace"
+        },
+        "window": {
+            "keepLibraryWindowInBackgroundOnReaderClose": "Ponechat knihovnu na pozadí po zavření oken čtečky",
+            "keepLibraryWindowInBackgroundOnReaderCloseDescription": "Když je povoleno, zavření okna čtečky neobnoví okno knihovny ani jej nepřenese do popředí.",
+            "keepLibraryWindowInBackgroundOnReaderOpen": "Minimalizovat knihovnu po otevření oken čtečky",
+            "keepLibraryWindowInBackgroundOnReaderOpenDescription": "Když je povoleno, otevření okna čtečky minimalizuje okno knihovny.",
+            "minimizeLibraryToTray": "Minimalizovat knihovnu do oznamovací oblasti",
+            "minimizeLibraryToTrayDescription": "Když je povoleno, minimalizace okna knihovny ponechá Thorium spuštěné v oznamovací oblasti Windows.",
+            "oneReaderWindowPerPublication": "Používat jedno okno čtečky pro každou publikaci",
+            "oneReaderWindowPerPublicationDescription": "Když je povoleno, otevření již otevřené publikace zaměří její okno čtečky místo otevření dalšího.",
+            "title": "Chování oken"
+        }
+    },
+    "tts": {
+        "highlight": {
+            "mainColor": "",
+            "maskBlockWordOutline": "",
+            "maskBlockWordSolidBackground": "",
+            "maskBlockWordUnderline": "",
+            "maskWordOutline": "",
+            "maskWordSolidBackground": "",
+            "maskWordUnderline": "",
+            "outlineWordOutline": "",
+            "outlineWordSolidBackground": "",
+            "outlineWordUnderline": "",
+            "preview": "",
+            "solidBackgroundWordOutline": "",
+            "solidBackgroundWordSolidBackground": "",
+            "solidBackgroundWordUnderline": "",
+            "style": "",
+            "underlineWordOutline": "",
+            "underlineWordSolidBackground": "",
+            "underlineWordUnderline": "",
+            "wordColor": ""
+        }
+    }
+}

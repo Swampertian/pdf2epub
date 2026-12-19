@@ -44,7 +44,7 @@ available, and falls back to the CPU when it is not.
 
 ## 🚀 Quick start
 
-For the graphical app on Linux and Windows, see [Desktop installation](docs/DESKTOP.md).
+The desktop app, a Thorium Reader fork, lives in `vendor/ui`; see [vendor/ui/VENDOR.md](vendor/ui/VENDOR.md).
 
 ```bash
 git clone https://github.com/Swampertian/pdf2epub.git
@@ -74,7 +74,6 @@ Not using uv? See [pip and Docker](docs/INSTALL.md).
 
 | Guide | Contents |
 |---|---|
-| [DESKTOP.md](docs/DESKTOP.md) | Desktop installation for Linux and Windows, CPU and optional Linux CUDA |
 | [INSTALL.md](docs/INSTALL.md) | uv, pip and Docker installs, PyTorch builds for NVIDIA, AMD and Apple Silicon, GPU check, downloaded models |
 | [USAGE.md](docs/USAGE.md) | All options, metadata and `description.json`, editing and re-packaging, output layout, examples |
 | [COMIC.md](docs/COMIC.md) | `--comic` mode, device profiles, and `--enhance` GPU upscaling |

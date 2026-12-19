@@ -1,0 +1,1539 @@
+{
+    "accessibility": {
+        "annotationNote": "",
+        "bookMenu": "Menü",
+        "bookmarkNote": "",
+        "cancelDownload": "",
+        "closeDialog": "Kapat",
+        "closeNotification": "",
+        "copyNotificationInstruction": "",
+        "decreaseSetting": "",
+        "downloadProgress": "",
+        "downloadProgressUnknown": "",
+        "editTag": "",
+        "favoriteCatalog": "",
+        "increaseSetting": "",
+        "leftSlideButton": "Sola kaydır",
+        "loading": "",
+        "mainContent": "ana içerik",
+        "notificationCopied": "",
+        "notificationCopyFailed": "",
+        "printPage": "",
+        "publicationDetails": "",
+        "resetSetting": "",
+        "rightSlideButton": "Sağa kaydır",
+        "searching": "",
+        "skipLink": "İçeriğe atla",
+        "toolbar": "araç çubuğu"
+    },
+    "apiapp": {
+        "documentation": "Thorium Belgeleri",
+        "howItWorks": "Nasıl çalışır?",
+        "informations": "Fransa'da birçok halk kütüphanesi, üyelerin kişisel kitaplıklarından dijital eserleri indirmelerine izin veren makine tarafından okunabilir bir katalog (OPDS'ye benzer ancak aynı olmayan) sağlar. Bu teknolojinin Thorium Reader'a entegre edilmesi, anında okumak için bir e-kitabı veya sesli kitabı doğrudan Thorium Reader'a indirmenize izin verir.\nFransız halk kütüphanesi hesabınızı Thorium Reader'a nasıl bağlarsınız? Çok basit. Arama alanına bir Fransız şehri (‘Paris’) veya kütüphane adının bir kısmını girin ve Ara düğmesine basın. Aramanıza uygun düşen halk kütüphanelerinin bir listesi görünecektir. Bir kütüphane seçin ve Ekle düğmesine basın. Güncellenen katalog listesinde bu kütüphaneyi seçin: bir kimlik doğrulama formu görüntülenir. Kullanıcı adınızı/e-posta adresinizi ve şifrenizi girin ve Giriş düğmesine basın. Artık daha önce ödünç aldığınız e-kitapları ve sesli kitapları indirip okuyabileceğiniz kişisel kitaplığınızın içeriğini görebilirsiniz.",
+        "noLibraryFound": "({{- name}}) -- Herhangi bir kütüphane bulunamadı"
+    },
+    "app": {
+        "edit": {
+            "copy": "Kopyala",
+            "cut": "Kes",
+            "paste": "Yapıştır",
+            "print": "Yazdır",
+            "redo": "Yenile",
+            "selectAll": "Tümünü seç",
+            "title": "Düzenle",
+            "undo": "Geri al"
+        },
+        "hide": "{{- appName}} Uygulamasını gizle",
+        "quit": "{{- appName}} Uygulamasından çık",
+        "session": {
+            "exit": {
+                "askBox": {
+                    "button": {
+                        "no": "Hayır",
+                        "yes": "Evet"
+                    },
+                    "help": "Uygulamayı kapattığınızda açık olan okuyucu pencerelerinin uygulamayı bir sonraki başlatışınızda otomatik olarak yeniden açılmasını istiyorsanız, bunu etkinleştirin.",
+                    "message": "Okuma oturumunu kaydetme ve geri yükleme",
+                    "title": "Oturumu kaydetmek istiyor musunuz?"
+                }
+            }
+        },
+        "update": {
+            "message": "Yeni sürüm mevcut, daha fazlasını öğrenmek için tıklayın.",
+            "title": "{{- appName}} yazılım güncellemesi.",
+            "whatsnew": "Yeni bir sürüm yüklendi, daha fazla bilgi için tıklayın"
+        },
+        "window": {
+            "showLibrary": "Kütüphaneyi / kitaplığı göster",
+            "trayHint": "{{- appName}} hala bildirim alanında çalışıyor. Kütüphaneyi göstermek için tepsi simgesine tıklayın.",
+            "trayTooltip": "{{- appName}} - Kütüphaneyi göstermek veya gizlemek için tıklayın"
+        }
+    },
+    "catalog": {
+        "AddToFavorites": "Favorilere ekle",
+        "about": {
+            "title": "{{- appName}} Hakkında (online)"
+        },
+        "addBookToLib": "İçe aktar",
+        "addTags": "Etiket ekle",
+        "addTagsButton": "Ekle",
+        "allBooks": "Tüm eserler",
+        "bookInfo": "Eser hakkında",
+        "column": {
+            "ascending": "artan",
+            "descending": "azalan",
+            "unsorted": "sıralanmamış"
+        },
+        "customization": {
+            "fallback": {
+                "description": "Profil açıklaması yok",
+                "publications": "Profil eserleri",
+                "screen": "Başlık yok",
+                "title": "Profil başlığı"
+            }
+        },
+        "delete": "Sil",
+        "deleteBook": "Sil",
+        "deleteTag": "Etiketi sil",
+        "description": "Tanım",
+        "downloaded": "İndirilen",
+        "emptyTagList": "Etiketsiz eserler.",
+        "entry": {
+            "continueReading": "Okumayı duraklat",
+            "lastAdditions": "Son eklenen"
+        },
+        "export": "Farklı kaydet",
+        "exportAnnotation": "Notları dışa aktar",
+        "format": "Biçim",
+        "importAnnotation": "Notları içe aktar",
+        "lang": "Dil",
+        "lastRead": "Son Okunan",
+        "logout": "Oturumu Kapat",
+        "missing": "Eksik dosyalar",
+        "missingUnavailableDescription": "Bu eser, depolanan dosyaları kullanılamadığından açılamıyor. Eseri yeniden içe aktarın veya Ayarlar'a ve ardından Depolama'ya gidip ilave depolama ekleyin veya değiştirin.",
+        "moreInfo": "Eser Ayrıntıları",
+        "myBooks": "Eserlerim",
+        "noPublicationHelpL1": "Dosyaları buraya bırakın",
+        "noPublicationHelpL2": "veya yukarıdaki \"{{- importTitle }}\" düğmesini kullanın.",
+        "noPublicationHelpL3": "LCP-korumalı eserler desteklenmektedir.",
+        "noPublicationHelpL4": "Desteklenen uzantılar:",
+        "numberOfPages": "Sayfa sayısı",
+        "opds": {
+            "auth": {
+                "alternativeLogin": "",
+                "cancel": "İptal",
+                "external": "giriş sayfası web tarayıcınızda açılacak, lütfen talimatları izleyin. Giriş yaptıktan sonra, web tarayıcısı sizi bu uygulamaya geri döndürecek.",
+                "externalBrowserInstructions": "",
+                "fallback": "Not: Varsayılan web tarayıcısı yöntemiyle giriş sorunları yaşamanız durumunda, uygulama içi alternatif yöntemle tekrar deneyin.",
+                "login": "Giriş Yap",
+                "openExternalBrowser": "",
+                "password": "Şifre",
+                "register": "Kaydol",
+                "retry": "Yeniden dene",
+                "unauthorized": "Yetkilendirilmemiş",
+                "username": "Kullanıcı adı / E-posta adresi"
+            },
+            "info": {
+                "availableSince": "Başlangıç tarihi: {{- date}}",
+                "availableState": {
+                    "available": "Mevcut",
+                    "ready": "Hazır",
+                    "reserved": "Rezerve",
+                    "unavailable": "Mevcut değil",
+                    "unknown": "Bilinmeyen"
+                },
+                "availableUntil": "Bitiş tarihi: {{- date}}",
+                "copyAvalaible": "Mevcut",
+                "copyTotal": "Kopyalar",
+                "holdPosition": "Bekleme konumu",
+                "holdTotal": "Ayrılmış",
+                "numberOfItems": "Öğe sayısı",
+                "priveValue": "Fiyat",
+                "state": "Durum"
+            }
+        },
+        "openFolder": "Dizin'i aç",
+        "publisher": "Yayımcı",
+        "readBook": "Oku",
+        "released": "Yayın tarihi:",
+        "removeFromFavorites": "Favorilerden kaldır",
+        "selectTableHeaders": "Görüntülenecek sütunları seçin",
+        "sort": "Şuna göre sırala:",
+        "tag": "Etiket",
+        "tags": "Etiketler",
+        "update": "Düzenle",
+        "userProfile": {
+            "available": "",
+            "edit": "",
+            "holds": "",
+            "loading": "",
+            "loans": "",
+            "title": "",
+            "unavailable": ""
+        }
+    },
+    "dialog": {
+        "annotations": {
+            "descAuthor": "'{{- author}}'a göre",
+            "descCreator": "oluşturana göre",
+            "descList_one": "{{- count}} not(ları) {{- creator}}, '{{- title}}' {{- author}} içerisine aktarılacak",
+            "descList_other": "{{- count}} not(ları) {{- creator}}, '{{- title}}' {{- author}} içerisine aktarılacak",
+            "descNewer_one": "Çakışma(lar): {{- count}} not(ları) daha yeni",
+            "descNewer_other": "Çakışma(lar): {{- count}} not(ları) daha yeni",
+            "descOlder_one": "Çakışma(lar): {{- count}} not(ları) daha eski",
+            "descOlder_other": "Çakışma(lar): {{- count}} not(ları) daha eski",
+            "descTitle": "Açıklayıcı notların başlığı: ",
+            "importAll": "Tüm notları içe aktar",
+            "importWithoutConflict": "Sadece çakışma olmayan notları içe aktar",
+            "origin": "Kaynak eser: '{{- title}}' {{- author}}",
+            "title": "Notları içe aktarmak istiyor musunuz?"
+        },
+        "cancel": "İptal",
+        "customization": {
+            "splashscreen": {
+                "dontShow": "Bir daha gösterme",
+                "fallbackWelcomeScreen": "Hoşgeldiniz ekranı sağlanmadı",
+                "state": "Durum: {{- state}}",
+                "title": "Özelleştirme profilinin hazırlanması ve etkinleştirilmesi"
+            }
+        },
+        "deleteAnnotations": "Açıklayıcı notları silmek istiyor musunuz?",
+        "deleteAnnotationsText_one": "{{- count}} Not(lar)ını silmek istediğinize emin misiniz?",
+        "deleteAnnotationsText_other": "{{- count}} Not(lar)ını silmek istediğinize emin misiniz?",
+        "deleteBookmarks": "Yer imlerini silmek istiyor musunuz?",
+        "deleteBookmarksText_one": "{{- count}} yer im(ler)ini silmek istediğinize emin misiniz?",
+        "deleteBookmarksText_other": "{{- count}} yer im(ler)ini silmek istediğinize emin misiniz?",
+        "deleteFeed": "Katalogu silmek istiyor musunuz?",
+        "deletePublication": "Eseri silmek istiyor musunuz?",
+        "deletePublicationWithNotes": "Uyarı: Bu eserde açıklayıcı notlar ve/veya yer imleri bulunuyor, bunlar da silinecek! (Eğer bunları saklamak istiyorsanız, eseri kaldırmadan önce notları dışa aktardığınızdan emin olun)",
+        "import": "İçe aktarımı onayla:",
+        "importError": "Hata oluştu, dosya uzantısının ({{acceptedExtension}}) olduğunu teyit edin",
+        "renew": "Yenilemeyi/ ödünç alımı uzatmak istiyor musunuz?",
+        "return": "Eseri iade etmek istiyor musunuz?",
+        "yes": "Evet"
+    },
+    "error": {
+        "errorBox": {
+            "error": "Hata mesajı:",
+            "message": "{{- filename}} Dosyasında hata",
+            "title": "Dahili {{- appName}} uygulaması\nHata"
+        }
+    },
+    "header": {
+        "allBooks": "Tüm eserler",
+        "catalogs": "Kataloglar",
+        "downloads": "İndirilenler",
+        "fitlerTagTitle": "Etikete göre filtrele",
+        "gridTitle": "Izgara",
+        "home": "Kitaplık menüsü",
+        "homeTitle": "Anasayfa",
+        "importTitle": "Eseri içe aktar",
+        "listTitle": "Tablo",
+        "myCatalogs": "Kataloglarım",
+        "refreshTitle": "yeniden yükle",
+        "searchPlaceholder": "Ara",
+        "searchTitle": "Ara",
+        "settings": "Ayarlar",
+        "settingsLabel": "Uygulama Ayarları",
+        "viewMode": "Görünüm biçimi"
+    },
+    "library": {
+        "filter": {
+            "addFilters": "Filtreler ekle",
+            "filterBy": "Filtrele:",
+            "selectOption": "Bir öğe seç"
+        },
+        "lcp": {
+            "hidePassphrase": "Parolayı gizle",
+            "hint": "İpucu:",
+            "open": "Aç",
+            "password": "Parola",
+            "sentence": "Bu eserin açılabilmesi için bir LCP parolası gerekir",
+            "showPassphrase": "Parolayı göster",
+            "urlHint": "Parolanızı mı unuttunuz? Destek almak için buraya tıklayın.",
+            "whatIsLcp?": "LCP nedir?",
+            "whatIsLcpInfoDetails": "LCP, 'Licensed Content Protection', Lisanslı İçerik Koruması anlamına gelir.",
+            "whatIsLcpInfoDetailsLink": "EDRLab web sitesinde daha fazlasını öğrenmek için bu bağlantıyı tıklayın."
+        },
+        "sorting": {
+            "addSorting": "Sıralama ekle",
+            "author": "Yazar",
+            "language": "Dil",
+            "readingState": "Okuma Durumu",
+            "sortBy": "Sırala: ",
+            "title": "Başlık"
+        }
+    },
+    "message": {
+        "annotations": {
+            "alreadyImported": "Tüm notlar zaten içe aktarılmış.",
+            "emptyFile": "Dosyada not mevcut değil.",
+            "nothing": "İçe aktarmaya hazır hiç not yok, içe aktarım durduruluyor",
+            "success": "İçe aktarma başarıyla tamamlandı."
+        },
+        "diagnostics": {
+            "category": "",
+            "causedBy": "",
+            "downloadSource": "",
+            "error": "",
+            "httpStatus": "",
+            "invalidUrl": "",
+            "source": "",
+            "url": ""
+        },
+        "download": {
+            "cancelled": "İndirme iptal edildi.",
+            "errors": {
+                "failed": "",
+                "hashMismatch": "İndirilen dosyanın bütünlük denetimi başarısız: Beklenen SHA-256 değeri {{- expected}}, alınan {{- actual}}.",
+                "httpGet": "HTTP indirme hatası: {{- statusMessage}} ({{- statusCode}}) [{{- url}}]",
+                "invalidFilename": "Geçici indirme dosya adı geçersiz.",
+                "invalidLink": "İndirme bağlantısı geçersiz.",
+                "invalidTempDirectory": "Geçici indirme dizini geçersiz.",
+                "lengthMismatch": "İndirilen dosya bütünlüğü denetimi başarısız: beklenen {{- expected}} bayt, alınan {{- actual}} bayt.",
+                "pathMissing": "",
+                "publicationLinkMissing": "",
+                "readStreamMissing": "İndirme akışı kullanılamıyor.",
+                "streamClosed": "",
+                "tooManyFilenameAttempts": "Benzersiz geçici indirme dosya adı oluşturulamıyor: {{- path}}"
+            },
+            "failed": "",
+            "integrityFailed": "",
+            "saveFailed": "",
+            "startedWithTitle": ""
+        },
+        "import": {
+            "alreadyImport": "[{{- title}}] zaten içe aktarılmış.",
+            "errors": {
+                "acquisitionUrlMissing": "",
+                "cbzNoImages": "",
+                "contextMissing": "",
+                "daisyConversionFailed": "",
+                "manifestContext": "",
+                "manifestImportFailed": "",
+                "manifestInvalidJson": "",
+                "manifestMissing": "",
+                "manifestNotFound": "",
+                "manifestParsingFailed": "",
+                "noImportResult": "",
+                "notImported": "",
+                "profileAssetUrl": "",
+                "profileEmpty": "",
+                "profileEntryMissing": "",
+                "profileMissing": "",
+                "profileNotZip": ""
+            },
+            "failed": "",
+            "invalidLicense": "",
+            "invalidPublication": "",
+            "lcpLicenseMalformed": "",
+            "success": "[{{- title}}]: İçe aktarımı tamamlandı.",
+            "unsupportedFormat": ""
+        },
+        "notifications": {
+            "annotationImportFailed": "",
+            "annotationPublicationUnavailable": "",
+            "annotationStopPlayback": "",
+            "authenticationFailed": "",
+            "catalogLinkFailed": "",
+            "catalogUpdateFailed": "",
+            "copyLimit": "",
+            "deleteFailed": "",
+            "exportFailed": "",
+            "openFileFailed": "",
+            "openLinkFailed": "",
+            "printLimit": "",
+            "profileActivationFailed": "",
+            "profileBusy": "",
+            "profileDeleteFailed": "",
+            "profileOlderVersion": "",
+            "profileProvisionFailed": "",
+            "profileTimeout": "",
+            "profileVersionConflict": "",
+            "publicationUnavailable": "",
+            "readingPositionFailed": "",
+            "recoveryPartialFailure": "",
+            "renewFailed": "",
+            "returnFailed": "",
+            "storageRefreshFailed": "",
+            "tagsFailed": ""
+        },
+        "open": {
+            "failed": "",
+            "folderNotFound": "Eser dizini bulunamıyor. Yeniden içe aktarın veya Ayarlar > Depolama'dan ilave depolamayı yapılandırın.",
+            "missingLicense": ""
+        },
+        "storage": {
+            "recovery": {
+                "failure": "Eser kurtarma başarısız.",
+                "success_one": "{{- count}} eser kurtarıldı.",
+                "success_other": "{{- count}} eser kurtarıldı."
+            },
+            "removed": "Eser dizini kaldırıldı.",
+            "updateFailed": "Eser dizini güncellemesi başarısız: {{- message}}",
+            "updated": "Eser dizini güncellendi."
+        },
+        "wipeData": "Giriş verileri başarıyla temizlendi (erişim dizgecikleri ve çerezler)"
+    },
+    "opds": {
+        "addForm": {
+            "addButton": "Ekle",
+            "name": "İsim:",
+            "namePlaceholder": "İsim",
+            "url": "Bağlantı:",
+            "urlPlaceholder": "Link"
+        },
+        "addFormApiapp": {
+            "title": "Kütüphane hesabı ekle"
+        },
+        "addMenu": "OPDS Beslemesi ekle",
+        "breadcrumbRoot": "Kataloglar",
+        "browserMenu": {
+            "history": "",
+            "options": "",
+            "profile": "",
+            "wishlist": ""
+        },
+        "color": {
+            "blue": "Mavi",
+            "gray": "Gri",
+            "green": "Yeşil",
+            "orange": "Turuncu",
+            "pink": "Pembe",
+            "purple": "Mor",
+            "red": "Kırmızı",
+            "title": "Katalog rengi",
+            "yellow": "Sarı"
+        },
+        "documentation": "OPDS resmi internet sitesi",
+        "empty": "Eser bulunamadı",
+        "firstPage": "İlk",
+        "informations": "Sadece birkaç tıkla, kamu kütüphanelerinden ve dijital kitap satıcılarından dijital eserleri keşfedebileceğiniz ve indirebileceğiniz bir dünya hayal edin. Açık Eser Dağıtım Sistemi olarak Türkçeleştirebileceğimiz Open Publication Distribution System (OPDS) katalog biçimi, tam olarak bunu sunar. OPDS ile çeşitli e-kitap sağlayıcılarının kataloglarında gezinebilir, kaydolabilir, bir eseri ödünç alabilir, bir eseri satın alabilir veya kişisel kitaplığınızı ziyaret edebilirsiniz. Hatta anında okumak için bir e-kitap veya sesli kitabı doğrudan Thorium Reader'a indirebilirsiniz.\nPeki, bir OPDS kataloğunu nasıl bulursunuz? Gayet basit. Kataloğa yönlendiren  bir köprü bağlantısını (URL) arayıp bulun. Bu URL'yi yukarıdaki Bağlantı alanına kopyalayın. Tüm aktif OPDS katalogları için tek bir hizmet sağlama noktası olmadığını unutmayın. Tercih ettiğiniz kütüphane veya kitap satıcısıyla iletişime geçmeniz ve OPDS katalog URL'sini istemeniz gerekebilir. Nereden başlayacağınızdan emin değilseniz, Wikipedia'da çeşitli dillerde size yardımcı olabilecek birkaç OPDS katalog dizini mevcuttur.\nİsim alanı sizin için kolay bir yere yerleştirilmiştir ve Thorium Reader'a besleme tanımlamanın kolay bir yolunu sağlar.",
+        "lastPage": "Son",
+        "menu": {
+            "aboutBook": "Eser hakkında",
+            "addExtract": "Özeti içe aktar",
+            "cancelHold": "Ayırtma işlemini iptal et",
+            "cancelHoldError": "Bu ayırtma işlemi iptal edilemiyor. Lütfen tekrar deneyin.",
+            "goBuyBook": "Eser satın al",
+            "goLoanBook": "Eser ödünç al",
+            "goRevokeLoanBook": "Ödünç alımı sonlandır",
+            "goSubBook": "Abone ol",
+            "placeHold": "Ayırt"
+        },
+        "network": {
+            "error": "Beslemeye erişim hatası",
+            "noInternet": "İnternet yok",
+            "noInternetMessage": "Ağ kablosunu, modemi, yönlendiriciyi veya wifi'ı kontrol etmeyi deneyin",
+            "reject": "Üzgünüm, beklenmedik bir hata!",
+            "timeout": "Bağlantı zaman aşımına uğradı, lütfen daha sonra tekrar deneyin"
+        },
+        "next": "Sonraki",
+        "previous": "Önceki",
+        "registry": {
+            "empty": "",
+            "error": "",
+            "loading": "",
+            "title": ""
+        },
+        "resumeBrowsing": "Göz atmaya kaldığınız yerden devam edin",
+        "shelf": "Raf",
+        "updateForm": {
+            "name": "İsim:",
+            "title": "OPDS beslemesini düzenle",
+            "updateButton": "Düzenle",
+            "url": "Bağlantı:"
+        },
+        "whatIsOpds": "OPDS Nedir?"
+    },
+    "publ-a11y-display-guide": {
+        "accessibility-summary": {
+            "accessibility-summary-title": "Erişilebilirlik özeti"
+        },
+        "additional-accessibility-information": {
+            "additional-accessibility-information-aria": {
+                "compact": "ARIA rolleri içerir",
+                "descriptive": "İçerik, düzeni en iyi hale getirmek ve gezinmeyi kolaylaştırmak için ARIA rolleriyle iyileştirilmiştir"
+            },
+            "additional-accessibility-information-audio-descriptions": {
+                "compact": "Sesli betimlemeler",
+                "descriptive": "Sesli betimlemeler"
+            },
+            "additional-accessibility-information-braille": {
+                "compact": "Braille",
+                "descriptive": "Braille"
+            },
+            "additional-accessibility-information-full-ruby-annotations": {
+                "compact": "Asya dillerinde tam okutucu açıklamaları",
+                "descriptive": "Asya dillerinde tam okutucu açıklamaları"
+            },
+            "additional-accessibility-information-high-contrast-between-foreground-and-background-audio": {
+                "compact": "Önplan ve arkaplan sesleri arasında yüksek karşıtlık",
+                "descriptive": "Önplan ve arkaplan sesleri arasında yüksek karşıtlık"
+            },
+            "additional-accessibility-information-high-contrast-between-text-and-background": {
+                "compact": "Önplan metni ve arkaplan arasında yüksek karşıtlık",
+                "descriptive": "Önplan metni ve arkaplan arasında yüksek karşıtlık"
+            },
+            "additional-accessibility-information-large-print": {
+                "compact": "Büyük punto",
+                "descriptive": "Büyük punto"
+            },
+            "additional-accessibility-information-page-breaks": {
+                "compact": "Sayfa geçişleri dahildir",
+                "descriptive": "Orjinal basılı kaynaktaki sayfa geçişleri dahildir"
+            },
+            "additional-accessibility-information-ruby-annotations": {
+                "compact": "Asya dillerinde kısmi Okutucu açıklamaları",
+                "descriptive": "Asya dillerinde kısmi Okutucu açıklamaları"
+            },
+            "additional-accessibility-information-sign-language": {
+                "compact": "İşaret dili",
+                "descriptive": "İşaret dili"
+            },
+            "additional-accessibility-information-tactile-graphics": {
+                "compact": "Dokunsal grafikler dahildir",
+                "descriptive": "Görme engelli kişilerin görsel öğelere erişimini kolaylaştırmak için dokunsal grafikler entegre edilmiştir"
+            },
+            "additional-accessibility-information-tactile-objects": {
+                "compact": "Dokunsal 3D nesneler",
+                "descriptive": "Dokunsal 3D nesneler"
+            },
+            "additional-accessibility-information-text-to-speech-hinting": {
+                "compact": "Metinden-sese (TTS) ile okuma için ipuçları sağlanır",
+                "descriptive": "Metinden-sese (TTS) ile okuma için ipuçları sağlanır"
+            },
+            "additional-accessibility-information-title": "İlave erişilebilirlik bilgisi"
+        },
+        "conformance": {
+            "conformance-a": {
+                "compact": "Bu eser, asgari erişilebilirlik standartlarını karşılar",
+                "descriptive": "Eser, EPUB Erişilebilirlik ve WCAG 2 A Seviyesi standardını karşıladığına dair bir uygunluk beyanı içerir"
+            },
+            "conformance-aa": {
+                "compact": "Bu eser, kabul edilen erişilebilirlik standartlarını karşılar",
+                "descriptive": "Eser, EPUB Erişilebilirlik ve WCAG 2 AA Seviyesi standardını karşıladığına dair bir uygunluk beyanı içerir"
+            },
+            "conformance-aaa": {
+                "compact": "Bu eser, kabul edilen erişilebilirlik standartlarının üzerindedir",
+                "descriptive": "Eser, EPUB Erişilebilirlik ve WCAG 2 AAA Seviyesi standardını karşıladığına dair bir uygunluk beyanı içerir"
+            },
+            "conformance-certifier": {
+                "compact": "Eseri sertifikalandıran: "
+            },
+            "conformance-certifier-credentials": {
+                "compact": "Sertifikalandıranın kimlik bilgisi: "
+            },
+            "conformance-details-certifier-report": {
+                "compact": "Daha fazla bilgi için sertifikalandıranın raporuna bakın"
+            },
+            "conformance-details-claim": {
+                "compact": "Bu eser şunu karşıladığı iddiasındadır:",
+                "descriptive": "Bu eser şunu karşıladığı iddiasındadır:"
+            },
+            "conformance-details-epub-accessibility-1-0": {
+                "compact": "EPUB Erişilebilirliği 1.0",
+                "descriptive": "EPUB Erişilebilirliği 1.0"
+            },
+            "conformance-details-epub-accessibility-1-1": {
+                "compact": "EPUB Erişilebilirliği 1.1",
+                "descriptive": "EPUB Erişilebilirliği 1.1"
+            },
+            "conformance-details-level-a": {
+                "compact": "A Seviyesi",
+                "descriptive": "A Seviyesi"
+            },
+            "conformance-details-level-aa": {
+                "compact": "AA Seviyesi",
+                "descriptive": "AA Seviyesi"
+            },
+            "conformance-details-level-aaa": {
+                "compact": "AAA Seviyesi",
+                "descriptive": "AAA Seviyesi"
+            },
+            "conformance-details-wcag-2-0": {
+                "compact": "WCAG 2.0"
+            },
+            "conformance-details-wcag-2-1": {
+                "compact": "WCAG 2.1",
+                "descriptive": "Web İçeriği Erişilebilirlik Kılavuzu (WCAG) 2.1"
+            },
+            "conformance-details-wcag-2-2": {
+                "compact": "WCAG 2.2",
+                "descriptive": "Web İçeriği Erişilebilirlik Kılavuzu (WCAG) 2.2"
+            },
+            "conformance-no": {
+                "compact": "Bilgi mevcut değil",
+                "descriptive": "Bilgi mevcut değil"
+            },
+            "conformance-title": "Uygunluk",
+            "conformance-unknown-standard": {
+                "compact": "Bu eserin erişilebilirliğinin kabul edilen standartlara uygunluğu belirlenemiyor",
+                "descriptive": "Bu eserin erişilebilirliğinin kabul edilen standartlara uygunluğu belirlenemiyor"
+            }
+        },
+        "hazards": {
+            "hazards-flashing": {
+                "compact": "Yanıp sönen içerik",
+                "descriptive": "Eserde, ışığa duyarlılık kaynaklı nöbetlere neden olabilecek yanıp sönen içerikler bulunuyor"
+            },
+            "hazards-flashing-none": {
+                "compact": "Yanıp sönen içerik yok",
+                "descriptive": "Eserde yanıp sönen içerik bulunmuyor"
+            },
+            "hazards-flashing-unknown": {
+                "compact": "Yanıp sönen içerik mevcudiyeti bilinmiyor",
+                "descriptive": "Yanıp sönen içerik mevcudiyeti bilinmiyor"
+            },
+            "hazards-motion": {
+                "compact": "Hareket simülasyonu",
+                "descriptive": "Eser, hareket hastalığına sebep olabilecek hareket simülasyonları içeriyor"
+            },
+            "hazards-motion-none": {
+                "compact": "Hareket simülasyonu yok",
+                "descriptive": "Eser hareket simülasyonu içermiyor"
+            },
+            "hazards-motion-unknown": {
+                "compact": "Hareket simülasyonu mevcudiyeti bilinmiyor",
+                "descriptive": "Hareket simülasyonu mevcudiyeti bilinmiyor"
+            },
+            "hazards-no-metadata": {
+                "compact": "Bilgi mevcut değil",
+                "descriptive": "Bilgi mevcut değil"
+            },
+            "hazards-none": {
+                "compact": "Tehlike yok",
+                "descriptive": "Eser, tehlike içermiyor"
+            },
+            "hazards-sound": {
+                "compact": "Sesler",
+                "descriptive": "Eser, rahatsız edici olabilecek sesler içeriyor"
+            },
+            "hazards-sound-none": {
+                "compact": "Ses yok",
+                "descriptive": "Eser, ses içermiyor"
+            },
+            "hazards-sound-unknown": {
+                "compact": "Ses mevcudiyeti bilinmiyor",
+                "descriptive": "Ses mevcudiyeti bilinmiyor"
+            },
+            "hazards-title": "Tehlikeler",
+            "hazards-unknown": {
+                "compact": "Tehlike mevcudiyeti bilinmiyor",
+                "descriptive": "Tehlike mevcudiyeti bilinmiyor"
+            }
+        },
+        "legal-considerations": {
+            "legal-considerations-exempt": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "legal-considerations-title": ""
+        },
+        "navigation": {
+            "navigation-index": {
+                "compact": "Dizin",
+                "descriptive": "Atıf yapılan girdilere bağlantılar içeren dizin"
+            },
+            "navigation-no-metadata": {
+                "compact": "Bilgi mevcut değil",
+                "descriptive": "Bilgi mevcut değil"
+            },
+            "navigation-page-navigation": {
+                "compact": "Sayfaya git",
+                "descriptive": "Basılı kaynak sürümdeki sayfalara gitmek için sayfa listesi"
+            },
+            "navigation-structural": {
+                "compact": "Başlıklar",
+                "descriptive": "Yapılandırılmış gezinme için başlıklar, tablolar ve benzeri öğeler"
+            },
+            "navigation-title": "Gezinme",
+            "navigation-toc": {
+                "compact": "İçindekiler tablosu",
+                "descriptive": "Metnin tüm fasıllarına bağlantılar içeren içindekiler tablosu"
+            }
+        },
+        "rich-content": {
+            "rich-content-accessible-chemistry-as-latex": {
+                "compact": "LaTeX'te kimyasal formüller",
+                "descriptive": "Erişilebilir biçimde kimyasal formüller (LaTeX)"
+            },
+            "rich-content-accessible-chemistry-as-mathml": {
+                "compact": "MathML'de kimyasal formüller",
+                "descriptive": "Erişilebilir biçimde kimyasal formüller (MathML)"
+            },
+            "rich-content-accessible-math-as-latex": {
+                "compact": "LaTeX şeklinde matematik",
+                "descriptive": "Erişilebilir biçimde matematik formülleri (LaTeX)"
+            },
+            "rich-content-accessible-math-as-mathml": {
+                "compact": "MathML şeklinde matematik",
+                "descriptive": "Erişilebilir biçimde matematik formülleri (MathML)"
+            },
+            "rich-content-accessible-math-described": {
+                "compact": "Matematiksel içeriğin metin açıklamaları sağlanmaktadır",
+                "descriptive": "Matematiksel içeriğin metin açıklamaları sağlanmaktadır"
+            },
+            "rich-content-closed-captions": {
+                "compact": "Video'larda altyazı var",
+                "descriptive": "Eserlerin kapsamlarına dahil edilen video'larda altyazı var"
+            },
+            "rich-content-extended": {
+                "compact": "Bilgi açısından zengin görseller, kapsamlı açıklamalarla betimlenmektedir",
+                "descriptive": "Bilgi açısından zengin görseller, kapsamlı açıklamalarla betimlenmektedir"
+            },
+            "rich-content-open-captions": {
+                "compact": "Video'larda gömülü altyazı var",
+                "descriptive": "Eserlerin kapsamlarına dahil edilen video'larda gömülü altyazı var"
+            },
+            "rich-content-title": "Zengin içerik",
+            "rich-content-transcript": {
+                "compact": "Yazılı döküm(ler) sağlanmaktadır",
+                "descriptive": "Yazılı döküm(ler) sağlanmaktadır"
+            },
+            "rich-content-unknown": {
+                "compact": "Bilgi mevcut değil",
+                "descriptive": "Bilgi mevcut değil"
+            }
+        },
+        "ways-of-reading": {
+            "ways-of-reading-nonvisual-reading-alt-text": {
+                "compact": "İsimli içerikte alternatif metin var",
+                "descriptive": "İsimli içerikte, görseller için alternatif metin betimlemeleri var"
+            },
+            "ways-of-reading-nonvisual-reading-no-metadata": {
+                "compact": "Görsel olmayan okuma hakkında bilgi mevcut değil",
+                "descriptive": "Görsel olmayan okuma hakkında bilgi mevcut değil"
+            },
+            "ways-of-reading-nonvisual-reading-none": {
+                "compact": "Sesli okuma veya dinamik braille ile okunamıyor",
+                "descriptive": "İçerik, sesli okuma veya dinamik braille ile okunamıyor"
+            },
+            "ways-of-reading-nonvisual-reading-not-fully": {
+                "compact": "Sesli okuma veya dinamik braille ile tam olarak okunamıyor",
+                "descriptive": "İçeriğin tamamı, sesli okuma veya dinamik braille ile okunamayabilir"
+            },
+            "ways-of-reading-nonvisual-reading-readable": {
+                "compact": "Sesli okuma veya dinamik braille ile okunabilir",
+                "descriptive": "Tüm içerik, sesli okuma veya dinamik braille ile okunabilir"
+            },
+            "ways-of-reading-prerecorded-audio-complementary": {
+                "compact": "Önceden kaydedilmiş ses klipleri",
+                "descriptive": "Önceden kaydedilmiş ses klipleri içeriğe gömülüdür"
+            },
+            "ways-of-reading-prerecorded-audio-only": {
+                "compact": "Sadece önceden kaydedilmiş ses klipleri",
+                "descriptive": "Sesli kitapta metin alternatifi bulunmuyor"
+            },
+            "ways-of-reading-prerecorded-audio-synchronized": {
+                "compact": "Önceden kaydedilmiş ses dosyası, metin ile eşzamanlıdır",
+                "descriptive": "İçeriğin tamamında, önceden kaydedilmiş ses dosyası ile  metin eşzamanlaması mevcuttur"
+            },
+            "ways-of-reading-title": "Okuma biçimleri",
+            "ways-of-reading-visual-adjustments-modifiable": {
+                "compact": "Görünümde değişiklik yapılabilir",
+                "descriptive": "Metnin görünümünde ve sayfa düzeninde, okuma sisteminin kaabiliyetlerine bağlı olarak değişiklik yapılabilir (yazı biçimi türleri ve yazı boyutu; paragraflar, cümleler, kelimeler ve harfler arasındaki boşluklar ile metin ve arkaplan rengi gibi)"
+            },
+            "ways-of-reading-visual-adjustments-unknown": {
+                "compact": "Görünümün değiştirilip değiştirilemeyeceği hakkında bilgi mevcut değil",
+                "descriptive": "Görünümün değiştirilip değiştirilemeyeceği hakkında bilgi mevcut değil"
+            },
+            "ways-of-reading-visual-adjustments-unmodifiable": {
+                "compact": "Görünüm değiştirilemez",
+                "descriptive": "Okuma deneyimi basılı sürüme yakın olduğu için metin ve sayfa düzeni değiştirilemez ancak okuma sistemleri yine de yakınlaştırma seçenekleri sunabilir"
+            }
+        }
+    },
+    "publication": {
+        "accessibility": {
+            "accessModeSufficient": {
+                "textual": "Tüm içerik, sesli okuma veya dinamik braille ile okunabilir"
+            },
+            "accessibilityFeature": {
+                "alternativeText": "Görsellerde alt metin bulunmaktadır",
+                "displayTransformability": "Metin ve sayfa düzeninin görünümü değiştirilebilir",
+                "longDescription": "Tamamen betimlenmiş grafiksel kaynaklar",
+                "printPageNumbers": "Basılı kaynak sürümdeki sayfalara gidebilmek için  bir sayfa listesi içerir",
+                "readingOrder": "Bir okuma düzeni içerir",
+                "synchronizedAudioText": "Metin ve ses eşzamanlanmıştır",
+                "tableOfContents": "İçindekiler Tablosu içerir"
+            },
+            "accessibilityHazard": {
+                "flashing": "Yanıp sönen görsel uyarıcı",
+                "motionSimulation": "Hareket simülasyonu",
+                "name": "Tehlike:",
+                "noFlashing": "Yanıp sönen görsel uyarıcı yok",
+                "noMotionSimulation": "Hareket simülasyonu yok",
+                "noSound": "Ses yok",
+                "none": "Hiç",
+                "sound": "Ses",
+                "unknown": "Bilinmeyen"
+            },
+            "certifierReport": "Sertifikalandıranın raporu:",
+            "conformsTo": "Şuna uygundur:",
+            "moreInformation": "Daha fazla bilgi",
+            "name": "Erişilebilirlik",
+            "noA11y": "Erişilebilirlik bilgisi mevcut değil"
+        },
+        "actions": "Eylemler",
+        "audio": {
+            "tracks": "Ses dosyaları"
+        },
+        "author": "Yazar",
+        "cancelledLcp": "Bu eserin LCP lisansı iptal edilmiştir.",
+        "certificateRevoked": "LCP lisans sertifikası geçersizleştirildi.",
+        "certificateSignatureInvalid": "Geçersiz LCP lisans sertifikası imzası",
+        "cover": {
+            "img": "kapak görseli",
+            "zoom": ""
+        },
+        "day": "gün",
+        "days": "gün",
+        "duration": {
+            "title": "Süre"
+        },
+        "expired": "Ödünç alma süresi doldu",
+        "expiredLcp": "Bu eserin LCP lisans süresi doldu.",
+        "incorrectPassphrase": "Eserle eşleşen kayıtlı bir şifre yok veya girilen şifre hatalı.",
+        "lcpNotSupported": "UYARI: Bu, Thorium Desktop okuyucu uygulamasının prodüksiyon LCP lisanslarını desteklemeyen ve yalnızca sertifika doğrulaması olmadan LCP 'temel profil' şifre çözme işlemini destekleyen bir ön sürümüdür.",
+        "lcpRightsCopy": "Kopyalanmış karakterler",
+        "lcpRightsPrint": "Basılı sayfalar",
+        "lcpStart": "Başlat",
+        "licenceLCP": "Lisans (LCP)",
+        "licenseCertificateDateInvalid": "LCP sağlayıcı sertifikası lisans düzenleme tarihinden önce sona erdi ({{- dateTime}}).",
+        "licenseOutOfDate": "Güncel olmayan LCP Lisansı.",
+        "licenseSignatureInvalid": "LCP lisans imzası geçersiz.",
+        "licensed": "Lisanslı",
+        "markAsRead": "Okundu olarak işaretle",
+        "notStarted": "Başlatılmadı",
+        "onGoing": "Devam Ediyor",
+        "progression": {
+            "remoteDescription": "",
+            "remoteTitle": "",
+            "title": "İlerleme",
+            "useRemote": ""
+        },
+        "read": "Bitti",
+        "remainingTime": "Ödünç alım (kalan süre)",
+        "remoteProgression": {
+            "checking": "",
+            "disabled": "",
+            "empty": "",
+            "position": "",
+            "ready": "",
+            "title": "",
+            "unavailable": ""
+        },
+        "renewButton": "Yenile",
+        "returnButton": "İade et",
+        "returnedLcp": "Bu LCP-korumalı eser iade edildi.",
+        "revokedLcp": "Bu eserin LCP lisansı iptal edildi.",
+        "seeLess": "Daha az göster",
+        "seeMore": "Daha fazla göster",
+        "timeLeft": "Kalan süre",
+        "title": "Başlık",
+        "userKeyCheckInvalid": "Şifre hatalı girildi."
+    },
+    "reader": {
+        "annotations": {
+            "Color": "Renk",
+            "addNote": "Açıklayıcı not ekle",
+            "advancedMode": "Anlık mod (seçimden sonra otomatik oluştur)",
+            "annotationsExport": {
+                "description": "Dışa aktarılan notları adlandır:",
+                "title": "Başlık"
+            },
+            "annotationsOptions": "Açıklayıcı Not Seçenekleri",
+            "date": "Değiştirme tarihi",
+            "error": {
+                "pdf": {
+                    "validationSelection": "Bu seçimden PDF açıklayıcı notları oluşturulamadı."
+                }
+            },
+            "export": "Notları farklı kaydet...",
+            "filter": {
+                "all": "Tümü",
+                "filterByColor": "Renge göre Filtrele",
+                "filterByCreator": "Oluşturana göre Filtrele",
+                "filterByDrawtype": "Türe göre Filtrele",
+                "filterByTag": "Etikete göre Filtrele",
+                "filterOptions": "Filtreleme Seçenekleri",
+                "none": "Hiçbiri"
+            },
+            "hide": "Gizle",
+            "highlight": "Vurgula",
+            "noSelectionToast": "Seçim yok",
+            "note": "{{- color}} Not",
+            "quickAnnotations": "Hızlı oluştur (düzenleyiciyi atla)",
+            "saveNote": "Kaydet",
+            "sorting": {
+                "lastcreated": "Son oluşturulan",
+                "lastmodified": "Son değiştirilen",
+                "progression": "İlerleme",
+                "sortingOptions": "Sıralama Seçenekleri"
+            },
+            "toggleMarginMarks": "Sayfa kenar boşluklarında görüntüle",
+            "type": {
+                "outline": "Kenarlıklı",
+                "solid": "Sade arkaplanlı",
+                "strikethrough": "Üstü çizili",
+                "underline": "Altı çizili"
+            }
+        },
+        "bookmarks": {
+            "index": "Yer imi {{- index}}"
+        },
+        "divina": {
+            "mute": "sesi kapat",
+            "unmute": "sesi aç"
+        },
+        "dock": {
+            "dockDefault": "Paneli kalıcı açılır pencere olarak göster",
+            "dockLeft": "Paneli sola sabitle",
+            "dockRight": "Paneli sağa sabitle"
+        },
+        "fxl": {
+            "fit": "Sığdır"
+        },
+        "goToContent": "İçeriğe git",
+        "imgViewer": {
+            "title": "Görsel görüntüleyici (yakınlaştır/uzaklaştır)",
+            "zoomIn": "Yakınlaştır",
+            "zoomOut": "Uzaklaştır",
+            "zoomReset": "Yakınlaştırmayı/Uzaklaştırmayı Sıfırla"
+        },
+        "marks": {
+            "annotations": "Açıklayıcı notlar",
+            "annotationsReadium": "Readium Açıklayıcı Notları",
+            "bookmarks": "Yer imleri",
+            "delete": "Sil",
+            "edit": "Düzenle",
+            "goTo": "Sayfaya git",
+            "landmarks": "Referans imleri",
+            "saveMark": "Kaydet",
+            "search": "Ara",
+            "searchResult": "Ara [{{- searchText}}]",
+            "toc": "İçindekiler Tablosu"
+        },
+        "media-overlays": {
+            "activate": "Sesli Okumayı Etkinleştir",
+            "captions": "Altyazılar / sade görünüm",
+            "captionsDescription": "Yalın altyazı stilinde sadeleştirilmiş metin görünümü.",
+            "disableContinuousPlay": "Sürekli oynatımı devredışı bırak",
+            "disableContinuousPlayDescription": "Bir sonraki öğeyi otomatik olarak oynatma, geçerli öğe bittikten hemen sonra oynatımı duraklat.",
+            "ignoreAndUseTTS": "Önceden kaydedilmiş sesi göz ardı et, TTS'i kullan",
+            "ignoreAndUseTTSDescription": "EPUB Medya Katmanlarını göz ardı et, bunun yerine Metinden Sese Konuşma ile oku",
+            "next": "Sonraki Sesli Okuma",
+            "pause": "Sesli Okumayı Duraklat",
+            "play": "Sesli Okumayı Oynat",
+            "previous": "Önceki Sesli Okuma",
+            "skip": "Atlanabilirlik",
+            "skipDescription": "Sayfa geçişleri, dipnotlar/sonnotlar gibi tali içerikleri atla/yoksay.",
+            "speed": "Sesli Okuma oynatım hızı",
+            "stop": "Sesli Okumayı Durdur",
+            "title": "Sesli Okuma",
+            "useTTSHighlightsForMO": "Özel vurgulama",
+            "useTTSHighlightsForMODescription": "Kaynak stilleri devre dışı bırak"
+        },
+        "navigation": {
+            "ZenModeExit": "Zen modundan çık",
+            "ZenModeTitle": "Zen modu",
+            "annotationTitle": "açıklayıcı Not",
+            "backHomeTitle": "Bu okuma penceresini kapat (kitaplığa dön)",
+            "bookmarkTitle": "Yer İmi",
+            "currentPage": "Şu anki sayfa: {{- current}}",
+            "currentPageTotal": "Şu anki sayfa: {{- current}}/{{- total}}",
+            "goTo": "Git:",
+            "goToError": "Sayfa geçişi mevcut değil",
+            "goToPlaceHolder": "Sayfa numarasını gir",
+            "goToTitle": "Sayfaya git",
+            "history": "Gezinme geçmişi",
+            "historyNext": "Gezinme geçmişinde ileri atla",
+            "historyPrevious": "Gezinme geçmişinde geri atla",
+            "infoTitle": "Bilgi",
+            "magnifyingGlassButton": "Eserde ara",
+            "openTableOfContentsTitle": "Gezinme",
+            "page": "Sayfa",
+            "pdfscalemode": "Sayfaya veya genişliğe sığdır",
+            "print": "Yazdır",
+            "printDisabled": "Yazdırma engellendi",
+            "screenNext": "İleri git",
+            "screenPrevious": "Geri git",
+            "settingsTitle": "Okuyucu ayarları"
+        },
+        "notes": {
+            "colors": {
+                "cyan": "Camgöbeği",
+                "darkorange": "Koyu Turuncu",
+                "darkyellow": "Koyu Sarı",
+                "green": "Yeşil",
+                "orange": "Turuncu",
+                "purple": "Mor",
+                "red": "Kırmızı",
+                "yellow": "Sarı"
+            }
+        },
+        "picker": {
+            "search": {
+                "founds_one": "{{- count}} eşleşme(ler)",
+                "founds_other": "{{- count}} eşleşme",
+                "input": "eşleşecek metin",
+                "next": "Sonraki",
+                "notFound": "eşleşme yok",
+                "previous": "Önceki",
+                "results": "Sonuçlar",
+                "submit": "Bul"
+            },
+            "searchTitle": "Ara:"
+        },
+        "print": {
+            "descriptionLcpCount": "Kalan sayfa limiti: {{- count}}",
+            "descriptionLcpPrintable": "Evvelce yazdırılmış sayfalar: {{- printable}} ({{- count}})",
+            "howTo": "Yazdırılacak sayfa aralığı/dizisi nasıl seçilir?",
+            "lcpInfo": "Bu eserde yazdırabileceğiniz sayfa sayısı {{- count}} ile sınırlıdır. Burada gerek duyduğunuz sayfaları seçin.",
+            "noPagesLcpLimitReached": "LCP limitine ulaştınız",
+            "noPrintablePages": "Yazdırılabilir Sayfa yok",
+            "pageHelpInfo": "Sayfa seçici dizilimleri:",
+            "pageHelpInfo1": "Tek bir sayfayı belirtmek için bir sayfa numarası girin (örn. \"6\")",
+            "pageHelpInfo2": "Ardışık sayfaları belirtmek için tire karakteriyle ayrılmış iki sayfa numarası girin (örn. \"6-13\")",
+            "pageHelpInfo3": "Birden fazla sayfayı veya sayfa aralığını birbirlerinden ayırmak için noktalı virgül karakterini kullanın (örn. \"5;14-20;37\")",
+            "pageHelpInfo4": "Eserin ilk veya son sayfasından itibaren belirlenecek bir sayfaya kadar olan sayfa aralığını hariç tutmak için sayfa numaralarını belirtebilirsiniz. (örn. \"-16\", \"1-16\" sayfa aralığına tekabül eder; \"34-\", 100 sayfa olduğu farz edilen bir kitapta \"34-100\" sayfa aralığı anlamına gelir).",
+            "pages": "Sayfalar",
+            "preview": "Önizleme",
+            "print": "Yazdır",
+            "printablePages": "Yazdırılabilir sayfalar (toplam)",
+            "title": "Yazdırılabilir sayfaların seçimi"
+        },
+        "settings": {
+            "column": {
+                "auto": "Varsayılan",
+                "one": "1 sütun",
+                "title": "Sütunlar",
+                "two": "2 sütun"
+            },
+            "customFontSelected": "Kişisel bir yazı tipi seçtiniz",
+            "deactivateTextFormatting": "",
+            "display": "Görüntüleme",
+            "disposition": {
+                "title": "Düzen"
+            },
+            "enablePageBreakMarginIndicators": "Sayfa geçişlerini sayfa kenar boşluğunda göster",
+            "font": "Yazı tipi",
+            "fontSize": "Yazı tipi boyutu",
+            "increaseFontSize": "Yazı tipi boyutunu artır",
+            "infoCustomFont": "Adını yazarak işletim sisteminden özel yazı tipini seçin",
+            "justification": "Hizalama",
+            "justify": "İki yana yaslama",
+            "letterSpacing": "Harf aralığı",
+            "lineSpacing": "Satır aralığı",
+            "margin": "Kenar boşluğu",
+            "mathjax": "MathJax'i etkinleştir",
+            "noFootnotes": "Dipnot açılır pencerelerini devredışı bırak",
+            "noRTLFlip": "Sağdan Sola Kullanıcı Arayüzü'nü devredışı bırak",
+            "noRuby": "Japonca Okutucuları gizle",
+            "noTemporaryNavTargetOutline": "Görsel gezinme belirteçlerini devredışı bırak",
+            "paginated": "Sayfalandırma",
+            "paraSpacing": "Paragraf aralığı",
+            "pdfZoom": {
+                "name": {
+                    "100pct": "%100",
+                    "150pct": "%150",
+                    "200pct": "%200",
+                    "300pct": "%300",
+                    "500pct": "%500",
+                    "50pct": "%50",
+                    "fit": "sayfaya sığdır",
+                    "width": "sayfa genişliği"
+                },
+                "title": "Yakınlaştırma"
+            },
+            "preset": {
+                "apply": "Uygula",
+                "applyDetails": "Tercih ettiğiniz yapılandırmayı mevcut esere uygulayın.",
+                "reset": "Sıfırla",
+                "resetDetails": "Tercih ettiğiniz yapılandırmayı sıfırlayın (varsayılan ayarlar).",
+                "save": "Kaydet",
+                "saveDetails": "Bu eylem, geçerli yapılandırmayı, yani tercih ettiğiniz görüntüleme ve metin biçimlendirme seçeneklerini kaydeder. Ayarlar, daha sonra diğer okuyucu pencerelerindeki 'uygula' düğmesine tıklanarak diğer eserlere uygulanabilir."
+            },
+            "preview": "Önizleme",
+            "reduceFontSize": "Yazı tipi boyutunu azalt",
+            "reduceMotion": "Hareketi azalt",
+            "scrolled": "Kaydırılabilir",
+            "spacing": "Aralık ayarları",
+            "spacingCustomButton": "",
+            "spreadModeEven": "Sayfa görüntülenmesi 'çift' (varsayılan 'tek'tir)",
+            "text": "Metin ayarları",
+            "theme": {
+                "name": {
+                    "Contrast1": "Karşıt 1",
+                    "Contrast2": "Karşıt 2",
+                    "Contrast3": "Karşıt 3",
+                    "Contrast4": "Karşıt 4",
+                    "Neutral": "Nötral",
+                    "Night": "Gece",
+                    "Paper": "Kağıt",
+                    "Sepia": "Sepya renkli"
+                },
+                "title": "Tema"
+            },
+            "wordSpacing": "Kelime aralığı"
+        },
+        "svg": {
+            "left": "Sol",
+            "right": "Sağ"
+        },
+        "toc": {
+            "publicationNoToc": "İçindekiler tablosu yok"
+        },
+        "tts": {
+            "activate": "Metinden Sese (TTS) okumayı etkinleştir",
+            "language": "TTS dili",
+            "next": "Sonraki TTS",
+            "options": "TTS seçenekleri",
+            "pause": "TTS'i duraklat",
+            "play": "TTS'i oynat",
+            "previous": "Önceki TTS",
+            "sentenceDetect": "TTS için metni böl",
+            "sentenceDetectDescription": "Uzun paragrafları cümlelere böler.",
+            "speed": "TTS oynatım hızı",
+            "stop": "TTS'i durdur",
+            "voice": "TTS sesi"
+        }
+    },
+    "settings": {
+        "annotationCreator": {
+            "creator": "Açıklayıcı not oluşturucu (isteğe bağlı)",
+            "help": "Belirtilirse, bu isim dışa aktarılan notların üstverilerine dahil edilecektir.",
+            "name": "İsim",
+            "organization": "Organizasyon",
+            "person": "Şahıs",
+            "type": "Tür:"
+        },
+        "auth": {
+            "help": "Bu işlem, tüm OPDS oturum açma kimlik bilgilerini siler.",
+            "title": "Eser kataloglarına erişim",
+            "wipeData": "Oturum açma verilerini temizle"
+        },
+        "keyboard": {
+            "advancedMenu": "Klavye kısayolları gelişmiş menüsü",
+            "cancel": "İptal",
+            "disableTooltips": "",
+            "disclaimer": "Uygulama varsayılanları, QWERTY klavye düzenindeki tuşların fiziki konumları esas alınarak tasarlanmıştır",
+            "editUserJson": "Kullanıcı dosyasını düzenle...",
+            "exportToHTML": "HTML olarak dışa aktar",
+            "keyboardShortcuts": "Klavye kısayolları",
+            "list": {
+                "AddBookmarkWithLabel": {
+                    "description": "Yer imi oluşturma iletişim kutusunu aç ve metinsel etiketi (not), rengi ve etiketi düzenle",
+                    "name": "Etiket ile Yer İmi oluştur"
+                },
+                "AnnotationsCreate": {
+                    "description": "Seçilen belge metni için açıklayıcı not  oluşturma iletişim kutusunu aç ve metinsel notu, vurgu rengi ile türünü ve etiketi düzenle",
+                    "name": "Açıklayıcı Not Oluştur"
+                },
+                "AnnotationsCreateQuick": {
+                    "description": "Seçili metin için son kullanılan vurgu rengi ve türüyle hızlıca bir açıklayıcı not oluştur (not ve etiket boş olacaktır)",
+                    "name": "Hızlıca Açıklayıcı Not Oluştur"
+                },
+                "AnnotationsToggleMargin": {
+                    "description": "Açıklayıcı not ve yer imi görsel belirteçlerinin belge kenar boşluğunda veya metinde görüntülenmesi arasında geçiş yap",
+                    "name": "Açıklayıcı Notların Belge Kenar Boşluğunda  Görüntülenmesini aç veya kapat"
+                },
+                "AudioNext": {
+                    "description": "Sesli okuma esnasında, bir sonraki sesli bölüme git (EPUB3 Medya Katmanları, Metinden Sese okuma veya önceden kaydedilmiş sesli kitap)",
+                    "name": "Sonraki Sesli Bölüm"
+                },
+                "AudioNextAlt": {
+                    "description": "Sesli okuma esnasında, bir sonraki sesli bölüme git (EPUB3 Medya Katmanları, Metinden Sese okuma veya önceden kaydedilmiş sesli kitap). Bu, mevcuttaki geçilebilir yapıları atlar",
+                    "name": "Sonraki Sesli Bölüm (kaçın)"
+                },
+                "AudioPlayPause": {
+                    "description": "Mevcut sesli oynatımı oynat/duraklat (EPUB3 Medya Katmanları, Metinden Sese okuma veya önceden kaydedilmiş sesli kitap)",
+                    "name": "Sesi Oynat/Duraklat"
+                },
+                "AudioPrevious": {
+                    "description": "Sesli okuma esnasında, bir önceki sesli bölüme git (EPUB3 Medya Katmanları, Metinden Sese okuma veya önceden kaydedilmiş sesli kitap)",
+                    "name": "Önceki Sesli Bölüm"
+                },
+                "AudioPreviousAlt": {
+                    "description": "Sesli okuma esnasında, bir önceki sesli bölüme git (EPUB3 Medya Katmanları, Metinden Sese okuma veya sesli kitap). Bu, mevcuttaki geçilebilir yapıları atlar",
+                    "name": "Önceki Sesli Bölüm (kaçın)"
+                },
+                "AudioSpeedDecrease": {
+                    "description": "EPUB3 Medya Katmanlarındaki ses oynatım hızını veya TTS sesli okuma hızını azaltır",
+                    "name": "Oynatım hızını azalt"
+                },
+                "AudioSpeedIncrease": {
+                    "description": "EPUB3 Medya Katmanlarındaki ses oynatım hızını veya TTS sesli okuma hızını arttırır",
+                    "name": "Oynatım hızını arttır"
+                },
+                "AudioSpeedReset": {
+                    "description": "EPUB3 Medya Katmanlarındaki ses oynatım hızını veya TTS sesli okuma hızını sıfırlar",
+                    "name": "Oynatım hızını sıfırla"
+                },
+                "AudioStop": {
+                    "description": "Mevcut sesli oynatımı durdur (EPUB3 Medya Katmanları, Metinden Sese okuma veya önceden kaydedilmiş sesli kitap)",
+                    "name": "Sesli Oynatımı Durdur"
+                },
+                "CloseReader": {
+                    "description": "Okuyucu penceresini kapat ve kütüphaneye dön",
+                    "name": "Okuyucuyu Kapat"
+                },
+                "FXLZoomIn": {
+                    "description": "Sabit düzende, tek sayfa veya 2-sayfa görünümünü yakınlaştır.",
+                    "name": "FXL Yakınlaştır"
+                },
+                "FXLZoomOut": {
+                    "description": "Sabit düzende, tek sayfa veya 2-sayfa görünümünü uzaklaştır.",
+                    "name": "FXL Uzaklaştır"
+                },
+                "FXLZoomReset": {
+                    "description": "Sabit düzende, tek sayfa veya 2-sayfa görünümünün yakınlaştırmasını/uzaklaştırmasını sıfırla.",
+                    "name": "FXL Yakınlaştırmasını/Uzaklaştırmasını Sıfırla"
+                },
+                "FocusMain": {
+                    "description": "Klavye odağını, grafiksel kullanıcı arayüzündeki 'ana' referans imine taşı. Okuyucu penceresinde bu, eser içeriğine geçer",
+                    "name": "Ana İçeriğe Odaklan"
+                },
+                "FocusMainDeep": {
+                    "description": "Okuyucu penceresinde bu, ekran okuyucular için daha güvenilir bir teknik kullanarak klavye odağını eser içeriğine taşır",
+                    "name": "Ana İçeriğe Derinlemesine Odaklan"
+                },
+                "FocusReaderGotoPage": {
+                    "description": "Klavye odağını, okuyucu penceresinin gezinme panelindeki 'sayfaya git' bölümüne taşı",
+                    "name": "'Sayfaya Git' Bölümüne Odaklan"
+                },
+                "FocusReaderNavigation": {
+                    "description": "Klavye odağını, okuyucu penceresinin gezinme paneline taşı",
+                    "name": "Gezinme Paneli'ne Odaklan"
+                },
+                "FocusReaderNavigationAnnotations": {
+                    "description": "Klavye odağını, okuyucu penceresinin gezinme panelindeki 'açıklayıcı notlar' bölümüne taşı",
+                    "name": "'Açıklayıcı Notlar' bölümüne Odaklan"
+                },
+                "FocusReaderNavigationBookmarks": {
+                    "description": "Klavye odağını, okuma penceresinin gezinme  panelindeki 'yerimleri' bölümüne taşır",
+                    "name": "'Yerimleri' bölümüne Odaklan"
+                },
+                "FocusReaderNavigationSearch": {
+                    "description": "Klavye odağını, okuyucu penceresinin gezinme panelindeki 'ara' bölümüne taşır",
+                    "name": "'Ara' bölümüne Odaklan"
+                },
+                "FocusReaderNavigationTOC": {
+                    "description": "Klavye odağını, okuyucu penceresinin gezinme panelindeki 'İçindekiler Tablosu' bölümüne taşır",
+                    "name": "'İçindekiler Tablosu' bölümüne Odaklan"
+                },
+                "FocusReaderSettings": {
+                    "description": "Klavye odağını, okuyucu penceresinin ayarlar paneline taşır (görüntüleme seçenekleri vs.)",
+                    "name": "Okuyucu Ayarları bölümüne Odaklan"
+                },
+                "FocusSearch": {
+                    "description": "Klavye odağını, okuyucu penceresindeki metin arama girdi alanına taşır; veya kütüphane penceresinde, kitaplığı veya aktif OPDS beslemesini araştırır",
+                    "name": "Ara Komutu"
+                },
+                "FocusToolbar": {
+                    "description": "Klavye odağını, grafiksel kullanıcı arayüzündeki 'atla bağlantısı'ndan hemen önceki referans imi alanına taşır (bu, odak noktasını kütüphanenin veya okuyucu penceresinin ana içerik alanına taşır)",
+                    "name": "Araç Çubuğu'na Odaklan"
+                },
+                "NavigateNextChapter": {
+                    "description": "Okuyucu penceresinde, eserin okuma sırasına göre bir sonraki belgeye gider (örn. kitap içerik dizinindeki bölüm). Bu varsayılan kısayola alternatif bir klavye kısayolu olduğunu unutmayın",
+                    "name": "Sonraki Bölüm'e Git"
+                },
+                "NavigateNextChapterAlt": {
+                    "description": "Okuyucu penceresinde, eserin okuma sırasına göre bir sonraki belgeye gider (örn. kitap içerik dizinindeki bölüm). Bu, varsayılan klavye kısayoluna alternatif bir klavye kısayoludur",
+                    "name": "Sonraki Bölüme Git (Alternatif)"
+                },
+                "NavigateNextHistory": {
+                    "description": "Okuyucu penceresinde, gezinme geçmişinde bir adım ileri atlar",
+                    "name": "Geçmiş'te İleri Git"
+                },
+                "NavigateNextLibraryPage": {
+                    "description": "Kütüphane penceresinde, sayfalandırılmış eser listesinin bir sonraki sayfasını gösterir. Bu varsayılan kısayola alternatif bir klavye kısayolu olduğunu unutmayın",
+                    "name": "Sonraki Kütüphane Sayfasına Git"
+                },
+                "NavigateNextLibraryPageAlt": {
+                    "description": "Kütüphane penceresinde, sayfalandırılmış eser listesinin bir sonraki sayfasını gösterir. Bu, varsayılan klavye kısayoluna alternatif bir klavye kısayoludur",
+                    "name": "Sonraki Kütüphane Sayfasına Git (Alternatif)"
+                },
+                "NavigateNextOPDSPage": {
+                    "description": "Kataloglar / OPDS beslemeleri için kütüphane penceresinde, bir sonraki sayfalandırma bağlantısını takip eder. Bu varsayılan kısayola alternatif bir klavye kısayolu olduğunu unutmayın",
+                    "name": "Sonraki OPDS Sayfasına Git"
+                },
+                "NavigateNextOPDSPageAlt": {
+                    "description": "Kataloglar / OPDS beslemeleri için kütüphane penceresinde, bir sonraki sayfalandırma bağlantısını takip eder. Bu, varsayılan klavye kısayoluna alternatif bir klavye kısayoludur",
+                    "name": "Sonraki OPDS Sayfasına Git (Alternatif)"
+                },
+                "NavigateNextPage": {
+                    "description": "Okuma penceresinde, eserdeki bir sonraki 'sayfaya' geçer. Bu varsayılan kısayola alternatif bir klavye kısayolu olduğunu unutmayın",
+                    "name": "Sonraki Sayfaya Git"
+                },
+                "NavigateNextPageAlt": {
+                    "description": "Okuma penceresinde, eserdeki bir sonraki 'sayfaya' geçer. Bu, varsayılan klavye kısayoluna alternatif bir klavye kısayoludur",
+                    "name": "Sonraki Sayfaya Git (Alternatif)"
+                },
+                "NavigatePreviousChapter": {
+                    "description": "Okuyucu penceresinde, eserin okuma sırasına göre bir önceki belgeye git (örn. kitap içerik dizinindeki bölüm). Bu varsayılan kısayola alternatif bir klavye kısayolu olduğunu unutmayın",
+                    "name": "Önceki Bölüme Git"
+                },
+                "NavigatePreviousChapterAlt": {
+                    "description": "Okuyucu penceresinde, eserin okuma sırasına göre bir önceki belgeye git (örn. kitap içerik dizinindeki bölüm). Bu, varsayılan klavye kısayoluna alternatif bir klavye kısayoludur",
+                    "name": "Önceki Bölüme Git (Alternatif)"
+                },
+                "NavigatePreviousHistory": {
+                    "description": "Okuma penceresinde, gezinme geçmişinde bir adım geriye gider",
+                    "name": "Geçmiş'te Geri Git"
+                },
+                "NavigatePreviousLibraryPage": {
+                    "description": "Kütüphane penceresinde, sayfalandırılmış eser listesinin önceki sayfasını gösterir. Bu varsayılan klavye kısayoluna alternatif bir klavye kısayolu olduğunu unutmayın",
+                    "name": "Önceki Kütüphane Sayfasına Git"
+                },
+                "NavigatePreviousLibraryPageAlt": {
+                    "description": "Kütüphane penceresinde, sayfalandırılmış eser listesinin önceki sayfasını gösterir. Bu, varsayılan klavye kısayoluna alternatif bir klavye kısayoludur",
+                    "name": "Öncekiki Kütüphane Sayfasına Git (Alternatif)"
+                },
+                "NavigatePreviousOPDSPage": {
+                    "description": "Kataloglar / OPDS beslemeleri için kütüphane penceresinde, bir önceki sayfalandırma bağlantısını takip eder. Bu varsayılan kısayola alternatif bir klavye kısayolu olduğunu unutmayın",
+                    "name": "Önceki OPDS Sayfasına Git"
+                },
+                "NavigatePreviousOPDSPageAlt": {
+                    "description": "Kataloglar / OPDS beslemeleri için kütüphane penceresinde, bir önceki sayfalandırma bağlantısını takip eder. Bu, varsayılan olana alternatif bir klavye kısayoludur",
+                    "name": "Önceki OPDS Sayfasına Git (Alternatif)"
+                },
+                "NavigatePreviousPage": {
+                    "description": "Okuma penceresinde, eserdeki bir önceki 'sayfayı' çevirir. Bu varsayılan kısayola alternatif bir klavye kısayolu olduğunu unutmayın",
+                    "name": "Önceki Sayfaya Git"
+                },
+                "NavigatePreviousPageAlt": {
+                    "description": "Okuma penceresinde, eserdeki önceki 'sayfaya' geçer. Bu, varsayılan klavye kısayoluna alternatif bir klavye kısayoludur",
+                    "name": "Önceki Sayfaya Git (Alternatif)"
+                },
+                "NavigateToBegin": {
+                    "description": "Okuma penceresinde, eserin başlangıcına gider",
+                    "name": "Başlangıca Git"
+                },
+                "NavigateToEnd": {
+                    "description": "Okuma penceresinde, eserin bitimine gider",
+                    "name": "Bitime Git"
+                },
+                "OpenReaderInfo": {
+                    "description": "Okuma penceresinde, eser için bilgi iletişim kutusunu açar",
+                    "name": "Eser Bilgilerini Görüntüle"
+                },
+                "OpenReaderInfoWhereAmI": {
+                    "description": "Okuma penceresinde, eserle ilgili bilgileri gösteren açılır iletişim kutusunu açar ve klavye odağını geçerli okuma konumunun bağlamını gösteren kesime getirir",
+                    "name": "Eser  Bilgilerini Görüntüle, Okuma Konumunu Göster"
+                },
+                "Print": {
+                    "description": "Okuma penceresinde yazdırma iletişim kutusunu açar",
+                    "name": "Yazdır"
+                },
+                "SearchNext": {
+                    "description": "Okuma penceresinin arama aracında bir sonraki arama sonucuna gider. Bu varsayılan kısayola alternatif bir klavye kısayolu olduğunu unutmayın",
+                    "name": "Sonraki Arama Sonucu"
+                },
+                "SearchNextAlt": {
+                    "description": "Okuma penceresinin arama aracında bir sonraki arama sonucuna gider. Bu, varsayılan klavye kısayoluna alternatif bir klavye kısayoludur",
+                    "name": "Sonraki Arama Sonucu (Alternatif)"
+                },
+                "SearchPrevious": {
+                    "description": "Okuma penceresinin arama aracında bir önceki arama sonucuna gider. Bu varsayılan kısayola alternatif bir klavye kısayolu olduğunu unutmayın",
+                    "name": "Önceki Arama Sonucu"
+                },
+                "SearchPreviousAlt": {
+                    "description": "Okuma penceresinin arama aracında bir önceki arama sonucuna gider. Bu, varsayılan klavye kısayoluna alternatif bir klavye kısayoludur",
+                    "name": "Önceki Arama Sonucu (Alternatif)"
+                },
+                "SpeakReaderInfoWhereAmI": {
+                    "description": "Okuma penceresinde, ekran okuyucularla seslendirilen metin uyumluluğunu kullanarak geçerli okuma konumunun bağlamını tanımlar",
+                    "name": "Okuma Konumunu Tanımlayın (Konuşma)"
+                },
+                "ToggleBookmark": {
+                    "description": "Yeni bir yer imi ekler veya halihazırda seçiliyse mevcut olanı kaldırır",
+                    "name": "Yer İmi Ekle veya Kaldır"
+                },
+                "ToggleReaderFullscreen": {
+                    "description": "Okuma penceresinde, sistem tam ekran modunu etkinleştirir veya normal pencere modunu geri yükler. Bunun, kullanıcı arayüzünü basitleştiren 'zen modu'ndan farklı olduğunu unutmayın",
+                    "name": "Tam Ekrana Geç veya Tam Ekrandan Çık"
+                },
+                "ToggleReaderZenMode": {
+                    "description": "Okuma penceresinde, okuma sırasında kullanıcı arayüzünü basitleştiren zen modunu etkinleştirir veya bu moddan çıkar",
+                    "name": "Zen modunu Aç / Kapat"
+                },
+                "ToggleScreenReaderOptimize": {
+                    "description": "Kütüphane penceresinde, ekran okuyucular için iyileştirilmiş desteği açar veya kapatır",
+                    "name": "Ekran okuyucu iyileştirmelerini aç/kapat"
+                }
+            },
+            "loadUserJson": "Kullanıcı dosyasından yükle",
+            "noShortcutFound": "Bu etiketle eşleşen kısayol bulunamadı",
+            "resetDefaults": "Sıfırla (varsayılanları yükle)",
+            "save": "Kaydet",
+            "searchPlaceholder": "Bir kısayol aramak için yazın"
+        },
+        "language": {
+            "languageChoice": "Dil"
+        },
+        "library": {
+            "enableAPIAPP": "'PNB' kütüphane sistemini etkinleştir",
+            "title": "Fransız kütüphane hesaplarına erişin"
+        },
+        "note": {
+            "export": {
+                "applyDefaultTemplate": "Varsayılan şablonu yükle",
+                "enableCheckbox": "HTML şablonunu özelleştir",
+                "overrideHTMLTemplate": "Notları dışa aktar (açıklamalar ve yer imleri)"
+            }
+        },
+        "profiles": {
+            "info": "Uygulamayı bir iş ortağı tedarikçinin marka ve  renkleriyle özelleştirmek için profiller arasında geçiş yapın. Her profil, size özel bir deneyim sunar.",
+            "thorium": {
+                "description": "Thorium Vanilla profili, EDRLab tarafından tasarlanan özgün bir profildir.",
+                "title": "Thorium vanilla"
+            },
+            "update": {
+                "check": "",
+                "checking": "",
+                "invalid": "",
+                "lastChecked": "",
+                "nextRetry": "",
+                "older": "",
+                "retry": "",
+                "timeout": "",
+                "unavailable": "",
+                "unchanged": "",
+                "updated": ""
+            },
+            "version": "Sürüm: {{- version}}"
+        },
+        "screenReaderActivate": {
+            "help": "Uygulama yardımcı teknolojinin mevcudiyetini saptadığında, kullanıcı arayüzü ekran okuyucularla daha iyi çalışır",
+            "invite": "Ekran okuyucu için iyileştir",
+            "message": "Ekran okuyucular için geliştirilmiş destek",
+            "title": "Ekran okuyucu deneyimini iyileştir"
+        },
+        "session": {
+            "title": "Oturum kaydetmeyi etkinleştir"
+        },
+        "sharedComputer": {
+            "lcpAutoDeleteExpiredPublications": "Süresi dolan eserleri ve ilintili kullanıcı verilerini otomatik olarak kaldırır",
+            "lcpAutoDeleteExpiredPublicationsDescription": "Ödünç alma süresi dolan eserlerin otomatik olarak silinmesini sağlar (kişisel açıklayıcı notlar, okuma yer imleri vb. dahil). Bu, kütüphane veya üniversite odaları gibi 'paylaşılan bilgisayar' ortamlarında kullanışlıdır.",
+            "title": "Paylaşılan bilgisayar modu"
+        },
+        "storage": {
+            "actions": {
+                "addDirectory": "İlave bir depolama alanı seç",
+                "changeDirectory": "İlave depolamayı güncelle",
+                "removeStorageDirectory": "İlave depolamayı kaldır"
+            },
+            "beta": {
+                "availability": "Bu özellik yalnızca Thorium'un son sürümlerinde çalışır; harici klasör kitapları Thorium 3.4 veya önceki sürümlerde görünmez.",
+                "integrity": "Bu dizini güvenli ve erişilebilir tutun. Silmekten, erişimi kısıtlamaktan veya ağ sürücüleri gibi yavaş veya kararsız depolama birimleri kullanmaktan kaçının.",
+                "migration": "Thorium kitaplarınızı otomatik olarak aktarmaz: Ek depolama alanını güncellerseniz eserlerinizi el ile yeni konuma taşımanız gerekir. Eğer kaldırırsanız, eserlerinizi özgün depolama alanına el ile taşımanız gerekir.",
+                "summary": "Şu anda beta aşamasında olan bu özellik hakkında daha fazla bilgi edinin",
+                "warning": "Bu klasördeki dosyalarda el ile değişiklik yapmayın; bu, kitaplarınızda veya Okuyucuda sorunlara neden olabilir. Bu klasörü Thorium tarafından yönetilen güvenli bir kitaplık olarak düşünün."
+            },
+            "configuration": {
+                "chooseFolderDescription": "Thorium'un ek depolama alanı olarak kullanacağı dizini seçin.",
+                "configuredDescription": "İlave depolama alanı yapılandırıldı ve yeni depolanacak eserler için kullanıma hazır.",
+                "notConfiguredDescription": "Thorium Reader'a içe aktarılacak eserler seçilen dizinde saklanacak. Daha önce içe aktarılan eserler özgün sistem depolama alanında kalacak."
+            },
+            "dialogs": {
+                "add": {
+                    "confirm": "Devam Et",
+                    "description": "Bu özellik şu anda beta aşamasındadır. Bir dizin seçerek devam etmek ve ilave bir depolama alanı yapılandırmak istiyor musunuz?",
+                    "title": "İlave bir depolama alanı seç"
+                },
+                "edit": {
+                    "confirm": "Dizini düzenle",
+                    "description": "İlave depolama alanının güncellenmesi dikkat gerektirir. Thorium sizin için mevcut eserleri taşımayacaktır; bunu el ile yapmanız gerekecek. Devam etmek istiyor musunuz?",
+                    "title": "İlave depolama alanını güncelle"
+                },
+                "remove": {
+                    "confirm": "Dizini kaldır",
+                    "description": "İlave depolama alanının kaldırılması dikkat gerektirir. Thorium sizin için mevcut eserleri taşımayacaktır; bunu manuel olarak yapmanız gerekecek. Devam etmek istiyor musunuz?",
+                    "title": "İlave depolama alanını kaldır"
+                }
+            },
+            "locations": {
+                "defaultDescription": "Uygulama tarafından yönetilen eserler varsayılan olarak şu konumda depolanır:",
+                "defaultInternal": "Sistem Depolaması",
+                "externalStorage": "Harici depolama",
+                "title": "Konumlar"
+            },
+            "recovery": {
+                "actions": {
+                    "check": "Kurtarılabilir eserleri denetle",
+                    "checkAgain": "Yeniden denetle",
+                    "recover": "Eserleri kurtar",
+                    "recovering": "Kurtarılıyor..."
+                },
+                "available": "Diskte bir veya daha fazla eser bulundu ancak veritabanında eksik. Kurtarma mümkün.",
+                "checking": "Eser depolaması denetleniyor...",
+                "description": "Güvenli bir şekilde kurtarılabilecek eserleri bulmak için eser depolamasını denetleyin.",
+                "dialog": {
+                    "confirm": "Kurtar",
+                    "description_one": "Thorium, diskte, veritabanında eksik olan {{- count}} eser buldu. Onu Thorium'a tekrar içe aktarmak ister misiniz?",
+                    "description_other": "Thorium, diskte, veritabanında eksik olan {{- count}} eser buldu. Onları Thorium'a tekrar içe aktarmak ister misiniz?",
+                    "title": "Eserleri kurtar"
+                },
+                "none": "Kurtarılabilir eser bulunamadı.",
+                "recoverableCount_one": "{{- count}} eser, özgün depolama tanımlayıcısıyla kurtarılabilir.",
+                "recoverableCount_other": "{{- count}} eser, özgün depolama tanımlayıcısıyla kurtarılabilir.",
+                "title": "Kurtarma"
+            }
+        },
+        "tabs": {
+            "advanced": "Gelişmiş",
+            "general": "Genel",
+            "keyboardShortcuts": "Klavye kısayolları",
+            "profiles": "Profiller",
+            "storage": "Depolama"
+        },
+        "telemetry": {
+            "disableTelemetryMeasurements": "Telemetri ölçümlerini devre dışı bırak",
+            "disableTelemetryMeasurementsDescription": "Etkinleştirildiğinde, Thorium telemetri ölçümlerini göndermez.",
+            "title": "Uzaktan ölçüm"
+        },
+        "theme": {
+            "auto": "Otomatik",
+            "dark": "Karanlık",
+            "description": "Uygulama teması işletim sistemiyle eşleşir.",
+            "light": "Aydınlık",
+            "title": "Uygulama Teması"
+        },
+        "window": {
+            "keepLibraryWindowInBackgroundOnReaderClose": "Okuma pencereleri kapatıldıktan sonra kitaplığı arka planda tut",
+            "keepLibraryWindowInBackgroundOnReaderCloseDescription": "Etkinleştirildiğinde, bir okuma penceresi kapatıldığında kitaplık penceresi geri yüklenmez veya ön plana getirilmez.",
+            "keepLibraryWindowInBackgroundOnReaderOpen": "Okuma pencereleri açıldıktan sonra kitaplığı simge durumuna küçült",
+            "keepLibraryWindowInBackgroundOnReaderOpenDescription": "Etkinleştirildiğinde, bir okuma penceresi açıldığında kitaplık penceresi simge durumuna küçültülür.",
+            "minimizeLibraryToTray": "Kitaplığı bildirim alanına simge durumuna küçült",
+            "minimizeLibraryToTrayDescription": "Etkinleştirildiğinde, kitaplık penceresi simge durumuna küçültüldüğünde Thorium Windows bildirim alanında çalışmaya devam eder.",
+            "oneReaderWindowPerPublication": "Her yayın için tek okuma penceresi kullan",
+            "oneReaderWindowPerPublicationDescription": "Etkinleştirildiğinde, zaten açık olan bir eser açıldığında yeni bir pencere açmak yerine eserin okuma penceresine odaklanılır.",
+            "title": "Pencere davranışı"
+        }
+    },
+    "tts": {
+        "highlight": {
+            "mainColor": "Ana renk",
+            "maskBlockWordOutline": "Bloğu Gizle, Kelimeyi Öne Çıkar",
+            "maskBlockWordSolidBackground": "Bloğu Gizle, Kelimeyi Sade Arkaplanda Göster",
+            "maskBlockWordUnderline": "Bloğu Gizle, Kelimenin Altını Çiz",
+            "maskWordOutline": "Gizle, Kelimeyi Öne Çıkar",
+            "maskWordSolidBackground": "Gizle, Kelimeyi Sade Arkaplanda Göster",
+            "maskWordUnderline": "Gizle, Kelimenin Altını Çiz",
+            "outlineWordOutline": "Öne Çıkar, Kelimeyi Öne Çıkar",
+            "outlineWordSolidBackground": "Öne Çıkar, Kelimeyi Sade Arkaplanda Göster",
+            "outlineWordUnderline": "ÖNe Çıkar, Kelimenin Altını Çiz",
+            "preview": "TTS vurgulama biçimini önizle",
+            "solidBackgroundWordOutline": "Sade Arkaplan, Kelimeyi Öne Çıkar",
+            "solidBackgroundWordSolidBackground": "Sade Arkaplan, Kelimeyi Sade Arkaplanda Göster",
+            "solidBackgroundWordUnderline": "Sade Arkaplan, Kelimenin Altını Çiz",
+            "style": "TTS vurgulama biçimi",
+            "underlineWordOutline": "Altını Çiz, Kelimeyi Öne Çıkar",
+            "underlineWordSolidBackground": "Altını Çiz, Kelimeyi Sade Arkaplanda Göster",
+            "underlineWordUnderline": "Altını Çiz, Kelimenin Altını Çiz",
+            "wordColor": "Kelime rengi"
+        }
+    }
+}

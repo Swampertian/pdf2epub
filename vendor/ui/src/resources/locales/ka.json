@@ -1,0 +1,1539 @@
+{
+    "accessibility": {
+        "annotationNote": "",
+        "bookMenu": "მენიუ",
+        "bookmarkNote": "",
+        "cancelDownload": "",
+        "closeDialog": "დახურვა",
+        "closeNotification": "",
+        "copyNotificationInstruction": "",
+        "decreaseSetting": "",
+        "downloadProgress": "",
+        "downloadProgressUnknown": "",
+        "editTag": "",
+        "favoriteCatalog": "",
+        "increaseSetting": "",
+        "leftSlideButton": "სიის მარცხნივ ჩაწევა",
+        "loading": "",
+        "mainContent": "ძირითადი შიგთავსი",
+        "notificationCopied": "",
+        "notificationCopyFailed": "",
+        "printPage": "",
+        "publicationDetails": "",
+        "resetSetting": "",
+        "rightSlideButton": "სიის მარჯვნივ ჩაწევა",
+        "searching": "",
+        "skipLink": "შიგთავსზე გადახტომა",
+        "toolbar": "ინსტრუმენტთა პანელი"
+    },
+    "apiapp": {
+        "documentation": "",
+        "howItWorks": "",
+        "informations": "",
+        "noLibraryFound": ""
+    },
+    "app": {
+        "edit": {
+            "copy": "ასლი",
+            "cut": "ამოჭრა",
+            "paste": "ჩასმა",
+            "print": "",
+            "redo": "აღდგენა",
+            "selectAll": "ყველას მონიშვნა",
+            "title": "რედაქტირება",
+            "undo": "დაბრუნება"
+        },
+        "hide": "დამალვა {{- appName}}",
+        "quit": "დახურვა {{- appName}}",
+        "session": {
+            "exit": {
+                "askBox": {
+                    "button": {
+                        "no": "არა",
+                        "yes": "დიახ"
+                    },
+                    "help": "",
+                    "message": "წაკითხული სესიის შენახვა და აღდგენა",
+                    "title": "შევინახო სესია?"
+                }
+            }
+        },
+        "update": {
+            "message": "",
+            "title": "",
+            "whatsnew": ""
+        },
+        "window": {
+            "showLibrary": "ბიბლიოთეკის ჩვენება / წიგნების კარადა",
+            "trayHint": "",
+            "trayTooltip": ""
+        }
+    },
+    "catalog": {
+        "AddToFavorites": "",
+        "about": {
+            "title": "{{- appName}}-ის შესახებ (ინტერნეტში)"
+        },
+        "addBookToLib": "შემოტანა",
+        "addTags": "აკრიფეთ იარლიყის სახელი",
+        "addTagsButton": "დამატება",
+        "allBooks": "ყველა წიგნი",
+        "bookInfo": "ამ წიგნის შესახებ",
+        "column": {
+            "ascending": "",
+            "descending": "",
+            "unsorted": ""
+        },
+        "customization": {
+            "fallback": {
+                "description": "",
+                "publications": "",
+                "screen": "",
+                "title": ""
+            }
+        },
+        "delete": "წაშლა",
+        "deleteBook": "წაშლა",
+        "deleteTag": "იარლიყის წაშლა",
+        "description": "აღწერა",
+        "downloaded": "",
+        "emptyTagList": "არ გაქვს არცერთი იარლიყიანი ელ-წიგნი.",
+        "entry": {
+            "continueReading": "კითხვის გაგრძელება",
+            "lastAdditions": "ახლახანს დამატებული"
+        },
+        "export": "გატანა",
+        "exportAnnotation": "",
+        "format": "",
+        "importAnnotation": "",
+        "lang": "ენა",
+        "lastRead": "",
+        "logout": "",
+        "missing": "",
+        "missingUnavailableDescription": "",
+        "moreInfo": "მეტი ინფორმაცია",
+        "myBooks": "ჩემი წიგნები",
+        "noPublicationHelpL1": "ჩააგდე პუბლიკაცია აქ",
+        "noPublicationHelpL2": "ან გამოიყენე \"{{- importTitle }}\" ღილაკი ზემოთ.",
+        "noPublicationHelpL3": "შესაძლებელია LCP ტექნოლოგიით დაცული ფაილების წაკითხვაც.",
+        "noPublicationHelpL4": "მხარდაჭერილი გაფართოებები:",
+        "numberOfPages": "გვერდების რაოდენობა",
+        "opds": {
+            "auth": {
+                "alternativeLogin": "",
+                "cancel": "გადაფიქრება",
+                "external": "",
+                "externalBrowserInstructions": "",
+                "fallback": "",
+                "login": "შესვლა",
+                "openExternalBrowser": "",
+                "password": "",
+                "register": "",
+                "retry": "",
+                "unauthorized": "",
+                "username": ""
+            },
+            "info": {
+                "availableSince": "დაწყების თარიღი: {{- date}}",
+                "availableState": {
+                    "available": "ხელმისაწვდომია",
+                    "ready": "მზადაა",
+                    "reserved": "დარეზერვებულია",
+                    "unavailable": "ხელმიუწვდომელია",
+                    "unknown": "უცნობია"
+                },
+                "availableUntil": "დასრულების თარიღი: {{- date}}",
+                "copyAvalaible": "ხელმისაწვდომი რაოდენობა",
+                "copyTotal": "ასლების რაოდენობა",
+                "holdPosition": "შენი შეკვეთის პოზიცია",
+                "holdTotal": "დაკავებულია",
+                "numberOfItems": "პოზიციების რაოდენობა",
+                "priveValue": "ღირებულება",
+                "state": "სტატუსი"
+            }
+        },
+        "openFolder": "",
+        "publisher": "გამომცემელი",
+        "readBook": "წაკითხვა",
+        "released": "გამოცემის თარიღი",
+        "removeFromFavorites": "",
+        "selectTableHeaders": "",
+        "sort": "დალაგება",
+        "tag": "",
+        "tags": "იარლიყები",
+        "update": "",
+        "userProfile": {
+            "available": "",
+            "edit": "",
+            "holds": "",
+            "loading": "",
+            "loans": "",
+            "title": "",
+            "unavailable": ""
+        }
+    },
+    "dialog": {
+        "annotations": {
+            "descAuthor": "",
+            "descCreator": "",
+            "descList_one": "",
+            "descList_other": "",
+            "descNewer_one": "",
+            "descNewer_other": "",
+            "descOlder_one": "",
+            "descOlder_other": "",
+            "descTitle": "",
+            "importAll": "",
+            "importWithoutConflict": "",
+            "origin": "",
+            "title": ""
+        },
+        "cancel": "გადაფიქრება",
+        "customization": {
+            "splashscreen": {
+                "dontShow": "",
+                "fallbackWelcomeScreen": "",
+                "state": "",
+                "title": ""
+            }
+        },
+        "deleteAnnotations": "",
+        "deleteAnnotationsText_one": "",
+        "deleteAnnotationsText_other": "",
+        "deleteBookmarks": "",
+        "deleteBookmarksText_one": "",
+        "deleteBookmarksText_other": "",
+        "deleteFeed": "ნამდვილად გსურთ ამ კატალოგის წაშლა ?",
+        "deletePublication": "ნამდვილად გსურთ ამ პუბლიკაციის წაშლა ?",
+        "deletePublicationWithNotes": "",
+        "import": "ნამდვილად გსურთ ამ ფაილების შემოტანა :",
+        "importError": "მოხდა შეცდომა, გადაამოწმეთ ფაილის გაფართოება ({{acceptedExtension}})",
+        "renew": "ნამდვილად გსურთ ამ პუბლიკაციის ლიცენზიის განახლება?",
+        "return": "ნამდვილად გსურთ ამ პუბლიკაციის ლიცენზიის დაბრუნება?",
+        "yes": "დიახ"
+    },
+    "error": {
+        "errorBox": {
+            "error": "შეცდომის შეტყობინება:",
+            "message": "მოხდა შეცდომა ფაილში {{- filename}}",
+            "title": "შიდა {{- appName}} შეცდომა"
+        }
+    },
+    "header": {
+        "allBooks": "ყველა წიგნი",
+        "catalogs": "კატალოგები",
+        "downloads": "გადმოტვირთვები",
+        "fitlerTagTitle": "",
+        "gridTitle": "ბადისებრი ხედი",
+        "home": "წიგნების კარადის მენიუ",
+        "homeTitle": "შინ",
+        "importTitle": "პუბლიკაციის შემოტანა",
+        "listTitle": "სიისებრი ხედი",
+        "myCatalogs": "",
+        "refreshTitle": "გადატვირთვა",
+        "searchPlaceholder": "ძიება",
+        "searchTitle": "ძიების დაწყება",
+        "settings": "პარამეტრები",
+        "settingsLabel": "",
+        "viewMode": ""
+    },
+    "library": {
+        "filter": {
+            "addFilters": "",
+            "filterBy": "",
+            "selectOption": ""
+        },
+        "lcp": {
+            "hidePassphrase": "",
+            "hint": "მინიშნება:",
+            "open": "",
+            "password": "კოდური ფრაზა",
+            "sentence": "ამ პუბლიკაციას გასახსნელად LCP საკვანძო ფრაზა სჭირდება",
+            "showPassphrase": "",
+            "urlHint": "დაგავიწყდათ საკვანძო ფრაზა? მხარდაჭერის მისაღებად დააწკაპუნეთ აქ.",
+            "whatIsLcp?": "",
+            "whatIsLcpInfoDetails": "",
+            "whatIsLcpInfoDetailsLink": ""
+        },
+        "sorting": {
+            "addSorting": "",
+            "author": "",
+            "language": "",
+            "readingState": "",
+            "sortBy": "",
+            "title": ""
+        }
+    },
+    "message": {
+        "annotations": {
+            "alreadyImported": "",
+            "emptyFile": "",
+            "nothing": "",
+            "success": ""
+        },
+        "diagnostics": {
+            "category": "",
+            "causedBy": "",
+            "downloadSource": "",
+            "error": "",
+            "httpStatus": "",
+            "invalidUrl": "",
+            "source": "",
+            "url": ""
+        },
+        "download": {
+            "cancelled": "",
+            "errors": {
+                "failed": "",
+                "hashMismatch": "",
+                "httpGet": "",
+                "invalidFilename": "",
+                "invalidLink": "",
+                "invalidTempDirectory": "",
+                "lengthMismatch": "",
+                "pathMissing": "",
+                "publicationLinkMissing": "",
+                "readStreamMissing": "",
+                "streamClosed": "",
+                "tooManyFilenameAttempts": ""
+            },
+            "failed": "",
+            "integrityFailed": "",
+            "saveFailed": "",
+            "startedWithTitle": ""
+        },
+        "import": {
+            "alreadyImport": "{{- title}} უკვე შემოტანილია.",
+            "errors": {
+                "acquisitionUrlMissing": "",
+                "cbzNoImages": "",
+                "contextMissing": "",
+                "daisyConversionFailed": "",
+                "manifestContext": "",
+                "manifestImportFailed": "",
+                "manifestInvalidJson": "",
+                "manifestMissing": "",
+                "manifestNotFound": "",
+                "manifestParsingFailed": "",
+                "noImportResult": "",
+                "notImported": "",
+                "profileAssetUrl": "",
+                "profileEmpty": "",
+                "profileEntryMissing": "",
+                "profileMissing": "",
+                "profileNotZip": ""
+            },
+            "failed": "",
+            "invalidLicense": "",
+            "invalidPublication": "",
+            "lcpLicenseMalformed": "",
+            "success": "{{- title}} შემოტანა წარმატებით დასრულდა.",
+            "unsupportedFormat": ""
+        },
+        "notifications": {
+            "annotationImportFailed": "",
+            "annotationPublicationUnavailable": "",
+            "annotationStopPlayback": "",
+            "authenticationFailed": "",
+            "catalogLinkFailed": "",
+            "catalogUpdateFailed": "",
+            "copyLimit": "",
+            "deleteFailed": "",
+            "exportFailed": "",
+            "openFileFailed": "",
+            "openLinkFailed": "",
+            "printLimit": "",
+            "profileActivationFailed": "",
+            "profileBusy": "",
+            "profileDeleteFailed": "",
+            "profileOlderVersion": "",
+            "profileProvisionFailed": "",
+            "profileTimeout": "",
+            "profileVersionConflict": "",
+            "publicationUnavailable": "",
+            "readingPositionFailed": "",
+            "recoveryPartialFailure": "",
+            "renewFailed": "",
+            "returnFailed": "",
+            "storageRefreshFailed": "",
+            "tagsFailed": ""
+        },
+        "open": {
+            "failed": "",
+            "folderNotFound": "",
+            "missingLicense": ""
+        },
+        "storage": {
+            "recovery": {
+                "failure": "",
+                "success_one": "",
+                "success_other": ""
+            },
+            "removed": "",
+            "updateFailed": "",
+            "updated": ""
+        },
+        "wipeData": ""
+    },
+    "opds": {
+        "addForm": {
+            "addButton": "დამატება",
+            "name": "სახელწოდება:",
+            "namePlaceholder": "დასახელება",
+            "url": "მისამართი:",
+            "urlPlaceholder": "ბმული"
+        },
+        "addFormApiapp": {
+            "title": ""
+        },
+        "addMenu": "OPDS წყაროს დამატება",
+        "breadcrumbRoot": "კატალოგები",
+        "browserMenu": {
+            "history": "",
+            "options": "",
+            "profile": "",
+            "wishlist": ""
+        },
+        "color": {
+            "blue": "",
+            "gray": "",
+            "green": "",
+            "orange": "",
+            "pink": "",
+            "purple": "",
+            "red": "",
+            "title": "",
+            "yellow": ""
+        },
+        "documentation": "",
+        "empty": "პუბლიკაცია არაა ნაპოვნი",
+        "firstPage": "პირველი",
+        "informations": "",
+        "lastPage": "უკანასკნელი",
+        "menu": {
+            "aboutBook": "ამ წიგნის შესახებ",
+            "addExtract": "ამონარიდის შემოტანა",
+            "cancelHold": "",
+            "cancelHoldError": "",
+            "goBuyBook": "წიგნის შესყიდვა",
+            "goLoanBook": "წიგნის სესხება",
+            "goRevokeLoanBook": "სესხის ანულირება",
+            "goSubBook": "გამოწერა",
+            "placeHold": ""
+        },
+        "network": {
+            "error": "OPDS წყარო მიუწვდომელია",
+            "noInternet": "არაა ინტერნეტი",
+            "noInternetMessage": "სცადეთ: შეამოწმეთ ინტერნეტის კაბელი, მოდემი, როუთერი ან ვაიფაი",
+            "reject": "უკაცრავად. აღმოჩენილია მოულოდნელი შეცდომა!",
+            "timeout": "დაფიქსირდა ქსელის შესვენება, სცადეთ კიდევ მოგვიანებით"
+        },
+        "next": "მომდევნო",
+        "previous": "წინა",
+        "registry": {
+            "empty": "",
+            "error": "",
+            "loading": "",
+            "title": ""
+        },
+        "resumeBrowsing": "",
+        "shelf": "თარო",
+        "updateForm": {
+            "name": "",
+            "title": "",
+            "updateButton": "",
+            "url": ""
+        },
+        "whatIsOpds": ""
+    },
+    "publ-a11y-display-guide": {
+        "accessibility-summary": {
+            "accessibility-summary-title": ""
+        },
+        "additional-accessibility-information": {
+            "additional-accessibility-information-aria": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-audio-descriptions": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-braille": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-full-ruby-annotations": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-high-contrast-between-foreground-and-background-audio": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-high-contrast-between-text-and-background": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-large-print": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-page-breaks": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-ruby-annotations": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-sign-language": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-tactile-graphics": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-tactile-objects": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-text-to-speech-hinting": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-title": ""
+        },
+        "conformance": {
+            "conformance-a": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-aa": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-aaa": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-certifier": {
+                "compact": ""
+            },
+            "conformance-certifier-credentials": {
+                "compact": ""
+            },
+            "conformance-details-certifier-report": {
+                "compact": ""
+            },
+            "conformance-details-claim": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-details-epub-accessibility-1-0": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-details-epub-accessibility-1-1": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-details-level-a": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-details-level-aa": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-details-level-aaa": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-details-wcag-2-0": {
+                "compact": ""
+            },
+            "conformance-details-wcag-2-1": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-details-wcag-2-2": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-no": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-title": "",
+            "conformance-unknown-standard": {
+                "compact": "",
+                "descriptive": ""
+            }
+        },
+        "hazards": {
+            "hazards-flashing": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-flashing-none": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-flashing-unknown": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-motion": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-motion-none": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-motion-unknown": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-no-metadata": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-none": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-sound": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-sound-none": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-sound-unknown": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-title": "",
+            "hazards-unknown": {
+                "compact": "",
+                "descriptive": ""
+            }
+        },
+        "legal-considerations": {
+            "legal-considerations-exempt": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "legal-considerations-title": ""
+        },
+        "navigation": {
+            "navigation-index": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "navigation-no-metadata": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "navigation-page-navigation": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "navigation-structural": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "navigation-title": "",
+            "navigation-toc": {
+                "compact": "",
+                "descriptive": ""
+            }
+        },
+        "rich-content": {
+            "rich-content-accessible-chemistry-as-latex": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-accessible-chemistry-as-mathml": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-accessible-math-as-latex": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-accessible-math-as-mathml": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-accessible-math-described": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-closed-captions": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-extended": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-open-captions": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-title": "",
+            "rich-content-transcript": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-unknown": {
+                "compact": "",
+                "descriptive": ""
+            }
+        },
+        "ways-of-reading": {
+            "ways-of-reading-nonvisual-reading-alt-text": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-nonvisual-reading-no-metadata": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-nonvisual-reading-none": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-nonvisual-reading-not-fully": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-nonvisual-reading-readable": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-prerecorded-audio-complementary": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-prerecorded-audio-only": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-prerecorded-audio-synchronized": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-title": "",
+            "ways-of-reading-visual-adjustments-modifiable": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-visual-adjustments-unknown": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-visual-adjustments-unmodifiable": {
+                "compact": "",
+                "descriptive": ""
+            }
+        }
+    },
+    "publication": {
+        "accessibility": {
+            "accessModeSufficient": {
+                "textual": ""
+            },
+            "accessibilityFeature": {
+                "alternativeText": "",
+                "displayTransformability": "",
+                "longDescription": "",
+                "printPageNumbers": "",
+                "readingOrder": "",
+                "synchronizedAudioText": "",
+                "tableOfContents": ""
+            },
+            "accessibilityHazard": {
+                "flashing": "",
+                "motionSimulation": "",
+                "name": "",
+                "noFlashing": "",
+                "noMotionSimulation": "",
+                "noSound": "",
+                "none": "",
+                "sound": "",
+                "unknown": ""
+            },
+            "certifierReport": "",
+            "conformsTo": "",
+            "moreInformation": "",
+            "name": "",
+            "noA11y": ""
+        },
+        "actions": "",
+        "audio": {
+            "tracks": "აუდიო ნაკვალევები"
+        },
+        "author": "",
+        "cancelledLcp": "ამ წიგნის წაკითხვა შეუძლებელია რადგან LCP ლიცენზია გაუქმებულია.",
+        "certificateRevoked": "LCP ლიცენზიის სერტიფიკატი გაუქმებულია.",
+        "certificateSignatureInvalid": "არასწორი LCP ლიცენზიის სერტიფიკატის ხელმოწერა.",
+        "cover": {
+            "img": "ყდის სურათი",
+            "zoom": ""
+        },
+        "day": "",
+        "days": "",
+        "duration": {
+            "title": "ხანგრძლივობა"
+        },
+        "expired": "",
+        "expiredLcp": "ამ წიგნის წაკითხვა შეუძლებელია რადგან LCP ლიცენზიას ვადა გაუვიდა.",
+        "incorrectPassphrase": "",
+        "lcpNotSupported": "",
+        "lcpRightsCopy": "ასლისთვის სიმბოლოების რაოდენობა",
+        "lcpRightsPrint": "ბეჭდისთვის ნებადართული გვერდების რაოდენობა",
+        "lcpStart": "დაწყება",
+        "licenceLCP": "",
+        "licenseCertificateDateInvalid": "ვადაგასული LCP მომწოდებლის სერტიფიკატი. ({{- dateTime}})",
+        "licenseOutOfDate": "მოძველებული LCP ლიცენზია.",
+        "licenseSignatureInvalid": "არასწორი LCP ლიცენზიის ხელმოწერა.",
+        "licensed": "",
+        "markAsRead": "",
+        "notStarted": "",
+        "onGoing": "",
+        "progression": {
+            "remoteDescription": "",
+            "remoteTitle": "",
+            "title": "პროგრესია",
+            "useRemote": ""
+        },
+        "read": "",
+        "remainingTime": "",
+        "remoteProgression": {
+            "checking": "",
+            "disabled": "",
+            "empty": "",
+            "position": "",
+            "ready": "",
+            "title": "",
+            "unavailable": ""
+        },
+        "renewButton": "განახლება",
+        "returnButton": "დაბრუნება",
+        "returnedLcp": "ამ წიგნის წაკითხვა შეუძლებელია რადგან LCP ლიცენზია დაბრუნებულია.",
+        "revokedLcp": "ამ წიგნის წაკითხვა შეუძლებელია რადგან LCP ლიცენზია ანულირებულია.",
+        "seeLess": "ნაკლების ნახვა",
+        "seeMore": "მეტის ნახვა",
+        "timeLeft": "",
+        "title": "",
+        "userKeyCheckInvalid": "არასწორი საკვანძო ფრაზა."
+    },
+    "reader": {
+        "annotations": {
+            "Color": "",
+            "addNote": "",
+            "advancedMode": "",
+            "annotationsExport": {
+                "description": "",
+                "title": ""
+            },
+            "annotationsOptions": "",
+            "date": "",
+            "error": {
+                "pdf": {
+                    "validationSelection": ""
+                }
+            },
+            "export": "",
+            "filter": {
+                "all": "",
+                "filterByColor": "",
+                "filterByCreator": "",
+                "filterByDrawtype": "",
+                "filterByTag": "",
+                "filterOptions": "",
+                "none": ""
+            },
+            "hide": "",
+            "highlight": "",
+            "noSelectionToast": "",
+            "note": "",
+            "quickAnnotations": "",
+            "saveNote": "",
+            "sorting": {
+                "lastcreated": "",
+                "lastmodified": "",
+                "progression": "",
+                "sortingOptions": ""
+            },
+            "toggleMarginMarks": "",
+            "type": {
+                "outline": "",
+                "solid": "",
+                "strikethrough": "",
+                "underline": ""
+            }
+        },
+        "bookmarks": {
+            "index": ""
+        },
+        "divina": {
+            "mute": "გაჩუმება",
+            "unmute": "ხმის ჩართვა"
+        },
+        "dock": {
+            "dockDefault": "",
+            "dockLeft": "",
+            "dockRight": ""
+        },
+        "fxl": {
+            "fit": ""
+        },
+        "goToContent": "",
+        "imgViewer": {
+            "title": "",
+            "zoomIn": "",
+            "zoomOut": "",
+            "zoomReset": ""
+        },
+        "marks": {
+            "annotations": "ანოტაციები",
+            "annotationsReadium": "ანოტაციები (Readium)",
+            "bookmarks": "სანიშნეები",
+            "delete": "წაშლა",
+            "edit": "გადაკეთება",
+            "goTo": "",
+            "landmarks": "ორიენტირები",
+            "saveMark": "",
+            "search": "ძიება",
+            "searchResult": "",
+            "toc": "სარჩევი"
+        },
+        "media-overlays": {
+            "activate": "ხმამაღლა კითხვის გააქტიურება",
+            "captions": "სუბტიტრები / სუფთა ხედი",
+            "captionsDescription": "",
+            "disableContinuousPlay": "",
+            "disableContinuousPlayDescription": "",
+            "ignoreAndUseTTS": "",
+            "ignoreAndUseTTSDescription": "",
+            "next": "მომდევნო ტექსტის ამოკითხვა",
+            "pause": "ტექსტის მეტყველების დაპაუზება",
+            "play": "ტექსტის მეტყველების ჩართვა",
+            "previous": "წინა ტექსტის ამოკითხვა",
+            "skip": "გამოტოვების შესაძლებლობა",
+            "skipDescription": "",
+            "speed": "ტექსტის მეტყველების დაკვრის სისწრაფე",
+            "stop": "ტექსტის მეტყველების შეჩერება",
+            "title": "ტექსტის მეტყველება",
+            "useTTSHighlightsForMO": "",
+            "useTTSHighlightsForMODescription": ""
+        },
+        "navigation": {
+            "ZenModeExit": "",
+            "ZenModeTitle": "",
+            "annotationTitle": "",
+            "backHomeTitle": "წიგნების თაროში დაბრუნება",
+            "bookmarkTitle": "სანიშნე",
+            "currentPage": "წინა გვერდი: {{- current}}",
+            "currentPageTotal": "მიმდინარე გვერდი: {{- current}}/{{- total}}",
+            "goTo": "გადადით",
+            "goToError": "ამ გვერდის წყვეტა არ არსებობს",
+            "goToPlaceHolder": "შეიტანეთ გვერდის ნომერი",
+            "goToTitle": "გადადით გვერდზე",
+            "history": "",
+            "historyNext": "",
+            "historyPrevious": "",
+            "infoTitle": "ინფორმაცია",
+            "magnifyingGlassButton": "პუბლიკაციაში ძიება",
+            "openTableOfContentsTitle": "ნავიგაცია",
+            "page": "",
+            "pdfscalemode": "გვერდზე მორგება ან სიგანე",
+            "print": "",
+            "printDisabled": "",
+            "screenNext": "",
+            "screenPrevious": "",
+            "settingsTitle": "პარამეტრები"
+        },
+        "notes": {
+            "colors": {
+                "cyan": "",
+                "darkorange": "",
+                "darkyellow": "",
+                "green": "",
+                "orange": "",
+                "purple": "",
+                "red": "",
+                "yellow": ""
+            }
+        },
+        "picker": {
+            "search": {
+                "founds_one": "ნაპოვნია {{- count}} დამთხვევა",
+                "founds_other": "ნაპოვნია {{- count}} დამთხვევა",
+                "input": "საძიებო ტექსტი",
+                "next": "მომდევნო",
+                "notFound": "არაფერია ნაპოვნი",
+                "previous": "წინა",
+                "results": "",
+                "submit": "პოვნა"
+            },
+            "searchTitle": "ძიება:"
+        },
+        "print": {
+            "descriptionLcpCount": "",
+            "descriptionLcpPrintable": "",
+            "howTo": "",
+            "lcpInfo": "",
+            "noPagesLcpLimitReached": "",
+            "noPrintablePages": "",
+            "pageHelpInfo": "",
+            "pageHelpInfo1": "",
+            "pageHelpInfo2": "",
+            "pageHelpInfo3": "",
+            "pageHelpInfo4": "",
+            "pages": "",
+            "preview": "",
+            "print": "",
+            "printablePages": "",
+            "title": ""
+        },
+        "settings": {
+            "column": {
+                "auto": "ავტომატური",
+                "one": "1 სვეტი",
+                "title": "სვეტები",
+                "two": "2 სვეტი"
+            },
+            "customFontSelected": "",
+            "deactivateTextFormatting": "",
+            "display": "გამოსახულება",
+            "disposition": {
+                "title": "განლაგება"
+            },
+            "enablePageBreakMarginIndicators": "",
+            "font": "ფონტი",
+            "fontSize": "ფონტის ზომა",
+            "increaseFontSize": "",
+            "infoCustomFont": "",
+            "justification": "გასწორება",
+            "justify": "გამართვა",
+            "letterSpacing": "ასოების დაშორება",
+            "lineSpacing": "ხაზების დაშორება",
+            "margin": "მინდორი",
+            "mathjax": "",
+            "noFootnotes": "სქოლიოს გათიშვა",
+            "noRTLFlip": "",
+            "noRuby": "",
+            "noTemporaryNavTargetOutline": "",
+            "paginated": "დანომრილი",
+            "paraSpacing": "პარაგრაფების დაშორება",
+            "pdfZoom": {
+                "name": {
+                    "100pct": "100 %",
+                    "150pct": "150 %",
+                    "200pct": "200 %",
+                    "300pct": "300 %",
+                    "500pct": "500 %",
+                    "50pct": "50 %",
+                    "fit": "გვერდის მორგება",
+                    "width": "გვერდის სიგანე"
+                },
+                "title": "მოახლოება"
+            },
+            "preset": {
+                "apply": "",
+                "applyDetails": "",
+                "reset": "",
+                "resetDetails": "",
+                "save": "",
+                "saveDetails": ""
+            },
+            "preview": "",
+            "reduceFontSize": "",
+            "reduceMotion": "მოძრაობის შემცირება",
+            "scrolled": "ბრუნვადი",
+            "spacing": "დაშორება",
+            "spacingCustomButton": "",
+            "spreadModeEven": "",
+            "text": "ტექსტი",
+            "theme": {
+                "name": {
+                    "Contrast1": "",
+                    "Contrast2": "",
+                    "Contrast3": "",
+                    "Contrast4": "",
+                    "Neutral": "ნეიტრალური",
+                    "Night": "ღამე",
+                    "Paper": "",
+                    "Sepia": "სეპია"
+                },
+                "title": "თემა"
+            },
+            "wordSpacing": "სიტყვების დაშორება"
+        },
+        "svg": {
+            "left": "მარცხნივ",
+            "right": "მარჯვნივ"
+        },
+        "toc": {
+            "publicationNoToc": "ამ პუბლიკაციას არ აქვს სარჩევი"
+        },
+        "tts": {
+            "activate": "ტექსტის მეტყველების გააქტიურება",
+            "language": "",
+            "next": "მომდევნო ტექსტის წარმოთქმა",
+            "options": "",
+            "pause": "ტექსტის მეტყველების დაპაუზება",
+            "play": "ტექსტის მეტყველების დაკვრა",
+            "previous": "წინა ტექსტის წარმოთქმა",
+            "sentenceDetect": "ტექსტის გაყოფა",
+            "sentenceDetectDescription": "",
+            "speed": "ტექსტის მეტყველების სისწრაფე",
+            "stop": "ტექსტის მეტყველების შეჩერება",
+            "voice": "ტექსტის მეტყველების ხმა"
+        }
+    },
+    "settings": {
+        "annotationCreator": {
+            "creator": "",
+            "help": "",
+            "name": "",
+            "organization": "",
+            "person": "",
+            "type": ""
+        },
+        "auth": {
+            "help": "",
+            "title": "",
+            "wipeData": "აუტენტიფიკაციის მონაცემების გასუფთავება"
+        },
+        "keyboard": {
+            "advancedMenu": "მენიუ",
+            "cancel": "გადაფიქრება",
+            "disableTooltips": "",
+            "disclaimer": "",
+            "editUserJson": "მომხმარებლის ფაილის რედაქტირება...",
+            "exportToHTML": "",
+            "keyboardShortcuts": "კლავიატურით სწრაფი გამოძახება",
+            "list": {
+                "AddBookmarkWithLabel": {
+                    "description": "",
+                    "name": ""
+                },
+                "AnnotationsCreate": {
+                    "description": "",
+                    "name": ""
+                },
+                "AnnotationsCreateQuick": {
+                    "description": "",
+                    "name": ""
+                },
+                "AnnotationsToggleMargin": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioNext": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioNextAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioPlayPause": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioPrevious": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioPreviousAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioSpeedDecrease": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioSpeedIncrease": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioSpeedReset": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioStop": {
+                    "description": "",
+                    "name": ""
+                },
+                "CloseReader": {
+                    "description": "",
+                    "name": ""
+                },
+                "FXLZoomIn": {
+                    "description": "",
+                    "name": ""
+                },
+                "FXLZoomOut": {
+                    "description": "",
+                    "name": ""
+                },
+                "FXLZoomReset": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusMain": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusMainDeep": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderGotoPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderNavigation": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderNavigationAnnotations": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderNavigationBookmarks": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderNavigationSearch": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderNavigationTOC": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderSettings": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusSearch": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusToolbar": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextChapter": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextChapterAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextHistory": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextLibraryPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextLibraryPageAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextOPDSPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextOPDSPageAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextPageAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousChapter": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousChapterAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousHistory": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousLibraryPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousLibraryPageAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousOPDSPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousOPDSPageAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousPageAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateToBegin": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateToEnd": {
+                    "description": "",
+                    "name": ""
+                },
+                "OpenReaderInfo": {
+                    "description": "",
+                    "name": ""
+                },
+                "OpenReaderInfoWhereAmI": {
+                    "description": "",
+                    "name": ""
+                },
+                "Print": {
+                    "description": "",
+                    "name": ""
+                },
+                "SearchNext": {
+                    "description": "",
+                    "name": ""
+                },
+                "SearchNextAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "SearchPrevious": {
+                    "description": "",
+                    "name": ""
+                },
+                "SearchPreviousAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "SpeakReaderInfoWhereAmI": {
+                    "description": "",
+                    "name": ""
+                },
+                "ToggleBookmark": {
+                    "description": "",
+                    "name": ""
+                },
+                "ToggleReaderFullscreen": {
+                    "description": "",
+                    "name": ""
+                },
+                "ToggleReaderZenMode": {
+                    "description": "",
+                    "name": ""
+                },
+                "ToggleScreenReaderOptimize": {
+                    "description": "",
+                    "name": ""
+                }
+            },
+            "loadUserJson": "მომხმარებლის ფაილიდან ჩატვირთვა",
+            "noShortcutFound": "",
+            "resetDefaults": "გადაყენება (ნაგულისხმევის თავიდან ჩატვირთვა)",
+            "save": "შენახვა",
+            "searchPlaceholder": ""
+        },
+        "language": {
+            "languageChoice": "ენის არჩევანი"
+        },
+        "library": {
+            "enableAPIAPP": "",
+            "title": ""
+        },
+        "note": {
+            "export": {
+                "applyDefaultTemplate": "",
+                "enableCheckbox": "",
+                "overrideHTMLTemplate": ""
+            }
+        },
+        "profiles": {
+            "info": "",
+            "thorium": {
+                "description": "",
+                "title": ""
+            },
+            "update": {
+                "check": "",
+                "checking": "",
+                "invalid": "",
+                "lastChecked": "",
+                "nextRetry": "",
+                "older": "",
+                "retry": "",
+                "timeout": "",
+                "unavailable": "",
+                "unchanged": "",
+                "updated": ""
+            },
+            "version": ""
+        },
+        "screenReaderActivate": {
+            "help": "",
+            "invite": "",
+            "message": "",
+            "title": ""
+        },
+        "session": {
+            "title": "სესიის შენახვა"
+        },
+        "sharedComputer": {
+            "lcpAutoDeleteExpiredPublications": "",
+            "lcpAutoDeleteExpiredPublicationsDescription": "",
+            "title": ""
+        },
+        "storage": {
+            "actions": {
+                "addDirectory": "",
+                "changeDirectory": "",
+                "removeStorageDirectory": ""
+            },
+            "beta": {
+                "availability": "",
+                "integrity": "",
+                "migration": "",
+                "summary": "",
+                "warning": ""
+            },
+            "configuration": {
+                "chooseFolderDescription": "",
+                "configuredDescription": "",
+                "notConfiguredDescription": ""
+            },
+            "dialogs": {
+                "add": {
+                    "confirm": "",
+                    "description": "",
+                    "title": ""
+                },
+                "edit": {
+                    "confirm": "",
+                    "description": "",
+                    "title": ""
+                },
+                "remove": {
+                    "confirm": "",
+                    "description": "",
+                    "title": ""
+                }
+            },
+            "locations": {
+                "defaultDescription": "",
+                "defaultInternal": "",
+                "externalStorage": "",
+                "title": ""
+            },
+            "recovery": {
+                "actions": {
+                    "check": "",
+                    "checkAgain": "",
+                    "recover": "",
+                    "recovering": ""
+                },
+                "available": "",
+                "checking": "",
+                "description": "",
+                "dialog": {
+                    "confirm": "",
+                    "description_one": "",
+                    "description_other": "",
+                    "title": ""
+                },
+                "none": "",
+                "recoverableCount_one": "",
+                "recoverableCount_other": "",
+                "title": ""
+            }
+        },
+        "tabs": {
+            "advanced": "",
+            "general": "",
+            "keyboardShortcuts": "",
+            "profiles": "",
+            "storage": ""
+        },
+        "telemetry": {
+            "disableTelemetryMeasurements": "",
+            "disableTelemetryMeasurementsDescription": "",
+            "title": ""
+        },
+        "theme": {
+            "auto": "",
+            "dark": "",
+            "description": "",
+            "light": "",
+            "title": ""
+        },
+        "window": {
+            "keepLibraryWindowInBackgroundOnReaderClose": "ბიბლიოთეკის ფონურ რეჟიმში დატოვება მკითხველის ფანჯრების დახურვის შემდეგ",
+            "keepLibraryWindowInBackgroundOnReaderCloseDescription": "ჩართვისას, მკითხველის ფანჯრის დახურვა არ აღადგენს ბიბლიოთეკის ფანჯარას და არ გამოიტანს მას წინა პლანზე.",
+            "keepLibraryWindowInBackgroundOnReaderOpen": "ბიბლიოთეკის მინიმიზაცია მკითხველის ფანჯრების გახსნის შემდეგ",
+            "keepLibraryWindowInBackgroundOnReaderOpenDescription": "ჩართვისას, მკითხველის ფანჯრის გახსნა ბიბლიოთეკის ფანჯრის მინიმიზაციას ახდენს.",
+            "minimizeLibraryToTray": "ბიბლიოთეკის მინიმიზაცია შეტყობინებების არეში",
+            "minimizeLibraryToTrayDescription": "ჩართვისას, ბიბლიოთეკის ფანჯრის მინიმიზაცია Thorium-ს Windows-ის შეტყობინებების არეში გაშვებულს ტოვებს.",
+            "oneReaderWindowPerPublication": "თითოეული პუბლიკაციისთვის ერთი მკითხველის ფანჯრის გამოყენება",
+            "oneReaderWindowPerPublicationDescription": "ჩართვისას, უკვე გახსნილი პუბლიკაციის გახსნა ფოკუსს მის მკითხველის ფანჯარაზე გადაიტანს, ახლის გახსნის ნაცვლად.",
+            "title": "ფანჯრების ქცევა"
+        }
+    },
+    "tts": {
+        "highlight": {
+            "mainColor": "",
+            "maskBlockWordOutline": "",
+            "maskBlockWordSolidBackground": "",
+            "maskBlockWordUnderline": "",
+            "maskWordOutline": "",
+            "maskWordSolidBackground": "",
+            "maskWordUnderline": "",
+            "outlineWordOutline": "",
+            "outlineWordSolidBackground": "",
+            "outlineWordUnderline": "",
+            "preview": "",
+            "solidBackgroundWordOutline": "",
+            "solidBackgroundWordSolidBackground": "",
+            "solidBackgroundWordUnderline": "",
+            "style": "",
+            "underlineWordOutline": "",
+            "underlineWordSolidBackground": "",
+            "underlineWordUnderline": "",
+            "wordColor": ""
+        }
+    }
+}
