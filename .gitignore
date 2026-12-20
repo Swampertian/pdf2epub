@@ -11,6 +11,5 @@
 bench/*.json
 .worktree/
 
-# The Thorium snapshot ships EPUB and PDF test fixtures
 !/vendor/**/*.epub
 !/vendor/**/*.pdf
