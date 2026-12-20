@@ -60,6 +60,12 @@ def test_select_pages_rejects_a_start_past_the_end(tmp_path, monkeypatch):
         jobs.select_pages(pdf, jobs.PageSelection(start_page=5))
 
 
+def test_select_pages_clips_maximum_to_pdf_length_without_start_page(tmp_path, monkeypatch):
+    monkeypatch.setattr(extraction, "pdf_page_count", lambda path: 3)
+    pdf = tmp_path / "x.pdf"
+    assert jobs.select_pages(pdf, jobs.PageSelection(max_pages=1000)) == [0, 1, 2]
+
+
 def test_comic_conversion_reports_every_page_then_packaging(tmp_path):
     pdf = write_comic_pdf(tmp_path / "manga.pdf", 3)
     events: list[ProgressEvent] = []
@@ -130,6 +136,7 @@ def test_text_conversion_runs_marker_then_skips_epub_when_asked(tmp_path, monkey
         return extraction.Extraction(markdown="# Title\n\nText.")
 
     monkeypatch.setattr(extraction, "extract_pdf", fake_extract)
+    monkeypatch.setattr(extraction, "pdf_page_count", lambda path: 3)
     request = jobs.ConversionRequest(tmp_path / "book.pdf", jobs.TextSettings(force_ocr=True, skip_epub=True),
                                      output_root=tmp_path / "out", pages=jobs.PageSelection(max_pages=2))
     events: list[ProgressEvent] = []
