@@ -178,7 +178,7 @@ nvidia-nvshmem-cu13==3.7.2 ; sys_platform == 'linux'
     # via torch
 nvidia-nvtx==13.2.86 ; (platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux'
     # via cuda-toolkit
-openai==1.109.1
+openai==3.72.0
     # via marker-pdf
 opencv-python-headless==4.11.0.86
     # via surya-ocr
