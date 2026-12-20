@@ -12,13 +12,11 @@ RequestId = str | int
 
 
 class ErrorCode(IntEnum):
-    # Defined by JSON-RPC 2.0.
     PARSE_ERROR = -32700
     INVALID_REQUEST = -32600
     METHOD_NOT_FOUND = -32601
     INVALID_PARAMS = -32602
     INTERNAL_ERROR = -32603
-    # Server-defined range (-32000 to -32099).
     JOB_FAILED = -32001
     OUT_OF_MEMORY = -32002
     JOB_NOT_FOUND = -32003

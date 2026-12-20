@@ -1,0 +1,835 @@
+@use "sass:map";
+@use '../partials/mixin' as mx;
+
+$entry-card-colors-light: (
+    "gray":   ("start": #f1f2f4, "end": #c9cdd3),
+    "red":    ("start": #f6eae5, "end": #d7a999), // terracotta
+    "yellow": ("start": #f5efe2, "end": #d9c79b), // sable
+    "green":  ("start": #e9f0ea, "end": #a9c2ae), // sauge
+    "orange":   ("start": #f5ece1, "end": #d1a982), // ambre
+    "blue":   ("start": #e8eef5, "end": #a9bcd3), // ardoise
+    "purple": ("start": #eeebf4, "end": #b9afd0), // lavande
+    "pink":   ("start": #f4e9ec, "end": #cfa7b3), // rose poudré
+);
+$entry-card-colors-dark: (
+    "gray":   ("start": #2a2d31, "end": #4a4f56),
+    "red":    ("start": #3b2a25, "end": #835545),
+    "yellow": ("start": #38321f, "end": #7c6c3a),
+    "green":  ("start": #26332a, "end": #50705a),
+    "orange":   ("start": #3a2b20, "end": #7d5838),
+    "blue":   ("start": #243040, "end": #4e6785),
+    "purple": ("start": #2e2a3e, "end": #685c8c),
+    "pink":   ("start": #3a2830, "end": #81505f),
+);
+
+@mixin entry-card-color-variables($colors) {
+    --entry-card-background-start: #{map.get($colors, "start")};
+    --entry-card-background-end: #{map.get($colors, "end")};
+}
+
+@mixin entry-card-color($color-set) {
+    @each $name, $colors in $color-set {
+        &[data-color="#{$name}"] {
+            @include entry-card-color-variables($colors);
+        }
+    }
+}
+
+@mixin entry-card-themes {
+    @include entry-card-color-variables(map.get($entry-card-colors-light, "gray"));
+    @include entry-card-color($entry-card-colors-light);
+
+    [data-theme="dark"] & {
+        @include entry-card-color-variables(map.get($entry-card-colors-dark, "gray"));
+        @include entry-card-color($entry-card-colors-dark);
+    }
+
+    [data-theme="system"] & {
+        @media (prefers-color-scheme: dark) {
+            @include entry-card-color-variables(map.get($entry-card-colors-dark, "gray"));
+            @include entry-card-color($entry-card-colors-dark);
+        }
+    }
+}
+
+@mixin entry-card-base {
+    @include entry-card-themes;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 12px;
+    text-decoration: none;
+    transition:
+        transform 0.15s ease,
+        border-color 0.15s ease,
+        background-color 0.15s ease,
+        box-shadow 0.15s ease;
+
+    a {
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+        width: 100%;
+        height: 100%;
+        margin: 0 !important;
+        color: inherit;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.3;
+        text-decoration: none;
+        outline: none;
+
+        span {
+            display: -webkit-box;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        &[aria-current="page"] {
+            background-color: var(--color-brand-secondary);
+            color: var(--color-brand-primary);
+            font-weight: 700;
+        }
+    }
+
+    // Accessibilité clavier
+    &:focus-within {
+        box-shadow: 0 0 0 2px var(--color-brand-primary);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.CSS_START_components_catalogs {
+    display: none;
+}
+
+.catalog_wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: start;
+    align-items: center;
+    gap: 50px;
+    width: 100%;
+    padding: 0;
+
+    @media screen and (width <= 800px) {
+        gap: 40px;
+    }
+
+    .catalog_container {
+        width: 260px;
+        height: 175px;
+        list-style-type: none;
+        position: relative;
+        transition: 200ms ease-in-out;
+
+        @include entry-card-color-variables(map.get($entry-card-colors-light, "gray"));
+        @include entry-card-color($entry-card-colors-light);
+
+        [data-theme="dark"] & {
+            @include entry-card-color-variables(map.get($entry-card-colors-dark, "gray"));
+            @include entry-card-color($entry-card-colors-dark);
+        }
+
+        [data-theme="system"] & {
+            @media (prefers-color-scheme: dark) {
+                @include entry-card-color-variables(map.get($entry-card-colors-dark, "gray"));
+                @include entry-card-color($entry-card-colors-dark);
+            }
+        }
+    }
+
+    .catalog_content {
+        border-radius: 6px;
+        border-width: 1px;
+        border-style: solid;
+        border-color: var(--entry-card-background-end);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        text-decoration: none;
+        box-shadow: 0 2px 15px rgb(0 0 0 / 0%);
+        transition: all 0.3s;
+        padding: 0;
+        background-color: var(--color-neutral-base);
+
+        &::after {
+            content: "";
+            width: inherit;
+            height: inherit;
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            border-radius: 6px;
+            border-right: 1px solid var(--entry-card-background-end);
+            border-top: 1px solid var(--entry-card-background-end);
+        }
+
+        .catalog_color_band {
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(135deg, var(--entry-card-background-start), var(--entry-card-background-end));
+            border-bottom: 1px solid var(--entry-card-background-end);
+            position: absolute;
+            top: 2px;
+            pointer-events: none;
+        }
+
+        // svg {
+        //     width: 101%;
+        //     position: absolute;
+        //     top: 1px;
+        //     left: 1px;
+        //     padding: 0;
+        // }
+
+        .catalog_title {
+            position: absolute;
+            top: 25px;
+            left: 30px;
+            display: block;
+
+            svg,
+            .catalog_icon_image {
+                width: 30px;
+                height: 30px;
+                margin-bottom: 30px;
+                background-color: var(--color-neutral-base);
+                padding: 11px;
+                border-radius: 50%;
+                position: absolute;
+                top: 0;
+                left: -10px;
+            }
+
+            svg {
+                color: color-mix(in srgb, var(--entry-card-background-end) 80%, black);
+
+
+            }
+
+            .catalog_icon_image {
+                box-sizing: content-box;
+                object-fit: contain;
+            }
+
+            p {
+                position: relative;
+                padding-right: 10px;
+                top: 35px;
+                left: -10px;
+                color: var(--color-text-primary);
+                font-size: 14px;
+                font-weight: 600;
+                overflow-wrap: anywhere;
+                overflow: hidden;
+                display: -webkit-box;
+                -webkit-line-clamp: 4;
+                line-clamp: 4;
+                -webkit-box-orient: vertical;
+            }
+        }
+    }
+
+    .button_edit,
+    .button_delete,
+    .button_login,
+    .button_favorites {
+        position: absolute;
+        bottom: 10px;
+        color: var(--color-brand-primary);
+        transition: 200ms ease-in-out;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        height: 18px;
+        width: 18px;
+        padding: 5px;
+        box-sizing: content-box;
+
+        &:hover {
+            border: 1px solid var(--color-brand-primary);
+            background-color: var(--color-brand-secondary);
+        }
+    }
+
+    .button_favorites {
+        top: 10px;
+        right: 10px;
+    }
+
+    .button_login {
+        right: 77px;
+    }
+
+    .button_edit {
+        right: 45px;
+    }
+
+    .button_delete {
+        right: 15px;
+        height: 16px;
+        width: 16px;
+    }
+}
+
+.catalog_color_picker {
+    display: flex;
+    flex-wrap: wrap;
+    width: fit-content;
+    margin-top: 20px;
+    background-color: var(--color-button-hover);
+    padding: 2px;
+    gap: 1px;
+    border: 1px solid var(--color-gray-900);
+    border-radius: 6px;
+
+    &:has(input:focus) {
+        @include mx.R2_MIXIN_FOCUS_OUTLINE;
+    }
+
+    >div {
+        input {
+            position: absolute;
+            z-index: -1;
+        }
+    }
+}
+
+.catalog_color_swatch {
+    z-index: 20;
+    width: 25px;
+    height: 25px;
+    margin: 0;
+    border: 1px solid var(--color-neutral-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    cursor: pointer;
+    color: var(--entry-card-background-end);
+    background: linear-gradient(135deg, var(--entry-card-background-start), var(--entry-card-background-end));
+
+    @include entry-card-color-variables(map.get($entry-card-colors-light, "gray"));
+    @include entry-card-color($entry-card-colors-light);
+
+    [data-theme="dark"] & {
+        @include entry-card-color-variables(map.get($entry-card-colors-dark, "gray"));
+        @include entry-card-color($entry-card-colors-dark);
+    }
+
+    [data-theme="system"] & {
+        @media (prefers-color-scheme: dark) {
+            @include entry-card-color-variables(map.get($entry-card-colors-dark, "gray"));
+            @include entry-card-color($entry-card-colors-dark);
+        }
+    }
+
+    &[data-selected] {
+        border: 1px solid var(--color-gray-900);
+    }
+
+    svg {
+        width: 16px;
+        height: 16px;
+        color: var(--color-text-primary);
+    }
+}
+
+.entryList {
+    &_ul {
+        list-style-type: none;
+        padding: 10px 0 0;
+        display: flex;
+        flex-flow: wrap;
+        margin: 0;
+        justify-content: left;
+        gap: 20px;
+    }
+
+    &_item {
+        @include entry-card-base;
+
+        justify-content: center;
+        width: 200px;
+        min-height: 56px;
+        background: var(--entry-card-background-start);
+        border: 1px solid color-mix(in srgb, var(--entry-card-background-end) 55%, transparent);
+
+        a {
+            justify-content: center;
+            padding: 8px 14px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        &:hover {
+            transform: translateY(-2px);
+            border-color: var(--entry-card-background-end);
+            box-shadow: 0 6px 16px rgb(0 0 0 / 8%);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+
+    &_item_list {
+    @include entry-card-base;
+
+    justify-content: flex-start;
+    width: 250px;
+    min-height: 56px;
+    background: transparent;
+    border: 1px solid var(--color-gray-300);
+
+    a {
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 8px 12px;
+        text-align: left;
+
+        // Pastille avec l'initiale
+        .entryNumber {
+            display: flex;
+            flex: none;
+            align-items: center;
+            justify-content: center;
+            max-width: 34px;
+            height: 34px;
+            padding: 0 5px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1;
+            background: var(--entry-card-background-start);
+            // plus sombre en clair, plus clair en sombre
+            color: color-mix(in srgb, var(--entry-card-background-end) 45%, currentcolor);
+            -webkit-line-clamp: unset;
+                    line-clamp: unset;
+            overflow: hidden;
+        }
+
+        // Le titre prend la place restante
+        .entryTitle {
+            flex: 1;
+            min-width: 0;
+        }
+
+        // Le nombre d'éléments reste compact
+        .numberOfItems {
+            flex: none;
+            font-size: 12px;
+            color: var(--color-gray-500);
+        }
+
+        // Chevron à droite, en CSS pur
+        &::after {
+            content: "";
+            flex: none;
+            width: 7px;
+            height: 7px;
+            margin-right: 2px;
+            border-top: 2px solid var(--color-gray-400);
+            border-right: 2px solid var(--color-gray-400);
+            transform: rotate(45deg);
+            transition:
+                transform 0.15s ease,
+                border-color 0.15s ease;
+        }
+    }
+
+    &:hover {
+        background: color-mix(in srgb, var(--entry-card-background-start) 45%, transparent);
+        border-color: var(--entry-card-background-end);
+
+        a::after {
+            transform: translateX(2px) rotate(45deg);
+            border-color: var(--entry-card-background-end);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        a::after {
+            transition: none;
+        }
+    }
+}
+}
+
+.col_filter .entryList_ul {
+    gap: unset;
+
+    .entryList_item {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: 35px;
+        border-color: transparent;
+        background: transparent;
+
+        a {
+            min-width: 0;
+            height: auto;
+            padding: 8px 15px;
+            justify-content: unset;
+
+            span {
+                display: block;
+                max-height: none;
+                overflow: visible;
+                -webkit-line-clamp: unset;
+                line-clamp: unset;
+                overflow-wrap: anywhere;
+            }
+
+            >span:first-child {
+                min-width: 0;
+            }
+
+            .numberOfItems {
+                flex-shrink: 0;
+                white-space: nowrap;
+            }
+
+            &:hover {
+                background-color: unset;
+            }
+        }
+
+        &::after {
+            border: none;
+        }
+
+        &:hover {
+            background-color: var(--color-brand-secondary) !important;
+        }
+    }
+}
+
+.catalog_infos_text {
+    margin-bottom: 30px;
+    font-size: 14px;
+    max-width: 750px;
+
+    a {
+        color: var(--color-brand-primary);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+
+        svg {
+            width: 14px;
+        }
+    }
+}
+
+.catalog_favorite_icon_false,
+.catalog_favorite_icon_true {
+    stroke: var(--color-brand-primary);
+    width: 20px;
+    height: 20px;
+    right: 5px;
+    z-index: 1000;
+}
+
+.catalog_favorite_icon {
+    &_false {
+        color: transparent;
+    }
+
+    &_true {
+        color: var(--color-brand-primary);
+    }
+}
+
+.modal_dialog_body {
+    .catalog_favorite_icon_false,
+    .catalog_favorite_icon_true {
+        position: relative;
+        left: unset;
+        top: unset;
+        right: unset;
+    }
+}
+
+.catalog_breadcrumbSearch_Wrapper {
+    @include entry-card-color-variables(map.get($entry-card-colors-light, "gray"));
+    @include entry-card-color($entry-card-colors-light);
+
+    [data-theme="dark"] & {
+        @include entry-card-color-variables(map.get($entry-card-colors-dark, "gray"));
+        @include entry-card-color($entry-card-colors-dark);
+    }
+
+    [data-theme="system"] & {
+        @media (prefers-color-scheme: dark) {
+            @include entry-card-color-variables(map.get($entry-card-colors-dark, "gray"));
+            @include entry-card-color($entry-card-colors-dark);
+        }
+    }
+
+    container-type: inline-size;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--entry-card-background-start);
+    padding: 15px;
+    min-height: 40px;
+    margin-bottom: 40px;
+    flex-wrap: nowrap;
+    gap: 16px 24px;
+    z-index: 1000;
+    position: relative;
+    border-radius: 5px;
+
+    > nav {
+        flex: 1 1 auto;
+    }
+}
+
+@media (width <= 936px) {
+    .catalog_breadcrumbSearch_Wrapper {
+        flex-wrap: wrap;
+    }
+}
+
+form.opds_search_form[role="search"] {
+    display: flex;
+    flex: 0 1 300px;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    max-width: 100%;
+    height: auto !important;
+    margin-left: auto;
+    background-color: transparent;
+
+    > label {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    > nav {
+        // Basis 0: a long title must not push the search field onto a new row.
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    &:has(input:focus) {
+        outline: none !important;
+    }
+
+    &:has(input:disabled) {
+        display: none;
+    }
+}
+
+// OPDS catalog search (SearchForm.tsx).
+// Wide: the field is always visible on the header row.
+// Narrow (< 640px): it collapses behind a magnifier toggle and, once open,
+// takes a full-width second row under the breadcrumb.
+.catalog_search {
+    flex: 0 1 340px;
+    min-width: 220px;
+    margin-left: auto;
+
+    .form_group {
+        width: 100%;
+        height: 36px;
+        background-color: var(--color-neutral-base);
+    }
+}
+
+.catalog_search_toggle {
+    display: none;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-left: auto;
+    padding: 0;
+    border: 1px solid var(--color-gray-950);
+    border-radius: 6px;
+    background-color: var(--color-neutral-base);
+    color: var(--color-gray-950);
+
+    svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    &[aria-expanded="true"] {
+        border-color: var(--color-brand-primary);
+        background-color: var(--color-brand-secondary);
+        color: var(--color-brand-primary);
+    }
+
+    &:focus-visible {
+        outline: var(--color-brand-primary) solid 2px;
+        outline-offset: 2px;
+    }
+}
+
+@container (width < 640px) {
+    .catalog_search_toggle {
+        display: flex;
+    }
+
+    .catalog_search {
+        flex-basis: 100%;
+        min-width: 0;
+        margin-left: 0;
+
+        &[data-open="false"] {
+            display: none;
+        }
+    }
+}
+
+.catalog_search_srOnly {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.numberOfItems {
+
+    // position: absolute;
+    top: 5px;
+    right: 5px;
+    font-size: 12px;
+    font-weight: 400;
+    margin-left: 5px;
+}
+
+.noPublication {
+
+    // width: 100%;
+    border: 1px solid var(--color-brand-primary);
+    background-color: var(--color-brand-secondary);
+    font-size: 16px;
+    padding: 5px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    svg {
+        width: 16px;
+        color: var(--color-brand-primary);
+    }
+}
+
+main.opds_browser {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+
+    > .opds_header,
+    > .catalog_breadcrumbSearch_Wrapper {
+        flex-shrink: 0;
+    }
+}
+
+.opds_browserResults {
+    container-type: inline-size;
+    overflow: auto;
+    flex: 1;
+    min-height: 0;
+    padding: 0;
+    position: relative;
+    padding-right: 25px;
+    margin: 2px 2px 20px;
+
+    .button_transparency {
+        margin: 4px;
+    }
+
+    @include mx.scrollbar_styling;
+
+    .loader {
+        margin: 20%;
+    }
+
+    .row {
+        margin-right: 0;
+    }
+
+    .col_filter {
+        flex-basis: clamp(220px, 40%, 300px);
+    }
+
+    .col_filter+.col {
+        min-width: 0;
+    }
+}
+
+@container (width <= 700px) {
+    .opds_browserResults .col_filter+.col {
+        .card_wrapper {
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+
+            >* {
+                margin-right: 0;
+            }
+
+            .card_substitute {
+                display: none;
+            }
+        }
+
+    }
+}
+
+.opds_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+
+    &_actions {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+
+        .button_secondary_blue {
+            text-decoration: none;
+
+            svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            p {
+                margin: 0;
+                padding: 0 10px;
+                font-size: 14px;
+            }
+        }
+    }
+}
+
+.CSS_END_components_catalogs {
+    display: none;
+}

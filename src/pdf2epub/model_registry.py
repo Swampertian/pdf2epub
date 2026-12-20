@@ -71,7 +71,6 @@ class ModelRegistry:
     def marker_models(self) -> MarkerModels:
         if self._marker_models is None:
             self._drop_enhancer()
-            # marker reads the device when it is first imported, i.e. on the first load.
             extraction.use_device(self._device)
             log.info("Loading marker models")
             self._marker_models = self._marker_loader()

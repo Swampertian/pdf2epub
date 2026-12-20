@@ -84,7 +84,8 @@ class ConversionResult:
 
 def select_pages(pdf_path: Path, selection: PageSelection) -> list[int] | None:
     """0-based page indices to convert, or None for every page."""
-    page_count = extraction.pdf_page_count(pdf_path) if selection.start_page else None
+    page_count = (extraction.pdf_page_count(pdf_path)
+                  if selection.start_page or selection.max_pages is not None else None)
     pages = extraction.page_range(selection.start_page, selection.max_pages, page_count)
     if pages == []:
         raise ValueError(f"start page {selection.start_page} is past the last page ({page_count} pages)")

@@ -31,7 +31,6 @@ TILE_PAD = 16       # context around each tile, discarded after inference
 
 
 def cache_dir() -> Path:
-    """$PDF2EPUB_CACHE_DIR, else $XDG_CACHE_HOME/pdf2epub, else ~/.cache/pdf2epub."""
     if os.environ.get("PDF2EPUB_CACHE_DIR"):
         return Path(os.environ["PDF2EPUB_CACHE_DIR"])
     return Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "pdf2epub"

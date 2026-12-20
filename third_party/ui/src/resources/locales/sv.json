@@ -1,0 +1,1539 @@
+{
+    "accessibility": {
+        "annotationNote": "Anteckning",
+        "bookMenu": "Meny",
+        "bookmarkNote": "Bokmärkesanteckning",
+        "cancelDownload": "Avbryt nedladdning: {{- title}}",
+        "closeDialog": "Stäng",
+        "closeNotification": "Stäng notis",
+        "copyNotificationInstruction": "Kopiera notis",
+        "decreaseSetting": "Minska {{- setting}}",
+        "downloadProgress": "Nedladdningsförlopp: {{- title}}",
+        "downloadProgressUnknown": "Kan inte avgöra nedladdningsförloppet.",
+        "editTag": "Redigera etikett: {{- tag}}",
+        "favoriteCatalog": "Favoritkatalog: {{- title}}",
+        "increaseSetting": "Öka {{- setting}}",
+        "leftSlideButton": "Gå till vänster",
+        "loading": "Laddar…",
+        "mainContent": "huvudinnehåll",
+        "notificationCopied": "Kopierad till urklipp:",
+        "notificationCopyFailed": "Kunde inte kopiera notis",
+        "printPage": "Sida {{page}}",
+        "publicationDetails": "{{- field}}: {{- title}}",
+        "resetSetting": "Återställ {{- setting}}",
+        "rightSlideButton": "Gå till höger",
+        "searching": "Söker…",
+        "skipLink": "Hoppa till innehåll",
+        "toolbar": "verktygsfält"
+    },
+    "apiapp": {
+        "documentation": "Thorium-dokumentation",
+        "howItWorks": "Hur fungerar det?",
+        "informations": "I Frankrike erbjuder många offentliga bibliotek en maskinläsbar katalog (liknande OPDS men inte identisk), som låter låntagare ladda ner digitala böcker från sin bokhylla. Med denna teknik i Thorium Reader så kan du ladda ner e-böcker och ljudböcker för omedelbar läsning.\nDet är enkelt att ansluta ditt konto från ett franskt offentligt bibliotek? Skriv namnet på en fransk stad eller ett biblioteket i sökfältet och tryck på sökknappen. Välj ett bibliotek från träfflistan och tryck på \"Lägg till\". Klicka på biblioteket du just lagt till på katalogsidan, och ett inloggningsformulär visas. Ange ditt användarnamn/e-postadress och lösenord, och tryck på Logga in. Du kan nu se innehållet i din personliga bokhylla, där du kan ladda ner och läsa de e-böcker och ljudböcker du lånat.",
+        "noLibraryFound": "Inget bibliotek hittades ({{- name}})"
+    },
+    "app": {
+        "edit": {
+            "copy": "Kopiera",
+            "cut": "Klipp ut",
+            "paste": "Klistra in",
+            "print": "Skriv ut",
+            "redo": "Gör om",
+            "selectAll": "Markera allt",
+            "title": "Redigera",
+            "undo": "Ångra"
+        },
+        "hide": "Dölj {{- appName}}",
+        "quit": "Avsluta {{- appName}}",
+        "session": {
+            "exit": {
+                "askBox": {
+                    "button": {
+                        "no": "Nej",
+                        "yes": "Ja"
+                    },
+                    "help": "Välj detta om du vill att läsfönster som är öppna när du stänger programmet ska öppnas automatiskt vid nästa start.",
+                    "message": "Spara och återställ sessionen",
+                    "title": "Spara session?"
+                }
+            }
+        },
+        "update": {
+            "message": "Ny version tillgänglig, klicka för mer information.",
+            "title": "{{- appName}}-programuppdatering.",
+            "whatsnew": "En ny version har installerats. Klicka för att få mer information"
+        },
+        "window": {
+            "showLibrary": "Visa bokhylla",
+            "trayHint": "{{- appName}} körs fortfarande i meddelandefältet. Klicka på ikonen för att visa biblioteksfönstret.",
+            "trayTooltip": "{{- appName}} – klicka för att visa eller dölja biblioteksfönstret"
+        }
+    },
+    "catalog": {
+        "AddToFavorites": "Lägg till i favoriter",
+        "about": {
+            "title": "Om {{- appName}}"
+        },
+        "addBookToLib": "Importera",
+        "addTags": "Lägg till etikett",
+        "addTagsButton": "Lägg till",
+        "allBooks": "Alla böcker",
+        "bookInfo": "Om boken",
+        "column": {
+            "ascending": "stigande",
+            "descending": "fallande",
+            "unsorted": "osorterat"
+        },
+        "customization": {
+            "fallback": {
+                "description": "Profilen saknar beskrivning",
+                "publications": "Profilpublikationer",
+                "screen": "Ingen titel",
+                "title": "Profilnamn"
+            }
+        },
+        "delete": "Ta bort",
+        "deleteBook": "Ta bort",
+        "deleteTag": "Ta bort etikett",
+        "description": "Beskrivning",
+        "downloaded": "Nedladdad",
+        "emptyTagList": "Inga böcker med etiketter.",
+        "entry": {
+            "continueReading": "Fortsätt läsa",
+            "lastAdditions": "Nyligen tillagt"
+        },
+        "export": "Spara som",
+        "exportAnnotation": "Exportera anteckningar",
+        "format": "Format",
+        "importAnnotation": "Importera anteckningar",
+        "lang": "Språk",
+        "lastRead": "Senast läst",
+        "logout": "Logga ut",
+        "missing": "Filer saknas",
+        "missingUnavailableDescription": "Den här boken kan inte öppnas eftersom de lagrade filerna inte går att komma åt. Importera boken igen, eller gå till inställningar och sedan Lagring för att lägga till eller redigera extra lagring.",
+        "moreInfo": "Information om boken",
+        "myBooks": "Mina böcker",
+        "noPublicationHelpL1": "Dra och släpp filer här",
+        "noPublicationHelpL2": "eller använd \"{{- importTitle }}\" knappen ovan.",
+        "noPublicationHelpL3": "LCP-skyddade filer stöds.",
+        "noPublicationHelpL4": "Filformat som stöds:",
+        "numberOfPages": "Antal sidor",
+        "opds": {
+            "auth": {
+                "alternativeLogin": "Alternativ inloggning",
+                "cancel": "Avbryt",
+                "external": "Loginsidan kommer att öppnas i din webbläsare. Följ instruktionerna. Efter att du har loggat in så kommer du att komma tillbaka till det här programmet.",
+                "externalBrowserInstructions": "Klicka på länken om webbläsaren inte öppnas automatiskt.",
+                "fallback": "Vid inloggningsproblem med standardmetoden (i webbläsare), försök igen med den alternativa inbyggda metoden i appen.",
+                "login": "Logga in",
+                "openExternalBrowser": "Öppna extern webbläsare",
+                "password": "Lösenord",
+                "register": "Registrera dig",
+                "retry": "Försök igen",
+                "unauthorized": "Obehörig",
+                "username": "Användarnamn/e-postadress"
+            },
+            "info": {
+                "availableSince": "Sedan {{- date}}",
+                "availableState": {
+                    "available": "Tillgänglig",
+                    "ready": "Klar",
+                    "reserved": "Reserverad",
+                    "unavailable": "Otillgänglig",
+                    "unknown": "Okänt"
+                },
+                "availableUntil": "Till {{- date}}",
+                "copyAvalaible": "Tillgänglig",
+                "copyTotal": "Antal exemplar",
+                "holdPosition": "Din plats i reservationskön",
+                "holdTotal": "Reserverade",
+                "numberOfItems": "Antal exemplar",
+                "priveValue": "Pris",
+                "state": "Status"
+            }
+        },
+        "openFolder": "Öppna mapp",
+        "publisher": "Utgivare",
+        "readBook": "Läs",
+        "released": "Publicerad den",
+        "removeFromFavorites": "Ta bort från favoriter",
+        "selectTableHeaders": "Välj kolumner att visa",
+        "sort": "Sortera efter",
+        "tag": "Etikett",
+        "tags": "Etiketter",
+        "update": "Redigera",
+        "userProfile": {
+            "available": "Tillgängligt: {{count}}",
+            "edit": "Redigera användarprofil",
+            "holds": "Reservationer",
+            "loading": "Läser in konto…",
+            "loans": "Lån",
+            "title": "Konto",
+            "unavailable": "Information om profilen är inte tillgänglig."
+        }
+    },
+    "dialog": {
+        "annotations": {
+            "descAuthor": "av {{- author}}",
+            "descCreator": "skapad(e) av",
+            "descList_one": "{{- count}} anteckning {{- creator}} kommer att importeras till {{- title}} {{- author}}",
+            "descList_other": "{{- count}} anteckningar {{- creator}} kommer att importeras till {{- title}} {{- author}}",
+            "descNewer_one": "Konflikter: {{- count}} nyare anteckning",
+            "descNewer_other": "Konflikter: {{- count}} nyare anteckningar",
+            "descOlder_one": "Konflikter: {{- count}} äldre anteckning",
+            "descOlder_other": "Konflikter: {{- count}} äldre anteckningar",
+            "descTitle": "Anteckningarnas titel: ",
+            "importAll": "Importera alla anteckningar",
+            "importWithoutConflict": "Importera anteckningar utan konflikter",
+            "origin": "Källa: {{- title}} {{- author}}",
+            "title": "Vill du importera de här anteckningarna?"
+        },
+        "cancel": "Avbryt",
+        "customization": {
+            "splashscreen": {
+                "dontShow": "Visa inte igen",
+                "fallbackWelcomeScreen": "Det finns ingen välkomstskärm",
+                "state": "Status: {{- state}}",
+                "title": "Tilldelar och aktiverar anpassningsprofil"
+            }
+        },
+        "deleteAnnotations": "Ta bort anteckningar?",
+        "deleteAnnotationsText_one": "Vill du ta bort {{- count}} anteckning?",
+        "deleteAnnotationsText_other": "Vill du ta bort {{- count}} anteckningar?",
+        "deleteBookmarks": "Radera bokmärken?",
+        "deleteBookmarksText_one": "Vill du ta bort {{- count}} bokmärke?",
+        "deleteBookmarksText_other": "Vill du ta bort {{- count}} bokmärken?",
+        "deleteFeed": "Vill du ta bort den här katalogen?",
+        "deletePublication": "Vill du ta bort den här boken?",
+        "deletePublicationWithNotes": "Varning: Det finns anteckningar och/eller bokmärken som också kommer att tas bort! (Om du vill behålla dem så måste du exportera anteckningar och bokmärken innan du tar bort boken)",
+        "import": "Vill du importera följande filer:",
+        "importError": "Det uppstod ett fel, kontrollera filformatet ({{acceptedExtension}})",
+        "renew": "Vill du förnya lånet?",
+        "return": "Vill du lämna tillbaka den här boken?",
+        "yes": "Ja"
+    },
+    "error": {
+        "errorBox": {
+            "error": "Felmeddelande:",
+            "message": "Ett fel uppstod i {{- filename}}",
+            "title": "Internt {{- appName}}-fel"
+        }
+    },
+    "header": {
+        "allBooks": "Alla böcker",
+        "catalogs": "Kataloger",
+        "downloads": "Nedladdningar",
+        "fitlerTagTitle": "Filtrera efter etikett",
+        "gridTitle": "Galleri",
+        "home": "Bokhyllemeny",
+        "homeTitle": "Hem",
+        "importTitle": "Importera en bok",
+        "listTitle": "Tabell",
+        "myCatalogs": "Mina kataloger",
+        "refreshTitle": "Uppdatera",
+        "searchPlaceholder": "Sök",
+        "searchTitle": "Sök",
+        "settings": "Inställningar",
+        "settingsLabel": "Appinställningar",
+        "viewMode": "Visningsläge"
+    },
+    "library": {
+        "filter": {
+            "addFilters": "Lägg till filter",
+            "filterBy": "Filtrera efter",
+            "selectOption": "Välj ett alternativ"
+        },
+        "lcp": {
+            "hidePassphrase": "Dölj lösenordsfras",
+            "hint": "Tips:",
+            "open": "Öppna",
+            "password": "Lösenord",
+            "sentence": "Den här publikationen behöver ett LCP-lösenord för att kunna öppnas",
+            "showPassphrase": "Visa lösenordsfras",
+            "urlHint": "Har du glömt ditt lösenord? Här kan du få hjälp.",
+            "whatIsLcp?": "Vad är LCP?",
+            "whatIsLcpInfoDetails": "LCP står för \"Licensed Content Protection\".",
+            "whatIsLcpInfoDetailsLink": "För mer information, klicka på denna länk till EDRLabs webbplats."
+        },
+        "sorting": {
+            "addSorting": "Sortering",
+            "author": "Författare",
+            "language": "Språk",
+            "readingState": "Lässtatus",
+            "sortBy": "Sortera efter: ",
+            "title": "Titel"
+        }
+    },
+    "message": {
+        "annotations": {
+            "alreadyImported": "Alla anteckningar har redan importerats.",
+            "emptyFile": "Det finns inga anteckningar i filen.",
+            "nothing": "Det finns inga anteckningar tillgängliga för import, avbryter importen",
+            "success": "Importen lyckades."
+        },
+        "diagnostics": {
+            "category": "Kategori: {{- category}}",
+            "causedBy": "Orsakad av:",
+            "downloadSource": "Nedladdad från: {{- source}}",
+            "error": "Fel",
+            "httpStatus": "HTTP-status: {{- status}}",
+            "invalidUrl": "[ogiltig URL]",
+            "source": "Källa: {{- source}}",
+            "url": "URL: {{- url}}"
+        },
+        "download": {
+            "cancelled": "Nedladdning avbruten.",
+            "errors": {
+                "failed": "Nedladdning misslyckades.",
+                "hashMismatch": "Integritetskontroll för filen misslyckades. Förväntad SHA-256-hash: {{- expected}}, fick {{- actual}}.",
+                "httpGet": "HTTP-nedladdning misslyckades: {{- statusMessage}} ({{- statusCode}}) [{{- url}}]",
+                "invalidFilename": "Det tillfälliga filnamnet för den nedladdade filen är ogiltigt.",
+                "invalidLink": "Nedladdningslänken är ogiltig.",
+                "invalidTempDirectory": "Mappen för den tillfälliga nedladdningen är ogiltig.",
+                "lengthMismatch": "Integritetskontroll för den nedladdade filen misslyckades. Förväntade {{- expected}} bytes, fick {{- actual}} bytes.",
+                "pathMissing": "Sökvägen till den nedladdade filen saknas.",
+                "publicationLinkMissing": "Licensen innehåller inte en nedladdninglänk för boken.",
+                "readStreamMissing": "Nedladdningsströmmen går inte att nå.",
+                "streamClosed": "Nedladdningen avbröts innan den var komplett.",
+                "tooManyFilenameAttempts": "Kunde inte skapa ett unikt filnamn för den nedladdade filen: {{- path}}"
+            },
+            "failed": "Kunde inte ladda ner från \"{{- hostname}}\". Försök igen.",
+            "integrityFailed": "Nedladdningen från \"{{- hostname}}\" är inkomplett eller skadad. Försök igen.",
+            "saveFailed": "Kunde inte spara nedladdningen. Kontrollera att du har tillräckligt med utrymme och rättighet att spara filer.",
+            "startedWithTitle": "Laddar ner {{- title}}."
+        },
+        "import": {
+            "alreadyImport": "{{- title}} var redan importerad.",
+            "errors": {
+                "acquisitionUrlMissing": "Bokens nedladdnings-URL saknas eller är ogiltig.",
+                "cbzNoImages": "Det här CBZ-arkivet innehåller inga bilder i format som stöds.",
+                "contextMissing": "saknas",
+                "daisyConversionFailed": "Kunde inte konvertera DAISY-boken.",
+                "manifestContext": "Känner inte igen bokens manifest-@context på {{- url}}: {{- ctx}}",
+                "manifestImportFailed": "Kunde inte importera bokens manifest.",
+                "manifestInvalidJson": "Ogiltig JSON i bokens manifest på {{- url}}.",
+                "manifestMissing": "Bokens manifest saknas.",
+                "manifestNotFound": "Inget manifest hittades på {{- url}}.",
+                "manifestParsingFailed": "Kunde inte tolka bokens manifest på {{- url}}.",
+                "noImportResult": "Importen resulterade inte i en bok.",
+                "notImported": "Boken kunde inte läggas till i biblioteket.",
+                "profileAssetUrl": "Ogiltig bok-URL för profilen: {{- path}}",
+                "profileEmpty": "Den anpassade profilens ZIP-arkiv är tomt.",
+                "profileEntryMissing": "Boken hittades inte i den anpassade profilen: {{- path}}",
+                "profileMissing": "Hittade inte den anpassade profilen: {{- id}}",
+                "profileNotZip": "Den anpassade profilen är inte ett ZIP-arkiv."
+            },
+            "failed": "Kunde inte importera \"{{- name}}\".",
+            "invalidLicense": "Kunde inte importera \"{{- name}}\". Bokens licens är ogiltig.",
+            "invalidPublication": "Kunde inte importera \"{{- name}}\". Bokens manifest saknas.",
+            "lcpLicenseMalformed": "Felformaterad LCP-licens.",
+            "success": "Importen av {{- title}} är slutförd.",
+            "unsupportedFormat": "Kunde inte importera \"{{- name}}\". Det här filformatet stöds inte."
+        },
+        "notifications": {
+            "annotationImportFailed": "Kunde inte importera anteckningar. Kontrollera att filen är en giltig export av anteckningar.",
+            "annotationPublicationUnavailable": "Kunde inte importera anteckningar eftersom boken inte är tillgänglig. Försök att återimportera boken.",
+            "annotationStopPlayback": "Stoppa uppläsningen eller ljuduppspelning innan du skapar en anteckning.",
+            "authenticationFailed": "Kunde inte logga in till den här katalogen. Kontrollera din uppkoppling och försök igen.",
+            "catalogLinkFailed": "Kunde inte lägga till den här katalogen. Kontrollera länken och din uppkoppling.",
+            "catalogUpdateFailed": "Kunde inte uppdatera den här katalogen. Kontrollera inställningarna för den och försök igen.",
+            "copyLimit": "Texten i den här boken får inte kopieras fler gånger.",
+            "deleteFailed": "Kunde inte ta bort den här boken. Försök igen.",
+            "exportFailed": "Kunde inte exportera den här boken. Kontrollera destinationen och tillgängligt diskutrymme.",
+            "openFileFailed": "Kunde inte öppna den här filen. Kontrollera att den är tillgänglig och att den använder ett format som stöds.",
+            "openLinkFailed": "Kunde inte öppna länken till den här boken. Kontrollera länken och försök igen.",
+            "printLimit": "Den här boken får inte skrivas ut fler gånger.",
+            "profileActivationFailed": "Kunde inte aktivera den här profilen. Kontrollera profilens paket eller kontakta den som skapat den.",
+            "profileBusy": "Det pågår redan en profiloperation. Vänta på att den blir klar, och försök sedan igen.",
+            "profileDeleteFailed": "",
+            "profileOlderVersion": "",
+            "profileProvisionFailed": "Kunde inte installera den här profilen. Kontrollera profilens paket eller kontakta den som skapat den.",
+            "profileTimeout": "Det tog för lång tid att installera profilen. Kontrollera din uppkoppling och försök igen.",
+            "profileVersionConflict": "",
+            "publicationUnavailable": "Den här boken är inte tillgänglig. Försök importera den igen.",
+            "readingPositionFailed": "Kunde inte bestämma din läsposition. Försök igen.",
+            "recoveryPartialFailure": "Återskapade {{- recovered}} böcker; {{- failed}} böcker kunde inte återskapas.",
+            "renewFailed": "Kunde inte förlänga den här lånet. Försök igen eller kontakta ditt bibliotek.",
+            "returnFailed": "Kunde inte återlämna det här lånet. Försök igen eller kontakta ditt bibliotek.",
+            "storageRefreshFailed": "Inställningen för lagring sparades, men biblioteket kunde inte uppdateras. Försök ladda om biblioteket.",
+            "tagsFailed": "Kunde inte spara bokens etiketter. Försök igen."
+        },
+        "open": {
+            "failed": "Kunde inte öppna den här boken.",
+            "folderNotFound": "Mappen för boken kan inte hittas. Importera den igen eller ändra i Inställningar > Lagring.",
+            "missingLicense": "Kunde inte öppna den här boken. Den är krypterad men LCP-licensen saknas."
+        },
+        "storage": {
+            "recovery": {
+                "failure": "Kunde inte återskapa böcker.",
+                "success_one": "{{- count}} bok återskapad.",
+                "success_other": "{{- count}} böcker återskapade."
+            },
+            "removed": "Mappen för boken borttagen.",
+            "updateFailed": "Kunde inte uppdatera bokens mapp: {{- message}}",
+            "updated": "Mappen för boken uppdaterad."
+        },
+        "wipeData": "Inloggningsdata rensades (åtkomstnycklar och kakor)"
+    },
+    "opds": {
+        "addForm": {
+            "addButton": "Lägg till",
+            "name": "Namn:",
+            "namePlaceholder": "Namn",
+            "url": "Länk:",
+            "urlPlaceholder": "Länk"
+        },
+        "addFormApiapp": {
+            "title": "Lägg till bibliotek"
+        },
+        "addMenu": "Lägg till ett OPDS-flöde",
+        "breadcrumbRoot": "Kataloger",
+        "browserMenu": {
+            "history": "Historik",
+            "options": "Kataloginställningar",
+            "profile": "Användarprofil",
+            "wishlist": "Önskelista"
+        },
+        "color": {
+            "blue": "Blå",
+            "gray": "Grå",
+            "green": "Grön",
+            "orange": "Orange",
+            "pink": "Rosa",
+            "purple": "Lila",
+            "red": "Röd",
+            "title": "Katalogfärg",
+            "yellow": "Gul"
+        },
+        "documentation": "OPDS officiella webbplats",
+        "empty": "Ingen bok hittades",
+        "firstPage": "Första",
+        "informations": "Föreställ dig en värld där du kan utforska och ladda ner digitala publikationer från offentliga bibliotek och digitala bokhandlar med bara några få klick. Det är precis vad katalogformatet Open Publication Distribution System (OPDS) erbjuder. Med OPDS kan du navigera genom kataloger från olika e-boksleverantörer, registrera dig, låna, köpa en publikation eller besöka din personliga bokhylla. Du kan till och med ladda ner en e-bok eller ljudbok direkt till Thorium Reader för omedelbar läsning.\nSå, hur hittar du en OPDS-katalog? Det är enkelt. Leta efter en länk (URL) som leder till katalogen. Kopiera denna URL till länkfältet ovan. Tänk på att det inte finns någon central plats för alla aktiva OPDS-kataloger. Du måste kontakta ditt föredragna bibliotek eller bokhandlare och be om deras OPDS-katalog-URL. Om du är osäker på var du ska börja, har Wikipedia några register över OPDS-kataloger på olika språk som kan vara till hjälp.\nI namnfältet kan du ange ett valfritt namn för att enkelt identifiera flödet i Thorium Reader.",
+        "lastPage": "Sista",
+        "menu": {
+            "aboutBook": "Om boken",
+            "addExtract": "Importera utdrag",
+            "cancelHold": "Ta bort reservation",
+            "cancelHoldError": "Kunde inte ta bort den här reservationen. Försök igen.",
+            "goBuyBook": "Köp den här boken",
+            "goLoanBook": "Låna den här boken",
+            "goRevokeLoanBook": "Återkalla lånet",
+            "goSubBook": "Prenumerera",
+            "placeHold": "Reservera"
+        },
+        "network": {
+            "error": "Kunde inte nå OPDS-flödet",
+            "noInternet": "Ingen internetuppkoppling",
+            "noInternetMessage": "Kontrollera nätverkssladden, modemet, routern eller det trådlösa nätverket",
+            "reject": "Ett oväntat fel uppstod!",
+            "timeout": "Inget svar från nätverket, försök igen senare"
+        },
+        "next": "Nästa",
+        "previous": "Föregående",
+        "registry": {
+            "empty": "Hittade ingen katalog.",
+            "error": "Kunde inte söka i registret. Försök igen.",
+            "loading": "Söker i katalogerna…",
+            "title": "Sök i kataloger"
+        },
+        "resumeBrowsing": "Fortsätt bläddra",
+        "shelf": "Hylla",
+        "updateForm": {
+            "name": "Namn:",
+            "title": "Redigera OPDS-flödet",
+            "updateButton": "Redigera",
+            "url": "Länk:"
+        },
+        "whatIsOpds": "Vad är OPDS?"
+    },
+    "publ-a11y-display-guide": {
+        "accessibility-summary": {
+            "accessibility-summary-title": "Kompletterande information om tillgänglighet"
+        },
+        "additional-accessibility-information": {
+            "additional-accessibility-information-aria": {
+                "compact": "Innehåller ARIA-roller",
+                "descriptive": "Innehållet har försetts med ARIA-roller för att tydliggöra strukturen och underlätta navigering"
+            },
+            "additional-accessibility-information-audio-descriptions": {
+                "compact": "Syntolkning",
+                "descriptive": "Syntolkning"
+            },
+            "additional-accessibility-information-braille": {
+                "compact": "Punktskrift",
+                "descriptive": "Punktskrift"
+            },
+            "additional-accessibility-information-full-ruby-annotations": {
+                "compact": "Fullständiga ruby-annoteringar",
+                "descriptive": "Fullständiga ruby-annoteringar"
+            },
+            "additional-accessibility-information-high-contrast-between-foreground-and-background-audio": {
+                "compact": "Hög kontrast mellan förgrundsljud och bakgrundsljud",
+                "descriptive": "Hög kontrast mellan förgrundsljud och bakgrundsljud"
+            },
+            "additional-accessibility-information-high-contrast-between-text-and-background": {
+                "compact": "Hög kontrast mellan text och bakgrund",
+                "descriptive": "Hög kontrast mellan text och bakgrund"
+            },
+            "additional-accessibility-information-large-print": {
+                "compact": "Storstil",
+                "descriptive": "Storstil"
+            },
+            "additional-accessibility-information-page-breaks": {
+                "compact": "Innehåller sidnummer",
+                "descriptive": "Innehåller sidnummer från tryckt förlaga"
+            },
+            "additional-accessibility-information-ruby-annotations": {
+                "compact": "Vissa ruby-annoteringar",
+                "descriptive": "Vissa ruby-annoteringar"
+            },
+            "additional-accessibility-information-sign-language": {
+                "compact": "Teckenspråk",
+                "descriptive": "Teckenspråk"
+            },
+            "additional-accessibility-information-tactile-graphics": {
+                "compact": "Innehåller taktila bilder",
+                "descriptive": "Taktila bilder har lagts till för att tillgängliggöra visuella element för personer med synnedsättning"
+            },
+            "additional-accessibility-information-tactile-objects": {
+                "compact": "Taktila 3D-objekt",
+                "descriptive": "Taktila 3D-objekt"
+            },
+            "additional-accessibility-information-text-to-speech-hinting": {
+                "compact": "Innehåller uttalsinstruktioner för talsyntes",
+                "descriptive": "Innehåller uttalsinstruktioner för talsyntes"
+            },
+            "additional-accessibility-information-title": "Ytterligare tillgänglighetsinformation"
+        },
+        "conformance": {
+            "conformance-a": {
+                "compact": "Boken uppfyller tillgänglighetskrav på en grundläggande nivå",
+                "descriptive": "Boken anger att den uppfyller standarderna EPUB Accessibility och WCAG 2 nivå A"
+            },
+            "conformance-aa": {
+                "compact": "Boken uppfyller tillgänglighetskrav på en vedertagen nivå",
+                "descriptive": "Boken anger att den uppfyller standarderna EPUB Accessibility och WCAG 2 nivå AA"
+            },
+            "conformance-aaa": {
+                "compact": "Boken uppfyller tillgänglighetskrav över en vedertagen nivå",
+                "descriptive": "Boken anger att den uppfyller standarderna EPUB Accessibility och WCAG 2 nivå AAA"
+            },
+            "conformance-certifier": {
+                "compact": "Boken är certifierad av "
+            },
+            "conformance-certifier-credentials": {
+                "compact": "Certifierarens märkning är "
+            },
+            "conformance-details-certifier-report": {
+                "compact": "Se certifieringsrapporten för mer information"
+            },
+            "conformance-details-claim": {
+                "compact": "Boken anger att den uppfyller kraven enligt",
+                "descriptive": "Boken anger att den uppfyller kraven enligt"
+            },
+            "conformance-details-epub-accessibility-1-0": {
+                "compact": "EPUB Accessibility 1.0",
+                "descriptive": "EPUB Accessibility 1.0"
+            },
+            "conformance-details-epub-accessibility-1-1": {
+                "compact": "EPUB Accessibility 1.1",
+                "descriptive": "EPUB Accessibility 1.1"
+            },
+            "conformance-details-level-a": {
+                "compact": "nivå A",
+                "descriptive": "nivå A"
+            },
+            "conformance-details-level-aa": {
+                "compact": "nivå AA",
+                "descriptive": "nivå AA"
+            },
+            "conformance-details-level-aaa": {
+                "compact": "nivå AAA",
+                "descriptive": "nivå AAA"
+            },
+            "conformance-details-wcag-2-0": {
+                "compact": "WCAG 2.0"
+            },
+            "conformance-details-wcag-2-1": {
+                "compact": "WCAG 2.1",
+                "descriptive": "Web Content Accessibility Guidelines (WCAG) 2.1"
+            },
+            "conformance-details-wcag-2-2": {
+                "compact": "WCAG 2.2",
+                "descriptive": "Web Content Accessibility Guidelines (WCAG) 2.2"
+            },
+            "conformance-no": {
+                "compact": "Information saknas",
+                "descriptive": "Information saknas"
+            },
+            "conformance-title": "Tillgänglighetskrav",
+            "conformance-unknown-standard": {
+                "compact": "Det går inte att avgöra om boken uppfyller vedertagna tillgänglighetskrav",
+                "descriptive": "Det går inte att avgöra om boken uppfyller vedertagna tillgänglighetskrav"
+            }
+        },
+        "hazards": {
+            "hazards-flashing": {
+                "compact": "Blinkande innehåll",
+                "descriptive": "Boken har blinkande innehåll som kan vara skadligt för ljuskänsliga personer"
+            },
+            "hazards-flashing-none": {
+                "compact": "Inget blinkande innehåll",
+                "descriptive": "Boken har inget blinkande innehåll"
+            },
+            "hazards-flashing-unknown": {
+                "compact": "Förekomst av blinkande innehåll är okänd",
+                "descriptive": "Förekomst av blinkande innehåll är okänd"
+            },
+            "hazards-motion": {
+                "compact": "Simulerad rörelse",
+                "descriptive": "Publikationen innehåller simulerad rörelse som kan orsaka illamående"
+            },
+            "hazards-motion-none": {
+                "compact": "Ingen simulerad rörelse",
+                "descriptive": "Publikationen innehåller ingen simulerad rörelse"
+            },
+            "hazards-motion-unknown": {
+                "compact": "Förekomst av simulerad rörelse är okänd",
+                "descriptive": "Förekomst av simulerad rörelse är okänd"
+            },
+            "hazards-no-metadata": {
+                "compact": "Information saknas",
+                "descriptive": "Information saknas"
+            },
+            "hazards-none": {
+                "compact": "Inga risker",
+                "descriptive": "Boken innehåller inga risker"
+            },
+            "hazards-sound": {
+                "compact": "Ljud",
+                "descriptive": "Publikationen innehåller ljud som kan orsaka obehag"
+            },
+            "hazards-sound-none": {
+                "compact": "Inget ljud som kan orsaka obehag",
+                "descriptive": "Publikationen innehåller inget ljud som kan orsaka obehag"
+            },
+            "hazards-sound-unknown": {
+                "compact": "Förekomst av ljud som kan orsaka obehag är okänd",
+                "descriptive": "Förekomst av ljud som kan orsaka obehag är okänd"
+            },
+            "hazards-title": "Risker",
+            "hazards-unknown": {
+                "compact": "Förekomst av risker är okänd",
+                "descriptive": "Förekomst av risker är okänd"
+            }
+        },
+        "legal-considerations": {
+            "legal-considerations-exempt": {
+                "compact": "Åberopar ett undantag från vissa lagstadgade tillgänglighetskrav",
+                "descriptive": "Utgivaren åberopar ett undantag från vissa lagstadgade tillgänglighetskrav."
+            },
+            "legal-considerations-title": "Juridiska aspekter"
+        },
+        "navigation": {
+            "navigation-index": {
+                "compact": "Register",
+                "descriptive": "Register med länkar till innehållet"
+            },
+            "navigation-no-metadata": {
+                "compact": "Information saknas",
+                "descriptive": "Information saknas"
+            },
+            "navigation-page-navigation": {
+                "compact": "Gå till sida",
+                "descriptive": "Sidindelning för navigering enligt sidnummer i tryckt förlaga"
+            },
+            "navigation-structural": {
+                "compact": "Rubriker",
+                "descriptive": "Navigerbara element som rubriker eller tabeller"
+            },
+            "navigation-title": "Navigering",
+            "navigation-toc": {
+                "compact": "Innehållsförteckning",
+                "descriptive": "Innehållsförteckning med länkar till alla kapitel"
+            }
+        },
+        "rich-content": {
+            "rich-content-accessible-chemistry-as-latex": {
+                "compact": "Kemiska formler i LaTeX",
+                "descriptive": "Kemiska formler i tillgängligt format (LaTeX)"
+            },
+            "rich-content-accessible-chemistry-as-mathml": {
+                "compact": "Kemiska formler i MathML-format",
+                "descriptive": "Kemiska formler i tillgängligt format (MathML)"
+            },
+            "rich-content-accessible-math-as-latex": {
+                "compact": "Matematik i LaTeX-format",
+                "descriptive": "Matematiska formler i tillgängligt format (LaTeX)"
+            },
+            "rich-content-accessible-math-as-mathml": {
+                "compact": "Matematik i MathML-format",
+                "descriptive": "Matematiska formler i tillgängligt format (MathML)"
+            },
+            "rich-content-accessible-math-described": {
+                "compact": "Innehåller textbeskrivningar av matematik",
+                "descriptive": "Innehåller textbeskrivningar av matematik"
+            },
+            "rich-content-closed-captions": {
+                "compact": "Videos har undertext som går att stänga av",
+                "descriptive": "Videos som ingår i boken har undertexter som går att stänga av"
+            },
+            "rich-content-extended": {
+                "compact": "Informationsrika bilder har utökade bildbeskrivningar",
+                "descriptive": "Informationsrika bilder har utökade bildbeskrivningar"
+            },
+            "rich-content-open-captions": {
+                "compact": "Videoklipp har undertext som alltid är synlig",
+                "descriptive": "Videos som ingår i boken har undertext som alltid är synlig (öppna undertexter)"
+            },
+            "rich-content-title": "Berikat innehåll",
+            "rich-content-transcript": {
+                "compact": "Innehåller transkriptioner",
+                "descriptive": "Innehåller transkriptioner"
+            },
+            "rich-content-unknown": {
+                "compact": "Information saknas",
+                "descriptive": "Information saknas"
+            }
+        },
+        "ways-of-reading": {
+            "ways-of-reading-nonvisual-reading-alt-text": {
+                "compact": "Har bildbeskrivningar (alt-texter)",
+                "descriptive": "Har bildbeskrivningar (alt-texter) till bildmaterial"
+            },
+            "ways-of-reading-nonvisual-reading-no-metadata": {
+                "compact": "Information om icke-visuell läsbarhet saknas",
+                "descriptive": "Information om icke-visuell läsbarhet saknas"
+            },
+            "ways-of-reading-nonvisual-reading-none": {
+                "compact": "Kan inte läsas med uppläsningsfunktion eller punktskriftsskärm",
+                "descriptive": "Innehållet går inte att läsa med uppläsningsfunktion eller punktskriftsskärm"
+            },
+            "ways-of-reading-nonvisual-reading-not-fully": {
+                "compact": "Inte helt läsbart med uppläsningsfunktion eller punktskriftsskärm",
+                "descriptive": "Allt innehåll går inte att läsa med uppläsningsfunktion eller punktskriftsskärm"
+            },
+            "ways-of-reading-nonvisual-reading-readable": {
+                "compact": "Kan läsas med uppläsningsfunktion eller punktskriftsskärm",
+                "descriptive": "Allt innehåll går att läsa med uppläsningsfunktion eller punktskriftsskärm"
+            },
+            "ways-of-reading-prerecorded-audio-complementary": {
+                "compact": "Förinspelade ljudklipp",
+                "descriptive": "Innehåller förinspelade ljudklipp"
+            },
+            "ways-of-reading-prerecorded-audio-only": {
+                "compact": "Endast förinspelat ljud",
+                "descriptive": "Bok med ljud utan textalternativ"
+            },
+            "ways-of-reading-prerecorded-audio-synchronized": {
+                "compact": "Förinspelat ljud synkroniserat med texten",
+                "descriptive": "Hela innehållet finns tillgängligt som förinspelat ljud synkroniserat med texten"
+            },
+            "ways-of-reading-title": "Olika sätt att läsa",
+            "ways-of-reading-visual-adjustments-modifiable": {
+                "compact": "Utseendet kan justeras",
+                "descriptive": "Det går att justera text och layout i den utsträckning som läsprogrammet tillåter, till exempel typsnitt, storlek på text, avstånd mellan rader och stycken samt färg på text och bakgrund"
+            },
+            "ways-of-reading-visual-adjustments-unknown": {
+                "compact": "Information om möjlighet att justera utseende saknas",
+                "descriptive": "Information om möjlighet att justera utseende saknas"
+            },
+            "ways-of-reading-visual-adjustments-unmodifiable": {
+                "compact": "Utseendet kan inte ändras",
+                "descriptive": "Text och sidlayout kan inte ändras eftersom läsupplevelsen är nära en tryckt version, men lässystem kan erbjuda zoom-alternativ"
+            }
+        }
+    },
+    "publication": {
+        "accessibility": {
+            "accessModeSufficient": {
+                "textual": "Allt innehåll kan läsas med talsyntes eller med punktskriftsskärm"
+            },
+            "accessibilityFeature": {
+                "alternativeText": "Har bildbeskrivningar",
+                "displayTransformability": "Utseende på text och layout kan anpassas",
+                "longDescription": "Fullständiga bildbeskrivningar",
+                "printPageNumbers": "Innehåller sidnumrering från den tryckta förlagan",
+                "readingOrder": "Innehåller en läsordning",
+                "synchronizedAudioText": "Synkroniserat text och ljud",
+                "tableOfContents": "Innehåller innehållsförteckning"
+            },
+            "accessibilityHazard": {
+                "flashing": "Blinkande innehåll",
+                "motionSimulation": "Rörelsesimulering",
+                "name": "Risk:",
+                "noFlashing": "Inget blinkande innehåll",
+                "noMotionSimulation": "Ingen rörelsesimulering",
+                "noSound": "Inget ljud",
+                "none": "Inga",
+                "sound": "Ljud",
+                "unknown": "Okänt"
+            },
+            "certifierReport": "Rapport från certifierande instans:",
+            "conformsTo": "Följer:",
+            "moreInformation": "Mer information",
+            "name": "Tillgänglighet",
+            "noA11y": "Det finns ingen tillgänglighetsinformation"
+        },
+        "actions": "Åtgärder",
+        "audio": {
+            "tracks": "Spår"
+        },
+        "author": "Författare",
+        "cancelledLcp": "Den här bokens LCP-licens är upphävd.",
+        "certificateRevoked": "LCP-certifikatet är återkallat.",
+        "certificateSignatureInvalid": "LCP-certifikatets signatur är ogiltig.",
+        "cover": {
+            "img": "omslagsbild",
+            "zoom": "Förstora omslagsbilden"
+        },
+        "day": "dag",
+        "days": "dagar",
+        "duration": {
+            "title": "Längd"
+        },
+        "expired": "Lånetiden har gått ut",
+        "expiredLcp": "Bokens LCP-licens har löpt ut.",
+        "incorrectPassphrase": "Inget sparat lösenord passar för boken, eller så är det angivna lösenordet fel.",
+        "lcpNotSupported": "VARNING: detta är en förhandsversion av Thorium Desktop som inte stödjer produktionsversioner av LCP-licenser, utan stödjer bara dekryptering av LCP \"basic profile\" utan certifikatvalidering.",
+        "lcpRightsCopy": "Kopierade tecken",
+        "lcpRightsPrint": "Utskrivna sidor",
+        "lcpStart": "Start",
+        "licenceLCP": "Licens (LCP)",
+        "licenseCertificateDateInvalid": "Slutdatumet för LCP-licensen är tidigare än licensens startdatum ({{- dateTime}}).",
+        "licenseOutOfDate": "LCP-licensen har löpt ut.",
+        "licenseSignatureInvalid": "LCP-licensens signatur är ogiltig.",
+        "licensed": "Licensierad",
+        "markAsRead": "Markera som läst",
+        "notStarted": "Ej påbörjad",
+        "onGoing": "Läser just nu",
+        "progression": {
+            "remoteDescription": "En nyare läsposition från {{- device}} är tillgänglig vid {{- progression}}%.",
+            "remoteTitle": "Fortsätt från en annan enhet?",
+            "title": "Läsposition",
+            "useRemote": "Gå till position"
+        },
+        "read": "Läst",
+        "remainingTime": "Lån (återstående tid)",
+        "remoteProgression": {
+            "checking": "Aktiverad och kontrollerar tjänsten…",
+            "disabled": "Inte aktiverad för den här boken.",
+            "empty": "Ingen läsprogression sparad på någon annan enhet.",
+            "position": "Läsprogression på annan enhet: {{percent}}% ({{device}}).",
+            "ready": "Aktiverad och redo.",
+            "title": "Synkronisering av läsprogression:",
+            "unavailable": "Aktiverad, men tjänsten är inte tillgänglig."
+        },
+        "renewButton": "Låna om",
+        "returnButton": "Lämna tillbaka",
+        "returnedLcp": "Den här LCP-skyddade boken är återlämnad.",
+        "revokedLcp": "Den här bokens LCP-licens har återkallats.",
+        "seeLess": "Visa mindre",
+        "seeMore": "Visa mer",
+        "timeLeft": "Återstående tid",
+        "title": "Titel",
+        "userKeyCheckInvalid": "Fel lösenord."
+    },
+    "reader": {
+        "annotations": {
+            "Color": "Färg",
+            "addNote": "Anteckna",
+            "advancedMode": "Omedelbart-läge (skapa automatiskt efter textmarkering)",
+            "annotationsExport": {
+                "description": "Namnge anteckningarna:",
+                "title": "Titel"
+            },
+            "annotationsOptions": "Alternativ",
+            "date": "Redigeringsdatum",
+            "error": {
+                "pdf": {
+                    "validationSelection": "Kan inte skapa en PDF-anteckning från den markerade texten."
+                }
+            },
+            "export": "Spara anteckningar som...",
+            "filter": {
+                "all": "Alla",
+                "filterByColor": "Filtrera efter färg",
+                "filterByCreator": "Filtrera efter skapare",
+                "filterByDrawtype": "Filtrera efter typ av markering",
+                "filterByTag": "Filtrera efter etikett",
+                "filterOptions": "Filteralternativ",
+                "none": "Ingen"
+            },
+            "hide": "Visa inte",
+            "highlight": "Markering",
+            "noSelectionToast": "Välj text innan du skapar en markering.",
+            "note": "{{- color}} anteckning",
+            "quickAnnotations": "Snabbskapa (hoppa över redigeraren)",
+            "saveNote": "Spara",
+            "sorting": {
+                "lastcreated": "Skapelsedatum",
+                "lastmodified": "Ändringsdatum",
+                "progression": "Position i boken",
+                "sortingOptions": "Sortering"
+            },
+            "toggleMarginMarks": "Visa i marginalen",
+            "type": {
+                "outline": "Ram",
+                "solid": "Färgöverstrykning",
+                "strikethrough": "Genomstrykning",
+                "underline": "Understrykning"
+            }
+        },
+        "bookmarks": {
+            "index": "Bokmärke {{- index}}"
+        },
+        "divina": {
+            "mute": "stäng av ljud",
+            "unmute": "slå på ljud"
+        },
+        "dock": {
+            "dockDefault": "Visa panel som dialogruta",
+            "dockLeft": "Docka panelen till vänster",
+            "dockRight": "Docka panelen till höger"
+        },
+        "fxl": {
+            "fit": "Anpassa"
+        },
+        "goToContent": "Gå till innehållet",
+        "imgViewer": {
+            "title": "Bildvisare (zoom)",
+            "zoomIn": "Zooma in",
+            "zoomOut": "Zooma ut",
+            "zoomReset": "Återställ zoomnivå"
+        },
+        "marks": {
+            "annotations": "Anteckningar",
+            "annotationsReadium": "Anteckningar (Readium)",
+            "bookmarks": "Bokmärken",
+            "delete": "Ta bort",
+            "edit": "Redigera",
+            "goTo": "Gå till sida",
+            "landmarks": "Landmärken",
+            "saveMark": "Spara",
+            "search": "Sök",
+            "searchResult": "Sök [{{- searchText}}]",
+            "toc": "Innehållsförteckning"
+        },
+        "media-overlays": {
+            "activate": "Starta uppläsning",
+            "captions": "Textremsa/Enkel vy",
+            "captionsDescription": "Förenklad textvy med minimal formatering.",
+            "disableContinuousPlay": "Sluta spela vid kapitelslut",
+            "disableContinuousPlayDescription": "Börja inte spela nästa objekt automatiskt, utan pausa när det nuvarande objektet har nått slutet.",
+            "ignoreAndUseTTS": "Ignorera förinspelat ljud, använd text-till-tal",
+            "ignoreAndUseTTSDescription": "Använd inte Epub Media Overlays, läs med text-till-tal istället",
+            "next": "Nästa",
+            "pause": "Pausa",
+            "play": "Läs upp",
+            "previous": "Föregående",
+            "skip": "Överhoppning",
+            "skipDescription": "Hoppa över sekundärt innehåll som sidbrytningar, fotnoter och slutnoter.",
+            "speed": "Uppläsningshastighet",
+            "stop": "Stoppa uppläsning",
+            "title": "Uppläsning",
+            "useTTSHighlightsForMO": "Anpassad markering",
+            "useTTSHighlightsForMODescription": "Inaktivera originalets stilar"
+        },
+        "navigation": {
+            "ZenModeExit": "Lämna zenläge",
+            "ZenModeTitle": "Zenläge",
+            "annotationTitle": "Anteckning",
+            "backHomeTitle": "Tillbaka till bokhyllan",
+            "bookmarkTitle": "Bokmärke",
+            "currentPage": "Aktuell sida: {{- current}}",
+            "currentPageTotal": "Aktuell sida: {{- current}}/{{- total}}",
+            "goTo": "Gå till",
+            "goToError": "Sidan finns inte",
+            "goToPlaceHolder": "Ange ett sidnummer",
+            "goToTitle": "Gå till sida",
+            "history": "Navigeringshistorik",
+            "historyNext": "Hoppa framåt i navigeringshistoriken",
+            "historyPrevious": "Hoppa bakåt i navigeringshistoriken",
+            "infoTitle": "Information",
+            "magnifyingGlassButton": "Sök i boken",
+            "openTableOfContentsTitle": "Navigering",
+            "page": "Sida",
+            "pdfscalemode": "Anpassa till hel sida eller sidbredd",
+            "print": "Skriv ut",
+            "printDisabled": "Utskrift förbjuden",
+            "screenNext": "Nästa sida",
+            "screenPrevious": "Föregående sida",
+            "settingsTitle": "Läsarinställningar"
+        },
+        "notes": {
+            "colors": {
+                "cyan": "Cyan",
+                "darkorange": "Mörkorange",
+                "darkyellow": "Mörkgul",
+                "green": "Grön",
+                "orange": "Orange",
+                "purple": "Lila",
+                "red": "Röd",
+                "yellow": "Gul"
+            }
+        },
+        "picker": {
+            "search": {
+                "founds_one": "{{- count}} träff",
+                "founds_other": "{{- count}} träffar",
+                "input": "text att söka efter",
+                "next": "Nästa",
+                "notFound": "inga träffar",
+                "previous": "Föregående",
+                "results": "Resultat",
+                "submit": "Sök"
+            },
+            "searchTitle": "Sök:"
+        },
+        "print": {
+            "descriptionLcpCount": "Gräns för återstående sidor: {{- count}}",
+            "descriptionLcpPrintable": "Tidigare utskrivna sidor: {{- printable}} ({{- count}})",
+            "howTo": "Så här väljer du vilka sidor som ska skrivas ut",
+            "lcpInfo": "Du kan skriva ut maximalt {{- count}} sidor. Välj vilka sidor du vill skriva ut här.",
+            "noPagesLcpLimitReached": "Du har nått gränsen för LCP",
+            "noPrintablePages": "Inga utskrivbara sidor",
+            "pageHelpInfo": "Format för att välja sidor:",
+            "pageHelpInfo1": "välj en enskild sida genom att ange ett sidnummer (t.ex. \"6\")",
+            "pageHelpInfo2": "välj ett intervall genom att ange två sidnummer med bindestreck (t.ex. \"6-13\")",
+            "pageHelpInfo3": "använd semikolon för att separera flera sidor eller sidintervall (t.ex. \"5;14-20;37\")",
+            "pageHelpInfo4": "för att ange början eller slutet av boken i ett intervall, utelämna första eller sista sidan (t.ex. \"-16\" = \"1-16\", \"34-\" = \"34-100\" om boken har 100 sidor)",
+            "pages": "Sidor",
+            "preview": "Förhandsvisning",
+            "print": "Skriv ut",
+            "printablePages": "Antal sidor som kan skrivas ut (totalt)",
+            "title": "Välj sidor att skriva ut"
+        },
+        "settings": {
+            "column": {
+                "auto": "Standard",
+                "one": "1 kolumn",
+                "title": "Kolumner",
+                "two": "2 kolumner"
+            },
+            "customFontSelected": "Du har valt ett eget typsnitt",
+            "deactivateTextFormatting": "Inaktivera textformatering",
+            "display": "Visning",
+            "disposition": {
+                "title": "Layout"
+            },
+            "enablePageBreakMarginIndicators": "Visa sidbrytningar i marginalen",
+            "font": "Typsnitt",
+            "fontSize": "Textstorlek",
+            "increaseFontSize": "Öka textstorlek",
+            "infoCustomFont": "Välj ett typsnitt från operativsystemet genom att skriva dess namn",
+            "justification": "Justering",
+            "justify": "Justerad",
+            "letterSpacing": "Teckenavstånd",
+            "lineSpacing": "Radavstånd",
+            "margin": "Marginaler",
+            "mathjax": "Aktivera MathJax",
+            "noFootnotes": "Inaktivera popup-fotnoter",
+            "noRTLFlip": "Inaktivera höger-till-vänster-gränssnitt",
+            "noRuby": "Dölj japanska ruby-tecken",
+            "noTemporaryNavTargetOutline": "Inaktivera visuella hjälpmedel för navigering",
+            "paginated": "Sidindelad",
+            "paraSpacing": "Styckeavstånd",
+            "pdfZoom": {
+                "name": {
+                    "100pct": "100 %",
+                    "150pct": "150 %",
+                    "200pct": "200 %",
+                    "300pct": "300 %",
+                    "500pct": "500 %",
+                    "50pct": "50 %",
+                    "fit": "Visa hela sidan",
+                    "width": "Fyll fönstret"
+                },
+                "title": "Zoom"
+            },
+            "preset": {
+                "apply": "Använd egna läsinställningar",
+                "applyDetails": "Använd dina sparade läsinställningar på den nuvarande boken.",
+                "reset": "Återställ läsinställningar",
+                "resetDetails": "Återställ dina läsinställningar till standardinställningarna.",
+                "save": "Spara egna läsinställningar",
+                "saveDetails": "Spara dina nuvarande inställningar för visning och textformatering. Du kan använda dem i andra böcker genom att klicka på \"Använd\" i andra läsarfönster."
+            },
+            "preview": "Förhandsvisning",
+            "reduceFontSize": "Minska textstorlek",
+            "reduceMotion": "Minska rörelse",
+            "scrolled": "Rullningsbar",
+            "spacing": "Avstånd",
+            "spacingCustomButton": "Anpassade inställningar för avstånd",
+            "spreadModeEven": "Uppslag börjar på jämna sidor (standard är udda)",
+            "text": "Text",
+            "theme": {
+                "name": {
+                    "Contrast1": "Kontrast 1",
+                    "Contrast2": "Kontrast 2",
+                    "Contrast3": "Kontrast 3",
+                    "Contrast4": "Kontrast 4",
+                    "Neutral": "Neutral",
+                    "Night": "Natt",
+                    "Paper": "Papper",
+                    "Sepia": "Sepia"
+                },
+                "title": "Tema"
+            },
+            "wordSpacing": "Ordavstånd"
+        },
+        "svg": {
+            "left": "Vänster",
+            "right": "Höger"
+        },
+        "toc": {
+            "publicationNoToc": "Den här publikationen saknar innehållsförteckning"
+        },
+        "tts": {
+            "activate": "Starta text-till-tal",
+            "language": "Språk för text-till-tal",
+            "next": "Nästa",
+            "options": "Alternativ för text-till-tal",
+            "pause": "Pausa",
+            "play": "Läs upp",
+            "previous": "Föregående",
+            "sentenceDetect": "Markera uppläsning per mening",
+            "sentenceDetectDescription": "Dela upp långa stycken i meningar.",
+            "speed": "Uppläsningshastighet",
+            "stop": "Stoppa text-till-tal",
+            "voice": "Röst för text-till-tal"
+        }
+    },
+    "settings": {
+        "annotationCreator": {
+            "creator": "Författare för anteckningar (valfritt)",
+            "help": "Om du exporterar anteckningar kommer namnet du anger här användas i metadatan.",
+            "name": "Namn",
+            "organization": "Organisation",
+            "person": "Person",
+            "type": "Typ:"
+        },
+        "auth": {
+            "help": "Denna åtgärd raderar alla OPDS-inloggningsuppgifter.",
+            "title": "Hantera åtkomst till kataloger",
+            "wipeData": "Rensa inloggningsuppgifter"
+        },
+        "keyboard": {
+            "advancedMenu": "Avancerade kortkommandon",
+            "cancel": "Avbryt",
+            "disableTooltips": "Inaktivera hjälprutor för tangentbordsgenvägar",
+            "disclaimer": "Kortkommandona baseras på den fysiska positionen för knappar på QWERTY-tangentbord",
+            "editUserJson": "Redigera användarfil ...",
+            "exportToHTML": "Exportera till HTML",
+            "keyboardShortcuts": "Kortkommandon",
+            "list": {
+                "AddBookmarkWithLabel": {
+                    "description": "Öppna dialogrutan för att skapa bokmärke och redigera namn (anteckning), färg och etikett",
+                    "name": "Skapa bokmärke med etikett"
+                },
+                "AnnotationsCreate": {
+                    "description": "Öppna dialogrutan för att skapa en anteckning för den markerade texten och redigera anteckning, markeringsfärg, markeringstyp och etikett",
+                    "name": "Skapa anteckning"
+                },
+                "AnnotationsCreateQuick": {
+                    "description": "Skapa en snabbanteckning för den markerade texten med din senast använda markeringsfärg och -typ (anteckning och etikett lämnas tomma)",
+                    "name": "Skapa snabbanteckning"
+                },
+                "AnnotationsToggleMargin": {
+                    "description": "Växla mellan de visuella indikatorerna för anteckningar och bokmärken, antingen i dokumentmarginalen eller i texten",
+                    "name": "Slå på/av anteckningsmarginal"
+                },
+                "AudioNext": {
+                    "description": "Gå framåt till nästa ljudavsnitt (e-bok med text och ljud, text-till-tal eller ljudbok)",
+                    "name": "Nästa ljudavsnitt"
+                },
+                "AudioNextAlt": {
+                    "description": "Gå framåt till nästa ljudavsnitt (e-bok med text och ljud, text-till-tal eller ljudbok). Hoppar över alla strukturer som kan hoppas över.",
+                    "name": "Nästa ljudavsnitt (hoppa över)"
+                },
+                "AudioPlayPause": {
+                    "description": "Starta eller pausa uppläsning (e-bok med text och ljud, text-till-tal eller ljudbok)",
+                    "name": "Spela/pausa ljud"
+                },
+                "AudioPrevious": {
+                    "description": "Gå tillbaka till föregående ljudavsnitt (e-bok med text och ljud, text-till-tal eller ljudbok)",
+                    "name": "Föregående ljudavsnitt"
+                },
+                "AudioPreviousAlt": {
+                    "description": "Gå tillbaka till föregående ljudavsnitt (e-bok med text och ljud, text-till-tal eller ljudbok). Hoppar över alla strukturer som kan hoppas över.",
+                    "name": "Föregående ljudavsnitt (hoppa över)"
+                },
+                "AudioSpeedDecrease": {
+                    "description": "Minska hastigheten på ljudspår i EPUB3 Media Overlays eller uppläsningshastigheten för text-till-tal",
+                    "name": "Minska uppspelningshastigheten"
+                },
+                "AudioSpeedIncrease": {
+                    "description": "Öka hastigheten på ljudspår i EPUB3 Media Overlays eller uppläsningshastigheten för text-till-tal",
+                    "name": "Öka uppspelningshastigheten"
+                },
+                "AudioSpeedReset": {
+                    "description": "Återställ hastigheten för ljudspår i EPUB3 Media Overlays eller för uppläsningshastigheten för text-till-tal",
+                    "name": "Återställ uppspelningshastigheten"
+                },
+                "AudioStop": {
+                    "description": "Stoppa uppspelningen (e-bok med text och ljud, text-till-tal eller ljudbok)",
+                    "name": "Stoppa uppspelning"
+                },
+                "CloseReader": {
+                    "description": "Stäng läsfönstret och återgå till biblioteket",
+                    "name": "Stäng läsfönster"
+                },
+                "FXLZoomIn": {
+                    "description": "Zooma in på en enskild sida eller ett uppslag med fast layout.",
+                    "name": "Zooma in (fast layout)"
+                },
+                "FXLZoomOut": {
+                    "description": "Zooma ut från en sida eller ett uppslag med fast layout.",
+                    "name": "Zooma ut (fast layout)"
+                },
+                "FXLZoomReset": {
+                    "description": "Återställ zoom för en sida eller ett uppslag med fast layout.",
+                    "name": "Återställ zoom (fast layout)"
+                },
+                "FocusMain": {
+                    "description": "Flytta tangentbordsfokus till huvudlandmärket i det grafiska gränssnittet. I läsfönstret flyttas fokus då till bokens innehåll.",
+                    "name": "Gå till huvudinnehållet"
+                },
+                "FocusMainDeep": {
+                    "description": "I läsfönstret flyttas tangentbordsfokus till bokens senaste lästa innehåll med en mer tillförlitlig teknik för skärmläsare",
+                    "name": "Djupt fokus på huvudinnehåll"
+                },
+                "FocusReaderGotoPage": {
+                    "description": "Flytta tangentbordsfokus till avsnittet \"Gå till sida\" i läsfönstrets navigeringspanel",
+                    "name": "Gå till \"Gå till sida\""
+                },
+                "FocusReaderNavigation": {
+                    "description": "Flytta tangentbordsfokus till läsfönstrets navigeringspanel",
+                    "name": "Gå till navigeringspanelen"
+                },
+                "FocusReaderNavigationAnnotations": {
+                    "description": "Flytta tangentbordsfokus till avsnittet \"Anteckningar\" i läsfönstrets navigeringspanel",
+                    "name": "Gå till \"Anteckningar\""
+                },
+                "FocusReaderNavigationBookmarks": {
+                    "description": "Flytta tangentbordsfokus till avsnittet \"Bokmärken\" i läsfönstrets navigeringspanel",
+                    "name": "Gå till \"Bokmärken\""
+                },
+                "FocusReaderNavigationSearch": {
+                    "description": "Flytta tangentbordsfokus till avsnittet \"Sök\" i läsfönstrets navigeringspanel",
+                    "name": "Gå till \"Sök\""
+                },
+                "FocusReaderNavigationTOC": {
+                    "description": "Flytta tangentbordsfokus till avsnittet \"Innehållsförteckning\" i läsfönstrets navigeringspanel",
+                    "name": "Gå till \"Innehållsförteckning\""
+                },
+                "FocusReaderSettings": {
+                    "description": "Flytta tangentbordsfokus till inställningsmenyn (visningsalternativ m.m.)",
+                    "name": "Gå till läsarinställningar"
+                },
+                "FocusSearch": {
+                    "description": "I läsfönstret flyttas tangentbordsfokus till sökrutan, och i biblioteksfönstret söker detta i bokhyllan eller i den aktiva OPDS-katalogen",
+                    "name": "Sökkommando"
+                },
+                "FocusToolbar": {
+                    "description": "Flytta tangentbordsfokus till landmärket precis innan hoppa-över-länken (som flyttar fokus till huvudinnehållet i biblioteks- eller läsvyn)",
+                    "name": "Gå till verktygsfältet"
+                },
+                "NavigateNextChapter": {
+                    "description": "Gå till nästa dokument i bokens läsordning (t.ex. kapitel) i läsfönstret. Det finns ett alternativt kortkommando för detta",
+                    "name": "Gå till nästa kapitel"
+                },
+                "NavigateNextChapterAlt": {
+                    "description": "Gå till nästa dokument i bokens läsordning (t.ex. kapitel) i läsfönstret. Detta är ett alternativt kortkommando",
+                    "name": "Gå till nästa kapitel (alternativt kortkommando)"
+                },
+                "NavigateNextHistory": {
+                    "description": "Hoppa ett steg framåt i navigeringshistoriken i läsfönstret",
+                    "name": "Gå framåt i navigeringshistoriken"
+                },
+                "NavigateNextLibraryPage": {
+                    "description": "Gå till nästa sida i listan över böcker i biblioteksvyn. Det finns ett alternativt kortkommando för detta",
+                    "name": "Gå till nästa sida i biblioteket"
+                },
+                "NavigateNextLibraryPageAlt": {
+                    "description": "Gå till nästa sida i listan över böcker i biblioteksvyn. Detta är ett alternativt kortkommando",
+                    "name": "Gå till nästa sida i biblioteket (alternativt kortkommando)"
+                },
+                "NavigateNextOPDSPage": {
+                    "description": "Gå till nästa sida i kataloger/OPDS-flödesvyn. Det finns ett alternativt kortkommando för detta",
+                    "name": "Gå till nästa OPDS-sida"
+                },
+                "NavigateNextOPDSPageAlt": {
+                    "description": "Gå till nästa sida i kataloger/OPDS-flödesvyn. Detta är ett alternativt kortkommando",
+                    "name": "Gå till nästa OPDS-sida (alternativt kortkommando)"
+                },
+                "NavigateNextPage": {
+                    "description": "Bläddra till nästa sida i boken i läsfönstret. Det finns ett alternativt kortkommando för detta",
+                    "name": "Gå till nästa sida"
+                },
+                "NavigateNextPageAlt": {
+                    "description": "Bläddra till nästa sida i boken i läsfönstret. Detta är ett alternativt kortkommando",
+                    "name": "Gå till nästa sida (alternativt kortkommando)"
+                },
+                "NavigatePreviousChapter": {
+                    "description": "Gå till föregående dokument i bokens läsordning (t.ex. kapitel) i läsfönstret. Det finns ett alternativt kortkommando för detta",
+                    "name": "Gå till föregående kapitel"
+                },
+                "NavigatePreviousChapterAlt": {
+                    "description": "Gå till föregående dokument i bokens läsordning (t.ex. kapitel) i läsfönstret. Detta är ett alternativt kortkommando",
+                    "name": "Gå till föregående kapitel (alternativt kortkommando)"
+                },
+                "NavigatePreviousHistory": {
+                    "description": "Hoppa ett steg bakåt i navigeringshistoriken i läsfönstret",
+                    "name": "Gå bakåt i navigeringshistoriken"
+                },
+                "NavigatePreviousLibraryPage": {
+                    "description": "Gå till föregående sida i listan över böcker i biblioteksvyn. Det finns ett alternativt kortkommando för detta",
+                    "name": "Gå till föregående sida i biblioteket"
+                },
+                "NavigatePreviousLibraryPageAlt": {
+                    "description": "Gå till föregående sida i listan över böcker i biblioteksvyn. Detta är ett alternativt kortkommando",
+                    "name": "Gå till föregående sida i biblioteket (alternativt kortkommando)"
+                },
+                "NavigatePreviousOPDSPage": {
+                    "description": "Gå till föregående sida i kataloger/OPDS-flödesvyn. Det finns ett alternativt kortkommando för detta",
+                    "name": "Gå till föregående OPDS-sida"
+                },
+                "NavigatePreviousOPDSPageAlt": {
+                    "description": "Gå till föregående sida i kataloger/OPDS-flödesvyn. Detta är ett alternativt kortkommando",
+                    "name": "Gå till föregående OPDS-sida (alternativt kortkommando)"
+                },
+                "NavigatePreviousPage": {
+                    "description": "Bläddra till föregående sida i boken i läsfönstret. Det finns ett alternativt kortkommando för detta",
+                    "name": "Gå till föregående sida"
+                },
+                "NavigatePreviousPageAlt": {
+                    "description": "Bläddra till föregående sida i boken i läsfönstret. Detta är ett alternativt kortkommando",
+                    "name": "Gå till föregående sida (alternativt kortkommando)"
+                },
+                "NavigateToBegin": {
+                    "description": "Gå till början av boken i läsfönstret",
+                    "name": "Gå till början av boken"
+                },
+                "NavigateToEnd": {
+                    "description": "Gå till slutet av boken i läsfönstret",
+                    "name": "Gå till slutet av boken"
+                },
+                "OpenReaderInfo": {
+                    "description": "Öppna \"Om boken\" från läsfönstret",
+                    "name": "Visa information om boken"
+                },
+                "OpenReaderInfoWhereAmI": {
+                    "description": "Öppna dialogrutan som visar information om boken och fokusera på avsnittet som visar aktuell läsposition",
+                    "name": "Visa information om boken, visa läsposition"
+                },
+                "Print": {
+                    "description": "Öppna utskriftsdialogen från läsfönstret",
+                    "name": "Skriv ut"
+                },
+                "SearchNext": {
+                    "description": "Gå till nästa sökresultat i läsfönstret. Det finns ett alternativt kortkommando för detta",
+                    "name": "Nästa sökresultat"
+                },
+                "SearchNextAlt": {
+                    "description": "Gå till nästa sökresultat i läsfönstret. Detta är ett alternativt kortkommando",
+                    "name": "Nästa sökresultat (alternativt kortkommando)"
+                },
+                "SearchPrevious": {
+                    "description": "Gå till föregående sökresultat i läsfönstret. Det finns ett alternativt kortkommando för detta",
+                    "name": "Föregående sökresultat"
+                },
+                "SearchPreviousAlt": {
+                    "description": "Gå till föregående sökresultat i läsfönstret. Detta är ett alternativt kortkommando",
+                    "name": "Föregående sökresultat (alternativt kortkommando)"
+                },
+                "SpeakReaderInfoWhereAmI": {
+                    "description": "Beskriv aktuell läsposition i läsfönstret med text anpassad för skärmläsare",
+                    "name": "Beskriv läsposition (med tal)"
+                },
+                "ToggleBookmark": {
+                    "description": "Lägg till ett bokmärke eller ta bort det nuvarande om det är markerat",
+                    "name": "Lägg till eller ta bort bokmärke"
+                },
+                "ToggleReaderFullscreen": {
+                    "description": "Starta eller avsluta helskärmsläge i läsfönstret. Detta är inte samma sak som \"zenläge\" som förenklar gränssnittet",
+                    "name": "Starta eller avsluta helskärmsläge"
+                },
+                "ToggleReaderZenMode": {
+                    "description": "I läsarfönstret, aktivera eller avsluta zenläget, som förenklar användargränssnittet medan du läser",
+                    "name": "Starta eller avsluta zenläge"
+                },
+                "ToggleScreenReaderOptimize": {
+                    "description": "I biblioteksfönstret, slå av eller på utökat stöd för skärmläsare",
+                    "name": "Slå av eller på utökat stöd för skärmläsare"
+                }
+            },
+            "loadUserJson": "Läs in från användarfil",
+            "noShortcutFound": "Inget kortkommando hittades",
+            "resetDefaults": "Återställ (läs in standardvärden)",
+            "save": "Spara",
+            "searchPlaceholder": "Sök efter kortkommando"
+        },
+        "language": {
+            "languageChoice": "Språk"
+        },
+        "library": {
+            "enableAPIAPP": "Aktivera PNB-bibliotek",
+            "title": "Tillgång till franska bibliotekskonton"
+        },
+        "note": {
+            "export": {
+                "applyDefaultTemplate": "Använd standardmallen",
+                "enableCheckbox": "Anpassa HTML-mallen",
+                "overrideHTMLTemplate": "Export av anteckningar och bokmärken"
+            }
+        },
+        "profiles": {
+            "info": "Byt profil för att anpassa appen med en partners varumärke och färger. Varje profil erbjuder en skräddarsydd upplevelse.",
+            "thorium": {
+                "description": "Thorium Vanilla-profilen är originalet, designad av EDRLab.",
+                "title": "Thorium vanilla"
+            },
+            "update": {
+                "check": "",
+                "checking": "",
+                "invalid": "",
+                "lastChecked": "",
+                "nextRetry": "",
+                "older": "",
+                "retry": "",
+                "timeout": "",
+                "unavailable": "",
+                "unchanged": "",
+                "updated": ""
+            },
+            "version": "Version: {{- version}}"
+        },
+        "screenReaderActivate": {
+            "help": "När programmet upptäcker hjälpmedelsteknik så anpassas gränssnittet för att fungera bättre med skärmläsare",
+            "invite": "Optimera för skärmläsare",
+            "message": "Förbättrat stöd för skärmläsare",
+            "title": "Förbättra skärmläsarupplevelsen"
+        },
+        "session": {
+            "title": "Spara sessioner"
+        },
+        "sharedComputer": {
+            "lcpAutoDeleteExpiredPublications": "Ta automatiskt bort lån som gått ut och deras användardata",
+            "lcpAutoDeleteExpiredPublicationsDescription": "Tar automatiskt bort lån som gått ut, inklusive anteckningar, bokmärken, osv. Detta är praktiskt i miljöer där många personer använder datorn, som på bibliotek eller universitet.",
+            "title": "Delad dator-läge"
+        },
+        "storage": {
+            "actions": {
+                "addDirectory": "Välj extra lagring",
+                "changeDirectory": "Uppdatera extra lagring",
+                "removeStorageDirectory": "Ta bort extra lagring"
+            },
+            "beta": {
+                "availability": "Den här funktionen fungerar bara i nyare versioner av Thorium. Böcker i externa mappar kommer inte visas i Thorium 3.4 eller tidigare.",
+                "integrity": "Den här mappen måste vara tillgänglig. Undvik att radera eller begränsa tillgång till den, och använd inte långsam eller osäker lagring, som nätverksenheter.",
+                "migration": "Dina böcker flyttas inte automatiskt. Om du byter plats för extra lagring så måste du flytta dina böcker till den nya platsen. Om du tar bort den så måste du manuellt flytta dina böcker till den ursprungliga platsen.",
+                "summary": "Läs mer om den här funktionen, som just nu är i beta",
+                "warning": "Redigera inte filerna i den här mappen eftersom detta kan orsaka problem med dina böcker eller i läsaren. Se på den här mappen som ett säkert bibliotek som hanteras av Thorium."
+            },
+            "configuration": {
+                "chooseFolderDescription": "Välj mapp som Thorium ska använda för extra lagring.",
+                "configuredDescription": "Den extra lagringen har ställts in och kan nu användas för nya böcker.",
+                "notConfiguredDescription": "Böcker som importeras till Thorium Reader kommer lagras i den valda mappen. Böcker som du importerat tidigare kommer finnas kvar i systemets standardmapp."
+            },
+            "dialogs": {
+                "add": {
+                    "confirm": "Fortsätt",
+                    "description": "Den här funktionen är för närvarande i beta. Vill du fortsätta och ställa in extra lagring genom att välja en mapp?",
+                    "title": "Välj extra lagring"
+                },
+                "edit": {
+                    "confirm": "Redigera mapp",
+                    "description": "Du måste vara försiktig när du uppdaterar den extra lagringen. Thorium kommer inte flytta filer du har sparat där, utan du behöver göra det själv. Vill du fortsätta?",
+                    "title": "Uppdatera den extra lagringen"
+                },
+                "remove": {
+                    "confirm": "Ta bort mapp",
+                    "description": "Du måste vara försiktig när du tar bort den extra lagringen. Thorium kommer inte flytta filer du har sparat där, utan du behöver göra det själv. Vill du fortsätta?",
+                    "title": "Ta bort extra lagring"
+                }
+            },
+            "locations": {
+                "defaultDescription": "Standardplats för böcker som hanteras av programmet:",
+                "defaultInternal": "Systemlagring",
+                "externalStorage": "Extern lagring",
+                "title": "Platser"
+            },
+            "recovery": {
+                "actions": {
+                    "check": "Sök efter böcker som kan återskapas",
+                    "checkAgain": "Försök igen",
+                    "recover": "Återskapa böcker",
+                    "recovering": "Återskapar…"
+                },
+                "available": "En eller flera böcker hittades på disk som saknas i databasen. Det kan vara möjligt att återskapa dem.",
+                "checking": "Kontrollerar lagringsutrymmet…",
+                "description": "Kontrollera lagring för att hitta böcker som kan återskapas.",
+                "dialog": {
+                    "confirm": "Återskapa",
+                    "description_one": "Thorium hittade {{- count}} bok på disken som saknas i databasen. Vill du återimportera den till Thorium?",
+                    "description_other": "Thorium hittade {{- count}} böcker på disken som saknas i databasen. Vill du återimportera dem till Thorium?",
+                    "title": "Återskapa böcker"
+                },
+                "none": "Inga böcker som kan återskapas hittades.",
+                "recoverableCount_one": "{{- count}} bok kan återskapas med den ursprungliga identifieraren.",
+                "recoverableCount_other": "{{- count}} böcker kan återskapas med de ursprungliga identifierarna.",
+                "title": "Återskapa"
+            }
+        },
+        "tabs": {
+            "advanced": "Avancerat",
+            "general": "Allmänt",
+            "keyboardShortcuts": "Kortkommandon",
+            "profiles": "Profiler",
+            "storage": "Lagring"
+        },
+        "telemetry": {
+            "disableTelemetryMeasurements": "Samla inte in data om användarbeteende",
+            "disableTelemetryMeasurementsDescription": "När detta är aktiverat samlar och skickar Thorium inte data om användarbeteende.",
+            "title": "Insamling av data"
+        },
+        "theme": {
+            "auto": "Automatiskt",
+            "dark": "Mörkt",
+            "description": "Applikationens tema följer operativsystemet.",
+            "light": "Ljust",
+            "title": "Tema"
+        },
+        "window": {
+            "keepLibraryWindowInBackgroundOnReaderClose": "Behåll biblioteketsfönstret öppet i bakgrunden när du stänger läsfönster",
+            "keepLibraryWindowInBackgroundOnReaderCloseDescription": "När detta är aktiverat så öppnas inte biblioteksfönstret automatiskt när du stänger ett läsfönster.",
+            "keepLibraryWindowInBackgroundOnReaderOpen": "Minimera biblioteksfönstret när du öppnar ett läsfönster",
+            "keepLibraryWindowInBackgroundOnReaderOpenDescription": "När detta är aktiverat minimeras biblioteksfönstret när ett läsfönster öppnas.",
+            "minimizeLibraryToTray": "Minimera biblioteksfönstret till meddelandefältet",
+            "minimizeLibraryToTrayDescription": "När detta är aktiverat fortsätter Thorium att köras i meddelandefältet i Windows när biblioteksfönstret minimeras.",
+            "oneReaderWindowPerPublication": "Använd bara ett läsfönster per bok",
+            "oneReaderWindowPerPublicationDescription": "När detta är aktiverat öppnas inte ett nytt läsfönster för böcker som redan är öppna.",
+            "title": "Fönsterhantering"
+        }
+    },
+    "tts": {
+        "highlight": {
+            "mainColor": "Bakgrundsfärg",
+            "maskBlockWordOutline": "Maskering med ram, ram runt ord",
+            "maskBlockWordSolidBackground": "Maskering med ram, bakgrundsfärg för ord",
+            "maskBlockWordUnderline": "Maskering med ram, understruket ord",
+            "maskWordOutline": "Maskering, ram runt ord",
+            "maskWordSolidBackground": "Maskering, bakgrundsfärg för ord",
+            "maskWordUnderline": "Maskering, understruket ord",
+            "outlineWordOutline": "Ram, ram runt ord",
+            "outlineWordSolidBackground": "Ram, bakgrundsfärg för ord",
+            "outlineWordUnderline": "Ram, understruket ord",
+            "preview": "Förhandsvisning av markering",
+            "solidBackgroundWordOutline": "Bakgrundsfärg, ram runt ord",
+            "solidBackgroundWordSolidBackground": "Bakgrundsfärg, bakgrundsfärg för ord",
+            "solidBackgroundWordUnderline": "Bakgrundsfärg, understruket ord",
+            "style": "Stil för markering av text-till-tal",
+            "underlineWordOutline": "Understrykning, ram runt ord",
+            "underlineWordSolidBackground": "Understrykning, bakgrundsfärg för ord",
+            "underlineWordUnderline": "Understrykning, understruket ord",
+            "wordColor": "Ordfärg"
+        }
+    }
+}

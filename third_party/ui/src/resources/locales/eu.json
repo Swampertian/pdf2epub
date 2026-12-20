@@ -1,0 +1,1539 @@
+{
+    "accessibility": {
+        "annotationNote": "",
+        "bookMenu": "Menu nagusia",
+        "bookmarkNote": "",
+        "cancelDownload": "",
+        "closeDialog": "Itxi",
+        "closeNotification": "",
+        "copyNotificationInstruction": "",
+        "decreaseSetting": "",
+        "downloadProgress": "",
+        "downloadProgressUnknown": "",
+        "editTag": "",
+        "favoriteCatalog": "",
+        "increaseSetting": "",
+        "leftSlideButton": "Mugitu zerrenda ezkerrera",
+        "loading": "",
+        "mainContent": "Eduki nagusia",
+        "notificationCopied": "",
+        "notificationCopyFailed": "",
+        "printPage": "",
+        "publicationDetails": "",
+        "resetSetting": "",
+        "rightSlideButton": "Mugitu zerrenda eskuinera",
+        "searching": "",
+        "skipLink": "Pasatu edukira",
+        "toolbar": "Tresna-barra"
+    },
+    "apiapp": {
+        "documentation": "Torioaren Dokumentazioa",
+        "howItWorks": "Nola dabil?",
+        "informations": "Frantzian, liburutegi publiko askok irakurketa mekanikoko katalogo bat eskaintzen dute (OPDSren antzekoa, baina ez berdina), eta horrek argitalpen digitalak apaletik deskargatzen uzten die ugazabei. Teknologia hau Thorium Reader-en txertatzeak ebook edo audioliburu bat zuzenean Thorium Reader-era deskargatzeko aukera ematen du.\nNola konektatzen duzu Frantziako liburutegi publikoaren kontua Thorium Readerrekin? Erraza da. Sartu Frantziako hiri batean (\"Paris\") edo liburutegiaren izenaren zati batean Bilaketa eremuan eta sakatu Bilatu botoia. Zure bilaketari dagozkion liburutegi publikoen zerrenda agertuko da. Liburutegi bat aukeratu eta Add sakatu. Katalogoen zerrenda eguneratuan, aukeratu liburutegi hau: autentifikazio-formulario bat agertzen da. Sartu zure erabiltzaile izena/helbide elektronikoa eta pasahitza, eta sakatu Login. Orain zure apalategi pertsonalaren edukia ikus dezakezu, eta bertatik deskargatu eta irakurri ahal izango dituzu lehen maileguan utzitako liburu elektronikoak eta audioliburuak.",
+        "noLibraryFound": "Ez da liburutegirik aurkitu ({{- izena}})"
+    },
+    "app": {
+        "edit": {
+            "copy": "Kopiatu",
+            "cut": "Moztu",
+            "paste": "Itsatsi",
+            "print": "Imprimatu",
+            "redo": "Berregin",
+            "selectAll": "Hautatu dena",
+            "title": "Editatu",
+            "undo": "Desegin"
+        },
+        "hide": "Ezkutatu {{- appName}}",
+        "quit": "Irten {{- appName}}",
+        "session": {
+            "exit": {
+                "askBox": {
+                    "button": {
+                        "no": "Ez",
+                        "yes": "Bai"
+                    },
+                    "help": "Aktibatu hau, aplikazioa ixtean irekita dauden irakurgailu-leihoak nahi badituzu, hurrengoan automatikoki irekitzeko.",
+                    "message": "Saioa gorde nahi duzu?",
+                    "title": "Gorde saioa"
+                }
+            }
+        },
+        "update": {
+            "message": "Bertsio berria eskuragarri, klik egin gehiago jakiteko.",
+            "title": "{{- appName}} software-eguneratzea.",
+            "whatsnew": "Bertsio berri bat instalatu da, klik egin gehiago ikasteko"
+        },
+        "window": {
+            "showLibrary": "Erakutsi liburutegia",
+            "trayHint": "",
+            "trayTooltip": ""
+        }
+    },
+    "catalog": {
+        "AddToFavorites": "",
+        "about": {
+            "title": "Honi buruz {{appName}}"
+        },
+        "addBookToLib": "Inportatu",
+        "addTags": "Erantsi etiketa",
+        "addTagsButton": "Gehitu",
+        "allBooks": "Liburu guztiak",
+        "bookInfo": "Liburu honi buruz",
+        "column": {
+            "ascending": "goranzkoa",
+            "descending": "beheranzkoa",
+            "unsorted": "ordenatu gabe"
+        },
+        "customization": {
+            "fallback": {
+                "description": "",
+                "publications": "",
+                "screen": "",
+                "title": ""
+            }
+        },
+        "delete": "Ezabatu",
+        "deleteBook": "Ezabatu",
+        "deleteTag": "Ezabatu etiketa",
+        "description": "Deskribapena",
+        "downloaded": "",
+        "emptyTagList": "Ez duzu libururik etiketatuta.",
+        "entry": {
+            "continueReading": "Berrabiarazi irakurketa",
+            "lastAdditions": "Berriki gehitutakoak"
+        },
+        "export": "Esportatu",
+        "exportAnnotation": "",
+        "format": "Formatua",
+        "importAnnotation": "",
+        "lang": "Hizkuntza",
+        "lastRead": "Azken Irakurketa",
+        "logout": "",
+        "missing": "",
+        "missingUnavailableDescription": "",
+        "moreInfo": "Informazio gehiago",
+        "myBooks": "Nire liburuak",
+        "noPublicationHelpL1": "Lerratu argitalpen bat hemen",
+        "noPublicationHelpL2": "edo erabili goiko \"{{- importTitle }}\" botoia.",
+        "noPublicationHelpL3": "LCP fitxategi babestuak onartzen badituzte.",
+        "noPublicationHelpL4": "Luzapen onartuak:",
+        "numberOfPages": "Orrialde-kopurua",
+        "opds": {
+            "auth": {
+                "alternativeLogin": "",
+                "cancel": "Utzi",
+                "external": "",
+                "externalBrowserInstructions": "",
+                "fallback": "",
+                "login": "Hasi saioa",
+                "openExternalBrowser": "",
+                "password": "Pasahitza",
+                "register": "Izena eman",
+                "retry": "",
+                "unauthorized": "",
+                "username": "Erabiltzaile izena / Helbide elektronikoa"
+            },
+            "info": {
+                "availableSince": "Hasiera: {{- date}}",
+                "availableState": {
+                    "available": "Eskuragarri",
+                    "ready": "Prest",
+                    "reserved": "Erreserbatua",
+                    "unavailable": "Ez dago erabilgarri",
+                    "unknown": "Ezezaguna"
+                },
+                "availableUntil": "Amaiera: {{- date}}",
+                "copyAvalaible": "Erabilgarri kopurua",
+                "copyTotal": "Kopia-kopurua",
+                "holdPosition": "Zure kokalekua",
+                "holdTotal": "Erreserbatuak",
+                "numberOfItems": "Elementu kopurua",
+                "priveValue": "Prezioa",
+                "state": "Egoera"
+            }
+        },
+        "openFolder": "",
+        "publisher": "Editorea",
+        "readBook": "Irakurri",
+        "released": "Hemen argitaratua",
+        "removeFromFavorites": "",
+        "selectTableHeaders": "",
+        "sort": "Ordenatu honen arabera",
+        "tag": "Etiketa",
+        "tags": "Etiketak",
+        "update": "Editatu",
+        "userProfile": {
+            "available": "",
+            "edit": "",
+            "holds": "",
+            "loading": "",
+            "loans": "",
+            "title": "",
+            "unavailable": ""
+        }
+    },
+    "dialog": {
+        "annotations": {
+            "descAuthor": "",
+            "descCreator": "",
+            "descList_one": "",
+            "descList_other": "",
+            "descNewer_one": "",
+            "descNewer_other": "",
+            "descOlder_one": "",
+            "descOlder_other": "",
+            "descTitle": "",
+            "importAll": "",
+            "importWithoutConflict": "",
+            "origin": "",
+            "title": ""
+        },
+        "cancel": "Ezeztatu",
+        "customization": {
+            "splashscreen": {
+                "dontShow": "Ez erakutsi berriro",
+                "fallbackWelcomeScreen": "",
+                "state": "",
+                "title": ""
+            }
+        },
+        "deleteAnnotations": "",
+        "deleteAnnotationsText_one": "",
+        "deleteAnnotationsText_other": "",
+        "deleteBookmarks": "",
+        "deleteBookmarksText_one": "",
+        "deleteBookmarksText_other": "",
+        "deleteFeed": "Ziur zaude katalogo hau ezabatu nahi duzula?",
+        "deletePublication": "Ziur zaude argitalpen hau ezabatu nahi duzula?",
+        "deletePublicationWithNotes": "",
+        "import": "Ziur zaude fitxategi hauek inportatu nahi dituzula?",
+        "importError": "Errore bat gertatu da. Egiaztatu zure fitxategiaren luzapena ({{acceptedExtension}})",
+        "renew": "Ziur zaude argitalpen honetarako lizentzia berritu nahi duzula?",
+        "return": "Ziur zaude lizentzia itzuli nahi duzula argitalpen honetarako?",
+        "yes": "Bai"
+    },
+    "error": {
+        "errorBox": {
+            "error": "Errore-mezua",
+            "message": "Errorea gertatu da hemen {{- filename}}",
+            "title": "{{- appName}}-ren barne-errorea "
+        }
+    },
+    "header": {
+        "allBooks": "Liburu guztiak",
+        "catalogs": "Katalogoak",
+        "downloads": "Deskargak",
+        "fitlerTagTitle": "Iragazi etiketaren arabera",
+        "gridTitle": "Lauki-formako aurkezpena",
+        "home": "Liburutegiko menu nagusia",
+        "homeTitle": "Hasiera",
+        "importTitle": "Inportatu argitalpena",
+        "listTitle": "Zerrendako aurkezpena",
+        "myCatalogs": "Nire katalogoak",
+        "refreshTitle": "Kargatu",
+        "searchPlaceholder": "Bilatu",
+        "searchTitle": "Hasi bilaketa",
+        "settings": "Konfigurazio-aukerak",
+        "settingsLabel": "",
+        "viewMode": "Ikusi modua"
+    },
+    "library": {
+        "filter": {
+            "addFilters": "",
+            "filterBy": "",
+            "selectOption": ""
+        },
+        "lcp": {
+            "hidePassphrase": "",
+            "hint": "Adierazi : ",
+            "open": "",
+            "password": "Pasahitza",
+            "sentence": "Argitalpen honek LCP pasahitza behar du irekitzeko: ",
+            "showPassphrase": "",
+            "urlHint": "Pasahitza ahaztu duzu? Bilatu laguntza hemen",
+            "whatIsLcp?": "Zer da LCP?",
+            "whatIsLcpInfoDetails": "LCP \"Lizentziadun edukien babesa\" esan nahi du.",
+            "whatIsLcpInfoDetailsLink": "Gehiago jakiteko, egin klik EDRLab webgunerako esteka honetan."
+        },
+        "sorting": {
+            "addSorting": "",
+            "author": "",
+            "language": "",
+            "readingState": "",
+            "sortBy": "",
+            "title": ""
+        }
+    },
+    "message": {
+        "annotations": {
+            "alreadyImported": "",
+            "emptyFile": "",
+            "nothing": "",
+            "success": ""
+        },
+        "diagnostics": {
+            "category": "",
+            "causedBy": "",
+            "downloadSource": "",
+            "error": "",
+            "httpStatus": "",
+            "invalidUrl": "",
+            "source": "",
+            "url": ""
+        },
+        "download": {
+            "cancelled": "",
+            "errors": {
+                "failed": "",
+                "hashMismatch": "",
+                "httpGet": "",
+                "invalidFilename": "",
+                "invalidLink": "",
+                "invalidTempDirectory": "",
+                "lengthMismatch": "",
+                "pathMissing": "",
+                "publicationLinkMissing": "",
+                "readStreamMissing": "",
+                "streamClosed": "",
+                "tooManyFilenameAttempts": ""
+            },
+            "failed": "",
+            "integrityFailed": "",
+            "saveFailed": "",
+            "startedWithTitle": ""
+        },
+        "import": {
+            "alreadyImport": "{- title}} inportatuta zegoen",
+            "errors": {
+                "acquisitionUrlMissing": "",
+                "cbzNoImages": "",
+                "contextMissing": "",
+                "daisyConversionFailed": "",
+                "manifestContext": "",
+                "manifestImportFailed": "",
+                "manifestInvalidJson": "",
+                "manifestMissing": "",
+                "manifestNotFound": "",
+                "manifestParsingFailed": "",
+                "noImportResult": "",
+                "notImported": "",
+                "profileAssetUrl": "",
+                "profileEmpty": "",
+                "profileEntryMissing": "",
+                "profileMissing": "",
+                "profileNotZip": ""
+            },
+            "failed": "",
+            "invalidLicense": "",
+            "invalidPublication": "",
+            "lcpLicenseMalformed": "",
+            "success": "{- title}}-ren inportazioa amaitu da.",
+            "unsupportedFormat": ""
+        },
+        "notifications": {
+            "annotationImportFailed": "",
+            "annotationPublicationUnavailable": "",
+            "annotationStopPlayback": "",
+            "authenticationFailed": "",
+            "catalogLinkFailed": "",
+            "catalogUpdateFailed": "",
+            "copyLimit": "",
+            "deleteFailed": "",
+            "exportFailed": "",
+            "openFileFailed": "",
+            "openLinkFailed": "",
+            "printLimit": "",
+            "profileActivationFailed": "",
+            "profileBusy": "",
+            "profileDeleteFailed": "",
+            "profileOlderVersion": "",
+            "profileProvisionFailed": "",
+            "profileTimeout": "",
+            "profileVersionConflict": "",
+            "publicationUnavailable": "",
+            "readingPositionFailed": "",
+            "recoveryPartialFailure": "",
+            "renewFailed": "",
+            "returnFailed": "",
+            "storageRefreshFailed": "",
+            "tagsFailed": ""
+        },
+        "open": {
+            "failed": "",
+            "folderNotFound": "",
+            "missingLicense": ""
+        },
+        "storage": {
+            "recovery": {
+                "failure": "",
+                "success_one": "",
+                "success_other": ""
+            },
+            "removed": "",
+            "updateFailed": "",
+            "updated": ""
+        },
+        "wipeData": ""
+    },
+    "opds": {
+        "addForm": {
+            "addButton": "Erantsi",
+            "name": "Izena:",
+            "namePlaceholder": "Izena",
+            "url": "Link:",
+            "urlPlaceholder": "Link"
+        },
+        "addFormApiapp": {
+            "title": "Liburutegiko kontua gehitu"
+        },
+        "addMenu": "OPDS katalogoa gehitzea",
+        "breadcrumbRoot": "Katalogoak",
+        "browserMenu": {
+            "history": "",
+            "options": "",
+            "profile": "",
+            "wishlist": ""
+        },
+        "color": {
+            "blue": "",
+            "gray": "",
+            "green": "",
+            "orange": "",
+            "pink": "",
+            "purple": "",
+            "red": "",
+            "title": "",
+            "yellow": ""
+        },
+        "documentation": "OPDS webgune ofiziala",
+        "empty": "Ez da argitalpenik aurkitu",
+        "firstPage": "Lehena",
+        "informations": "Imajinatu mundu bat non liburutegi publikoen eta liburu-saltzaile digitalen argitalpen digitalak arakatu eta deskargatu ditzakezun klik batzuekin. Horixe da Argitalpen Irekien Banaketa Sistemak eskaintzen duena. OPDSekin, hainbat ebook hornitzaileren katalogoetan nabiga dezakezu, izena eman, maileguan hartu, argitalpen bat erosi edo zure apalategi pertsonala bisitatu. Ebook bat edo audioliburu bat deskarga dezakezu zuzenean Thorium Reader-era, berehala irakurtzeko.\nNola aurkitzen duzu OPDS katalogo bat? Erraza da. Bilatu hiperesteka bat (URL) katalogora joateko. Kopiatu URL hau goiko Link eremuan. Kontuan izan ez dagoela leihatila bakar bat OPDS katalogo aktibo guztientzat. Zure liburutegi edo liburu-saltzailearekin harremanetan jarri eta OPDS katalogoaren URLa eskatu beharko duzu. Ez bazaude ziur nondik hasi, Wikipediak baditu OPDS katalogen erregistro batzuk hainbat hizkuntzatan, lagungarriak izan daitezkeenak.\nIzena eremua zure esku uzten da; Thorium Reader-eko pentsua identifikatzeko modu erraza eskaintzen du.\n",
+        "lastPage": "Azkena",
+        "menu": {
+            "aboutBook": "Liburu honi buruz",
+            "addExtract": "Inportatu laburpena",
+            "cancelHold": "",
+            "cancelHoldError": "",
+            "goBuyBook": "Erosi liburu hau",
+            "goLoanBook": "Eskatu maileguan liburu hau",
+            "goRevokeLoanBook": "Utzi mailegua",
+            "goSubBook": "Harpidetu",
+            "placeHold": ""
+        },
+        "network": {
+            "error": "Ezin da OPDS katalogora sartu",
+            "noInternet": "Ez dago Internetik",
+            "noInternetMessage": "Saiatu: egiaztatu sareko kablea, modema, bideratzailea edo wifi.",
+            "reject": "Sentitzen dugu, ustekabeko errorea gertatu da OPDS katalogoa prozesatzen saiatzean",
+            "timeout": "Sareko itxaronaldia amaitu da; mesedez, saiatu berriz geroago."
+        },
+        "next": "Hurrengoa",
+        "previous": "Aurrekoa",
+        "registry": {
+            "empty": "",
+            "error": "",
+            "loading": "",
+            "title": ""
+        },
+        "resumeBrowsing": "",
+        "shelf": "Apala",
+        "updateForm": {
+            "name": "Izena:",
+            "title": "Editatu OPDS jarioa",
+            "updateButton": "Editatu",
+            "url": "Link:"
+        },
+        "whatIsOpds": "Zer da OPDS?"
+    },
+    "publ-a11y-display-guide": {
+        "accessibility-summary": {
+            "accessibility-summary-title": ""
+        },
+        "additional-accessibility-information": {
+            "additional-accessibility-information-aria": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-audio-descriptions": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-braille": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-full-ruby-annotations": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-high-contrast-between-foreground-and-background-audio": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-high-contrast-between-text-and-background": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-large-print": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-page-breaks": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-ruby-annotations": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-sign-language": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-tactile-graphics": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-tactile-objects": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-text-to-speech-hinting": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "additional-accessibility-information-title": ""
+        },
+        "conformance": {
+            "conformance-a": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-aa": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-aaa": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-certifier": {
+                "compact": ""
+            },
+            "conformance-certifier-credentials": {
+                "compact": ""
+            },
+            "conformance-details-certifier-report": {
+                "compact": ""
+            },
+            "conformance-details-claim": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-details-epub-accessibility-1-0": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-details-epub-accessibility-1-1": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-details-level-a": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-details-level-aa": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-details-level-aaa": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-details-wcag-2-0": {
+                "compact": ""
+            },
+            "conformance-details-wcag-2-1": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-details-wcag-2-2": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-no": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "conformance-title": "",
+            "conformance-unknown-standard": {
+                "compact": "",
+                "descriptive": ""
+            }
+        },
+        "hazards": {
+            "hazards-flashing": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-flashing-none": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-flashing-unknown": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-motion": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-motion-none": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-motion-unknown": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-no-metadata": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-none": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-sound": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-sound-none": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-sound-unknown": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "hazards-title": "",
+            "hazards-unknown": {
+                "compact": "",
+                "descriptive": ""
+            }
+        },
+        "legal-considerations": {
+            "legal-considerations-exempt": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "legal-considerations-title": ""
+        },
+        "navigation": {
+            "navigation-index": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "navigation-no-metadata": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "navigation-page-navigation": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "navigation-structural": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "navigation-title": "",
+            "navigation-toc": {
+                "compact": "",
+                "descriptive": ""
+            }
+        },
+        "rich-content": {
+            "rich-content-accessible-chemistry-as-latex": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-accessible-chemistry-as-mathml": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-accessible-math-as-latex": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-accessible-math-as-mathml": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-accessible-math-described": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-closed-captions": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-extended": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-open-captions": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-title": "",
+            "rich-content-transcript": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "rich-content-unknown": {
+                "compact": "",
+                "descriptive": ""
+            }
+        },
+        "ways-of-reading": {
+            "ways-of-reading-nonvisual-reading-alt-text": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-nonvisual-reading-no-metadata": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-nonvisual-reading-none": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-nonvisual-reading-not-fully": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-nonvisual-reading-readable": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-prerecorded-audio-complementary": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-prerecorded-audio-only": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-prerecorded-audio-synchronized": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-title": "",
+            "ways-of-reading-visual-adjustments-modifiable": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-visual-adjustments-unknown": {
+                "compact": "",
+                "descriptive": ""
+            },
+            "ways-of-reading-visual-adjustments-unmodifiable": {
+                "compact": "",
+                "descriptive": ""
+            }
+        }
+    },
+    "publication": {
+        "accessibility": {
+            "accessModeSufficient": {
+                "textual": "TTS eta pantaila-irakurgailu egokiak"
+            },
+            "accessibilityFeature": {
+                "alternativeText": "Testu alternatiboa dauka",
+                "displayTransformability": "Testu eta diseinu moldagarriak",
+                "longDescription": "Baliabide grafikoetarako deskribapen osoak",
+                "printPageNumbers": "Liburu inprimatuaren orrialdeei buruzko erreferentzia",
+                "readingOrder": "Irakurketa-ordena dauka",
+                "synchronizedAudioText": "Testu eta audio sinkronizatuak",
+                "tableOfContents": "Eduki-taula barne"
+            },
+            "accessibilityHazard": {
+                "flashing": "Distirak",
+                "motionSimulation": "Animazioa",
+                "name": "Arriskua:",
+                "noFlashing": "Distirarik gabe",
+                "noMotionSimulation": "Animaziorik gabe",
+                "noSound": "Soinurik gabe",
+                "none": "Bat ere ez",
+                "sound": "Soinua",
+                "unknown": "Ezezaguna"
+            },
+            "certifierReport": "Ziurtagiriaren txostena",
+            "conformsTo": "Ados:",
+            "moreInformation": "Informazio gehiago",
+            "name": "Irisgarritasuna",
+            "noA11y": "Ez dago eskuragarritasunari buruzko informaziorik"
+        },
+        "actions": "Ekintzak",
+        "audio": {
+            "tracks": "Tracks"
+        },
+        "author": "Egilea",
+        "cancelledLcp": "Liburu hau ezin da irakurri LCP lizentzia bertan behera utzi delako.",
+        "certificateRevoked": "Ziurtagiria ezeztatuta dago",
+        "certificateSignatureInvalid": "Ziurtagiriaren sinadura ez da baliozkoa",
+        "cover": {
+            "img": "Azaleko irudia",
+            "zoom": ""
+        },
+        "day": "eguna",
+        "days": "egunak",
+        "duration": {
+            "title": "Iraupena"
+        },
+        "expired": "Mailegua iraungi",
+        "expiredLcp": "Liburu hau ezin da irakurri LCP lizentzia iraungi delako.",
+        "incorrectPassphrase": "",
+        "lcpNotSupported": "",
+        "lcpRightsCopy": "Pertsonaien kopia",
+        "lcpRightsPrint": "Inprimagailuaren kopia",
+        "lcpStart": "Hasiera",
+        "licenceLCP": "Lizentzia (LCP)",
+        "licenseCertificateDateInvalid": "Lizentzia-sinaduraren data ez da baliozkoa ({{- dateTime}})",
+        "licenseOutOfDate": "Lizentzia ez dago eguneratuta",
+        "licenseSignatureInvalid": "Lizentziaren sinadura ez da baliozkoa",
+        "licensed": "Lizentziarekin",
+        "markAsRead": "Markatu irakurritako gisa",
+        "notStarted": "Hasi gabe",
+        "onGoing": "Abian",
+        "progression": {
+            "remoteDescription": "",
+            "remoteTitle": "",
+            "title": "Aurrerapena",
+            "useRemote": ""
+        },
+        "read": "Bukatuta",
+        "remainingTime": "",
+        "remoteProgression": {
+            "checking": "",
+            "disabled": "",
+            "empty": "",
+            "position": "",
+            "ready": "",
+            "title": "",
+            "unavailable": ""
+        },
+        "renewButton": "Berritu",
+        "returnButton": "Itzuli",
+        "returnedLcp": "Liburu hau ezin da irakurri LCP lizentzia itzuli delako.",
+        "revokedLcp": "Liburu hau ezin da irakurri LCP lizentzia bertan behera utzi delako.",
+        "seeLess": "Ikusi gutxiago",
+        "seeMore": "Gehiago ikusi",
+        "timeLeft": "",
+        "title": "Titulua",
+        "userKeyCheckInvalid": "Pasahitza ez da zuzena"
+    },
+    "reader": {
+        "annotations": {
+            "Color": "Kolore",
+            "addNote": "Apuntatu",
+            "advancedMode": "Berehalako modua (sortu automatikoki hautatu ondoren)",
+            "annotationsExport": {
+                "description": "",
+                "title": ""
+            },
+            "annotationsOptions": "Aukerak",
+            "date": "",
+            "error": {
+                "pdf": {
+                    "validationSelection": ""
+                }
+            },
+            "export": "",
+            "filter": {
+                "all": "",
+                "filterByColor": "",
+                "filterByCreator": "",
+                "filterByDrawtype": "",
+                "filterByTag": "",
+                "filterOptions": "",
+                "none": ""
+            },
+            "hide": "Ez erakutsi",
+            "highlight": "Nabarmendu",
+            "noSelectionToast": "Ez dago aukeraketarik",
+            "note": "",
+            "quickAnnotations": "Sortu azkarra (saltatu editorea)",
+            "saveNote": "Gorde",
+            "sorting": {
+                "lastcreated": "",
+                "lastmodified": "",
+                "progression": "",
+                "sortingOptions": ""
+            },
+            "toggleMarginMarks": "Marjinetan bistaratzea",
+            "type": {
+                "outline": "Eskema",
+                "solid": "Hondo sendoa",
+                "strikethrough": "Markatua",
+                "underline": "Azpimarratu"
+            }
+        },
+        "bookmarks": {
+            "index": ""
+        },
+        "divina": {
+            "mute": "isildu",
+            "unmute": "isiltzeari utzi"
+        },
+        "dock": {
+            "dockDefault": "",
+            "dockLeft": "",
+            "dockRight": ""
+        },
+        "fxl": {
+            "fit": "Egokitu"
+        },
+        "goToContent": "",
+        "imgViewer": {
+            "title": "",
+            "zoomIn": "",
+            "zoomOut": "",
+            "zoomReset": ""
+        },
+        "marks": {
+            "annotations": "Oharrak",
+            "annotationsReadium": "Oharrak (Readium)",
+            "bookmarks": "Markatzaileak",
+            "delete": "Ezabatu",
+            "edit": "Editatu",
+            "goTo": "Joan orrialdera",
+            "landmarks": "Erreferentzia-puntuak",
+            "saveMark": "Gorde laster-marka",
+            "search": "Bilatu",
+            "searchResult": "Bilatu [{{- searchText}}]",
+            "toc": "Eduki-taula"
+        },
+        "media-overlays": {
+            "activate": "Aktibatu ozenki irakurtzea",
+            "captions": "Testu sinkronizatua/aurkezpen diafanoa",
+            "captionsDescription": "Testuaren ikuspegi sinplifikatua, gutxieneko epigrafeen estiloarekin.",
+            "disableContinuousPlay": "",
+            "disableContinuousPlayDescription": "",
+            "ignoreAndUseTTS": "",
+            "ignoreAndUseTTSDescription": "",
+            "next": "Hurrengoa (ozenki irakurtzea)",
+            "pause": "Geldiarazi (ozenki irakurri)",
+            "play": "Erreproduzitu (ozenki irakurtzea)",
+            "previous": "Aurrekoa (ozenki irakurtzea)",
+            "skip": "Ez jarri informazio osagarririk",
+            "skipDescription": "Saltatu / baztertu eduki laguntzaileak, hala nola orrialde-jauziak, oin-oharrak/amaiera-oharrak, etab.",
+            "speed": "Ozen irakurtzeko erreprodukzio-abiadura",
+            "stop": "Gelditu ozenki irakurtzea",
+            "title": "Ozenki irakurtzea",
+            "useTTSHighlightsForMO": "",
+            "useTTSHighlightsForMODescription": ""
+        },
+        "navigation": {
+            "ZenModeExit": "",
+            "ZenModeTitle": "",
+            "annotationTitle": "oharpena",
+            "backHomeTitle": "Itzuli liburutegira",
+            "bookmarkTitle": "Markatzailea",
+            "currentPage": "Uneko orrialdea: {{- current}}",
+            "currentPageTotal": "Uneko orrialdea: {{- current}}/{{- total}}",
+            "goTo": "Joan hona",
+            "goToError": "Orrialde-jauzi hori ez dago",
+            "goToPlaceHolder": "Sartu orrialde-zenbaki bat",
+            "goToTitle": "Orrialdera joan",
+            "history": "",
+            "historyNext": "Aurrera egin",
+            "historyPrevious": "Jauzi atzera",
+            "infoTitle": "Informazioa",
+            "magnifyingGlassButton": "bilatu argitalpenean",
+            "openTableOfContentsTitle": "Nabigazioa",
+            "page": "Orria",
+            "pdfscalemode": "Orriaren doikuntza edo zabalera",
+            "print": "",
+            "printDisabled": "",
+            "screenNext": "",
+            "screenPrevious": "",
+            "settingsTitle": "Konfigurazio-aukerak"
+        },
+        "notes": {
+            "colors": {
+                "cyan": "",
+                "darkorange": "",
+                "darkyellow": "",
+                "green": "",
+                "orange": "",
+                "purple": "",
+                "red": "",
+                "yellow": ""
+            }
+        },
+        "picker": {
+            "search": {
+                "founds_one": "{{- count}} aurkitutako",
+                "founds_other": "{{- count}} aurkitutako",
+                "input": "bilaketa-testua",
+                "next": "Hurrengoa",
+                "notFound": "ez dago bat etortzerik",
+                "previous": "Aurrekoa",
+                "results": "Emaitzak",
+                "submit": "Aurkitu"
+            },
+            "searchTitle": "Bilatu:"
+        },
+        "print": {
+            "descriptionLcpCount": "",
+            "descriptionLcpPrintable": "",
+            "howTo": "",
+            "lcpInfo": "",
+            "noPagesLcpLimitReached": "",
+            "noPrintablePages": "",
+            "pageHelpInfo": "",
+            "pageHelpInfo1": "",
+            "pageHelpInfo2": "",
+            "pageHelpInfo3": "",
+            "pageHelpInfo4": "",
+            "pages": "",
+            "preview": "",
+            "print": "",
+            "printablePages": "",
+            "title": ""
+        },
+        "settings": {
+            "column": {
+                "auto": "Automatiko",
+                "one": "1 zut.",
+                "title": "Zutabeak",
+                "two": "2 zutabeak"
+            },
+            "customFontSelected": "",
+            "deactivateTextFormatting": "",
+            "display": "Bistaratzea",
+            "disposition": {
+                "title": "Xedapena"
+            },
+            "enablePageBreakMarginIndicators": "",
+            "font": "Iturria",
+            "fontSize": "Letra-tamaina",
+            "increaseFontSize": "",
+            "infoCustomFont": "Hautatu sistema eragileko letra-tipo pertsonalizatua bere izena idatziz",
+            "justification": "Lerrokadura",
+            "justify": "Justifikatu",
+            "letterSpacing": "Letren tartea",
+            "lineSpacing": "Lerroartea",
+            "margin": "Marjina",
+            "mathjax": "",
+            "noFootnotes": "Oin-oharrak desaktibatu",
+            "noRTLFlip": "Desgaitu eskuinetik ezkerrera UI",
+            "noRuby": "Ezkutatu Japoniako Ruby",
+            "noTemporaryNavTargetOutline": "",
+            "paginated": "Orrazkera",
+            "paraSpacing": "Paragrafoen arteko tartea",
+            "pdfZoom": {
+                "name": {
+                    "100pct": "%100",
+                    "150pct": "%150",
+                    "200pct": "%200",
+                    "300pct": "%300",
+                    "500pct": "%500",
+                    "50pct": "%50",
+                    "fit": "orrialdearen doikuntza",
+                    "width": "orrialdearen zabalera"
+                },
+                "title": "Zoom"
+            },
+            "preset": {
+                "apply": "",
+                "applyDetails": "",
+                "reset": "",
+                "resetDetails": "",
+                "save": "",
+                "saveDetails": ""
+            },
+            "preview": "Aurrebista",
+            "reduceFontSize": "",
+            "reduceMotion": "Mugimendua gutxitu",
+            "scrolled": "Desplazagarria",
+            "spacing": "Tartea",
+            "spacingCustomButton": "",
+            "spreadModeEven": "",
+            "text": "Testua",
+            "theme": {
+                "name": {
+                    "Contrast1": "Kontrastea 1",
+                    "Contrast2": "Kontrastea 2",
+                    "Contrast3": "Kontrastea 3",
+                    "Contrast4": "Kontrastea 4",
+                    "Neutral": "Neutrala",
+                    "Night": "Gauez",
+                    "Paper": "Papera",
+                    "Sepia": "Sepia"
+                },
+                "title": "Antolamendu"
+            },
+            "wordSpacing": "Hitzen tartea"
+        },
+        "svg": {
+            "left": "Ezkerralde",
+            "right": "Eskuin"
+        },
+        "toc": {
+            "publicationNoToc": "argitalpen honek ez du eduki-taularik ematen"
+        },
+        "tts": {
+            "activate": "Aktibatu testua ahotsarekin",
+            "language": "",
+            "next": "Hurrengoa (testua ahotsez)",
+            "options": "",
+            "pause": "Ahotsezko testua eten",
+            "play": "Erreproduzitu (testua ahotsez)",
+            "previous": "Aurrekoa (testua ahotsez)",
+            "sentenceDetect": "Zatitu (testua ahotsez)",
+            "sentenceDetectDescription": "Paragrafo luzeak esalditan zatitu.",
+            "speed": "Ahotsezko testurako erreprodukzio-abiadura",
+            "stop": "Ahotsezko testua gelditu",
+            "voice": "TTSrako ahotsa"
+        }
+    },
+    "settings": {
+        "annotationCreator": {
+            "creator": "",
+            "help": "",
+            "name": "",
+            "organization": "",
+            "person": "",
+            "type": ""
+        },
+        "auth": {
+            "help": "",
+            "title": "",
+            "wipeData": "Autentifikazio-datuak garbitzea"
+        },
+        "keyboard": {
+            "advancedMenu": "Menu nagusia",
+            "cancel": "Indargabetu ",
+            "disableTooltips": "",
+            "disclaimer": "Lasterbideak QWERTY teklatuaren diseinutik definitu ziren.",
+            "editUserJson": "Editatu erabiltzaile-fitxategia",
+            "exportToHTML": "",
+            "keyboardShortcuts": "Teklatuko lasterbideak",
+            "list": {
+                "AddBookmarkWithLabel": {
+                    "description": "",
+                    "name": ""
+                },
+                "AnnotationsCreate": {
+                    "description": "",
+                    "name": ""
+                },
+                "AnnotationsCreateQuick": {
+                    "description": "",
+                    "name": ""
+                },
+                "AnnotationsToggleMargin": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioNext": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioNextAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioPlayPause": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioPrevious": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioPreviousAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioSpeedDecrease": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioSpeedIncrease": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioSpeedReset": {
+                    "description": "",
+                    "name": ""
+                },
+                "AudioStop": {
+                    "description": "",
+                    "name": ""
+                },
+                "CloseReader": {
+                    "description": "",
+                    "name": ""
+                },
+                "FXLZoomIn": {
+                    "description": "",
+                    "name": ""
+                },
+                "FXLZoomOut": {
+                    "description": "",
+                    "name": ""
+                },
+                "FXLZoomReset": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusMain": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusMainDeep": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderGotoPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderNavigation": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderNavigationAnnotations": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderNavigationBookmarks": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderNavigationSearch": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderNavigationTOC": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusReaderSettings": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusSearch": {
+                    "description": "",
+                    "name": ""
+                },
+                "FocusToolbar": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextChapter": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextChapterAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextHistory": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextLibraryPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextLibraryPageAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextOPDSPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextOPDSPageAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateNextPageAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousChapter": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousChapterAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousHistory": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousLibraryPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousLibraryPageAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousOPDSPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousOPDSPageAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousPage": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigatePreviousPageAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateToBegin": {
+                    "description": "",
+                    "name": ""
+                },
+                "NavigateToEnd": {
+                    "description": "",
+                    "name": ""
+                },
+                "OpenReaderInfo": {
+                    "description": "",
+                    "name": ""
+                },
+                "OpenReaderInfoWhereAmI": {
+                    "description": "",
+                    "name": ""
+                },
+                "Print": {
+                    "description": "",
+                    "name": ""
+                },
+                "SearchNext": {
+                    "description": "",
+                    "name": ""
+                },
+                "SearchNextAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "SearchPrevious": {
+                    "description": "",
+                    "name": ""
+                },
+                "SearchPreviousAlt": {
+                    "description": "",
+                    "name": ""
+                },
+                "SpeakReaderInfoWhereAmI": {
+                    "description": "",
+                    "name": ""
+                },
+                "ToggleBookmark": {
+                    "description": "",
+                    "name": ""
+                },
+                "ToggleReaderFullscreen": {
+                    "description": "",
+                    "name": ""
+                },
+                "ToggleReaderZenMode": {
+                    "description": "",
+                    "name": ""
+                },
+                "ToggleScreenReaderOptimize": {
+                    "description": "",
+                    "name": ""
+                }
+            },
+            "loadUserJson": "Kargatu erabiltzaile-fitxategia",
+            "noShortcutFound": "",
+            "resetDefaults": "Lehenetsitako balioak berrezartzea",
+            "save": "Gorde",
+            "searchPlaceholder": ""
+        },
+        "language": {
+            "languageChoice": "Hizkuntza hautatzea"
+        },
+        "library": {
+            "enableAPIAPP": "",
+            "title": ""
+        },
+        "note": {
+            "export": {
+                "applyDefaultTemplate": "",
+                "enableCheckbox": "",
+                "overrideHTMLTemplate": ""
+            }
+        },
+        "profiles": {
+            "info": "",
+            "thorium": {
+                "description": "",
+                "title": ""
+            },
+            "update": {
+                "check": "",
+                "checking": "",
+                "invalid": "",
+                "lastChecked": "",
+                "nextRetry": "",
+                "older": "",
+                "retry": "",
+                "timeout": "",
+                "unavailable": "",
+                "unchanged": "",
+                "updated": ""
+            },
+            "version": ""
+        },
+        "screenReaderActivate": {
+            "help": "",
+            "invite": "",
+            "message": "",
+            "title": ""
+        },
+        "session": {
+            "title": "Gorde saioa"
+        },
+        "sharedComputer": {
+            "lcpAutoDeleteExpiredPublications": "",
+            "lcpAutoDeleteExpiredPublicationsDescription": "",
+            "title": ""
+        },
+        "storage": {
+            "actions": {
+                "addDirectory": "",
+                "changeDirectory": "",
+                "removeStorageDirectory": ""
+            },
+            "beta": {
+                "availability": "",
+                "integrity": "",
+                "migration": "",
+                "summary": "",
+                "warning": ""
+            },
+            "configuration": {
+                "chooseFolderDescription": "",
+                "configuredDescription": "",
+                "notConfiguredDescription": ""
+            },
+            "dialogs": {
+                "add": {
+                    "confirm": "",
+                    "description": "",
+                    "title": ""
+                },
+                "edit": {
+                    "confirm": "",
+                    "description": "",
+                    "title": ""
+                },
+                "remove": {
+                    "confirm": "",
+                    "description": "",
+                    "title": ""
+                }
+            },
+            "locations": {
+                "defaultDescription": "",
+                "defaultInternal": "",
+                "externalStorage": "",
+                "title": ""
+            },
+            "recovery": {
+                "actions": {
+                    "check": "",
+                    "checkAgain": "",
+                    "recover": "",
+                    "recovering": ""
+                },
+                "available": "",
+                "checking": "",
+                "description": "",
+                "dialog": {
+                    "confirm": "",
+                    "description_one": "",
+                    "description_other": "",
+                    "title": ""
+                },
+                "none": "",
+                "recoverableCount_one": "",
+                "recoverableCount_other": "",
+                "title": ""
+            }
+        },
+        "tabs": {
+            "advanced": "",
+            "general": "Orokorra",
+            "keyboardShortcuts": "Teklatuko lasterbideak",
+            "profiles": "",
+            "storage": ""
+        },
+        "telemetry": {
+            "disableTelemetryMeasurements": "",
+            "disableTelemetryMeasurementsDescription": "",
+            "title": ""
+        },
+        "theme": {
+            "auto": "Automatikoa",
+            "dark": "Iluna",
+            "description": "Aplikazioaren gaia sistema eragilearekin bat dator.",
+            "light": "Argia",
+            "title": "Aplikazioaren gaia"
+        },
+        "window": {
+            "keepLibraryWindowInBackgroundOnReaderClose": "Eduki liburutegia atzeko planoan irakurketa-leihoak itxi ondoren",
+            "keepLibraryWindowInBackgroundOnReaderCloseDescription": "Gaituta dagoenean, irakurketa-leiho bat ixteak ez du liburutegiaren leihoa leheneratzen, ezta aurreko planora ekartzen ere.",
+            "keepLibraryWindowInBackgroundOnReaderOpen": "Minimizatu liburutegia irakurketa-leihoak ireki ondoren",
+            "keepLibraryWindowInBackgroundOnReaderOpenDescription": "Gaituta dagoenean, irakurketa-leiho bat irekitzeak liburutegiaren leihoa minimizatzen du.",
+            "minimizeLibraryToTray": "Minimizatu liburutegia jakinarazpen-eremura",
+            "minimizeLibraryToTrayDescription": "Gaituta dagoenean, liburutegiaren leihoa minimizatzeak Thorium Windowsen jakinarazpen-eremuan martxan mantentzen du.",
+            "oneReaderWindowPerPublication": "Erabili irakurketa-leiho bakarra argitalpen bakoitzeko",
+            "oneReaderWindowPerPublicationDescription": "Gaituta dagoenean, dagoeneko irekita dagoen argitalpen bat irekitzeak haren irakurketa-leihoa fokuratzen du, beste bat ireki ordez.",
+            "title": "Leihoen portaera"
+        }
+    },
+    "tts": {
+        "highlight": {
+            "mainColor": "",
+            "maskBlockWordOutline": "",
+            "maskBlockWordSolidBackground": "",
+            "maskBlockWordUnderline": "",
+            "maskWordOutline": "",
+            "maskWordSolidBackground": "",
+            "maskWordUnderline": "",
+            "outlineWordOutline": "",
+            "outlineWordSolidBackground": "",
+            "outlineWordUnderline": "",
+            "preview": "",
+            "solidBackgroundWordOutline": "",
+            "solidBackgroundWordSolidBackground": "",
+            "solidBackgroundWordUnderline": "",
+            "style": "",
+            "underlineWordOutline": "",
+            "underlineWordSolidBackground": "",
+            "underlineWordUnderline": "",
+            "wordColor": ""
+        }
+    }
+}

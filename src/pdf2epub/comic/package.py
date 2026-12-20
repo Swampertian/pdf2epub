@@ -38,7 +38,6 @@ img {{ display: block; width: 100%; height: 100%; }}
 
 def comic_opf(description: BookDescription, pages: list[PageImage], device: Device, rtl: bool,
               modified: Optional[datetime] = None) -> str:
-    """package.opf with pre-paginated rendition metadata and the reading direction."""
     doc = minidom.Document()
     package = epub_xml.element(doc, "package", {
         "xmlns": "http://www.idpf.org/2007/opf", "version": "3.0",
