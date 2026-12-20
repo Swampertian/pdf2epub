@@ -19,11 +19,9 @@
 set -euo pipefail
 
 root="$(git rev-parse --show-toplevel)"
-# Always operate from the main checkout, even when called inside a worktree.
 root="$(git -C "$root" worktree list --porcelain | awk 'NR==1 {print $2}')"
 cd "$root"
 
-# Git-ignored local resources shared from the main checkout.
 SHARED=(books bench/out)
 
 usage() {
@@ -38,7 +36,6 @@ if [[ "$1" == "--remove" ]]; then
     force=()
     [[ "${3:-}" == "--force" ]] && force=(--force)
     branch="$(git -C ".worktree/$2" branch --show-current 2>/dev/null || true)"
-    # Drop links into the main checkout first; git sees them as untracked files.
     find ".worktree/$2" -type l -lname "$root/*" -delete
     if ! git worktree remove "${force[@]}" ".worktree/$2"; then
         echo "Not removed. Review or commit its changes, or pass --force to discard them." >&2
