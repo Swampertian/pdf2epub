@@ -44,8 +44,6 @@ available, and falls back to the CPU when it is not.
 
 ## 🚀 Quick start
 
-The desktop app, a Thorium Reader fork, lives in `vendor/ui`; see [vendor/ui/VENDOR.md](vendor/ui/VENDOR.md).
-
 ```bash
 git clone https://github.com/Swampertian/pdf2epub.git
 cd pdf2epub
@@ -69,6 +67,21 @@ The EPUB is written to a folder named after the PDF, next to it.
 > Comic mode does not need these models. See [INSTALL.md](docs/INSTALL.md#models).
 
 Not using uv? See [pip and Docker](docs/INSTALL.md).
+
+### Desktop app
+
+The desktop app is a [Thorium Reader](https://github.com/edrlab/thorium-reader) fork
+in `ui/` that converts imported PDFs with this checkout's backend. It runs from
+source: install [uv](https://docs.astral.sh/uv/), Node >= 22 and npm >= 12, then
+
+```bash
+scripts/run.sh
+```
+
+The first run syncs the Python environment, installs and builds the UI (a few
+minutes), then opens it; later runs start right away. Its library is kept in
+`~/.local/share/pdf2epub/ui` (`PDF2EPUB_UI_DATA` changes it). Details in
+[ui/UPSTREAM.md](ui/UPSTREAM.md).
 
 ## 📖 Documentation
 

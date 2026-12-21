@@ -1,6 +1,6 @@
-# vendor/ui — Thorium Reader snapshot
+# ui — Thorium Reader fork
 
-Desktop UI for pdf2epub, built on [Thorium Reader](https://github.com/edrlab/thorium-reader)
+Desktop UI for pdf2epub, a fork of [Thorium Reader](https://github.com/edrlab/thorium-reader)
 (Electron, React, Redux Saga). BSD 3-Clause, see `LICENSE`: keep it, and do not use the
 EDRLab or Thorium names or logos to promote this fork.
 
@@ -9,8 +9,8 @@ EDRLab or Thorium names or logos to promote this fork.
 - Repository: https://github.com/edrlab/thorium-reader
 - Commit: `e87f369` (2026-12-18, version 3.6.0-beta.1)
 
-Paths below `vendor/ui/` match the upstream repository root, so an upstream diff applies with
-`git apply --directory=vendor/ui`.
+Paths below `ui/` match the upstream repository root, so an upstream diff applies with
+`git apply --directory=ui`.
 
 ## Removed from the snapshot
 
@@ -49,23 +49,22 @@ On an upstream sync, expect conflicts in these files and keep them pruned.
 - `src/main/cli/index.ts`: **spike only**, allows CLI PDF import when `PDF2EPUB_ROOT` is set.
 - `test/main/pdf2epub/converter.test.ts` (new).
 
-## Setup
+## Setup and run
 
-Thorium requires Node >= 22 and npm >= 12.
+From the repository root, `scripts/run.sh` checks the requirements, syncs the Python
+backend, installs and builds the UI when needed, and starts it. See `scripts/run.sh --help`.
+
+By hand, with Node >= 22 and npm >= 12:
 
 ```sh
-cd vendor/ui
+cd ui
 npm ci --ignore-scripts --allow-git=root
 node node_modules/electron/install.js   # Electron binary, skipped by --ignore-scripts
 npm run build
+PDF2EPUB_ROOT=.. ./node_modules/.bin/electron . --user-data-dir=/tmp/pdf2epub-ui
 ```
 
-Run against a pdf2epub checkout with a synced venv, and always with a separate data
-directory so an installed Thorium library is not touched:
-
-```sh
-PDF2EPUB_ROOT=/path/to/pdf2epub ./node_modules/.bin/electron . --user-data-dir=/tmp/thorium-dev
-```
+Always pass a separate `--user-data-dir`, so an installed Thorium library is not touched.
 
 Optional: `PDF2EPUB_MAX_PAGES` (spike), `PDF2EPUB_IDLE_TIMEOUT_MS` (default 15 min),
 `PDF2EPUB_WORKER_COMMAND` (JSON array replacing `uv run pdf2epub-worker`).

@@ -11,5 +11,6 @@
 bench/*.json
 .worktree/
 
-!/vendor/**/*.epub
-!/vendor/**/*.pdf
+# The UI (Thorium fork) ships EPUB and PDF test fixtures
+!/ui/**/*.epub
+!/ui/**/*.pdf
