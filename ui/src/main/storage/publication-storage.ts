@@ -27,6 +27,8 @@ import { computeFileHash, extractCrc32OnZip } from "../tools/crc";
 import { assertUUIDv4 } from "readium-desktop/utils/uuid";
 
 const debug = debug_("readium-desktop:main/storage/pub-storage");
+const EPUB_FILENAME = "book.epub";
+const EPUB_LINK_FILENAME = "book.epub.link";
 
 export type TFileTypePubStorage = Extract<keyof IReaderStateReaderPersistence, "locator" | "config" | "disableRTLFlip" | "divina" | "allowCustomConfig" | "noteTotalCount" | "pdfConfig">;
 // "bound" is not included, saved only in publication-data
@@ -451,6 +453,40 @@ export class PublicationStorage {
         }
     }
 
+    // The exported EPUB belongs to the user. Keep only its reference and Thorium
+    // metadata in the app's profile so removing the entry won't remove the export.
+    public async storeLinkedEpub(identifier: string, epubPath: string): Promise<File[]> {
+        assertUUIDv4(identifier);
+        if (!path.isAbsolute(epubPath) || !isAcceptedExtension("epub", path.extname(epubPath))) {
+            throw new Error("Expected an absolute EPUB path");
+        }
+        const stat = await fs.promises.stat(epubPath);
+        if (!stat.isFile() || stat.size <= 10) {
+            throw new Error("Expected a readable EPUB file");
+        }
+
+        await this.ready();
+        const publicationPath = path.join(this.defaultDirectory, identifier);
+        await fs.promises.mkdir(publicationPath);
+        try {
+            await fs.promises.writeFile(path.join(publicationPath, EPUB_LINK_FILENAME), epubPath, "utf8");
+        } catch (error) {
+            await rmrf(publicationPath).catch((cleanupError) => debug("EPUB link cleanup failed", cleanupError));
+            throw error;
+        }
+        this.invalidatePublicationLocationCache(identifier);
+        const files = [this.buildStoredPublicationFile(identifier, EPUB_FILENAME, "epub", mimeTypes.epub, epubPath)];
+        try {
+            const coverFile = await this.storeEmbeddedPublicationCover(identifier, epubPath, publicationPath);
+            if (coverFile) {
+                files.push(coverFile);
+            }
+        } catch (error) {
+            debug("Linked EPUB cover extraction failed", error);
+        }
+        return files;
+    }
+
     private async storePublicationInDirectory(
         identifier: string,
         srcPath: string,
@@ -844,6 +880,13 @@ export class PublicationStorage {
         try {
             const files = await fs.promises.readdir(root, {withFileTypes: true});
             debug("getPublicationEpubPath: readdir", root);
+            if (files.some((file) => file.isFile() && file.name === EPUB_LINK_FILENAME)) {
+                const linkedPath = await this.readLinkedEpubPath(root);
+                if (linkedPath) {
+                    const stat = await fs.promises.stat(linkedPath);
+                    if (stat.isFile() && stat.size > 10) return linkedPath;
+                }
+            }
             for (const file of files) {
                 if (!file.isFile()) {
                     continue;
@@ -870,6 +913,38 @@ export class PublicationStorage {
 
         debug("Error GetPublicationEpubPath not found with", identifier, "Throw new Error");
         throw new Error(`getPublicationEpubPath() FAIL ${identifier} (cannot find book.epub|audiobook|etc.)`);
+    }
+
+    private async readLinkedEpubPath(publicationPath: string): Promise<string | undefined> {
+        if (path.dirname(path.resolve(publicationPath)) !== path.resolve(this.defaultDirectory)) {
+            return undefined;
+        }
+        const linkFile = path.join(publicationPath, EPUB_LINK_FILENAME);
+        const epubPath = await fs.promises.readFile(linkFile, "utf8").catch((error: NodeJS.ErrnoException): undefined => {
+            if (error.code !== "ENOENT") throw error;
+            return undefined;
+        });
+        if (epubPath && path.isAbsolute(epubPath) && isAcceptedExtension("epub", path.extname(epubPath))) {
+            return epubPath;
+        }
+        return undefined;
+    }
+
+    public async getPublicationFilePath(identifier: string, fileName: string): Promise<string> {
+        if (!fileName || fileName === "." || fileName === ".." ||
+            fileName === EPUB_LINK_FILENAME || fileName !== path.basename(fileName)) {
+            throw new Error("Invalid stored publication filename");
+        }
+        const publicationPath = await this.getPublicationPath(identifier);
+        return this.resolveStoredFilePath(publicationPath, fileName);
+    }
+
+    private async resolveStoredFilePath(publicationPath: string, fileName: string): Promise<string> {
+        if (fileName === EPUB_FILENAME) {
+            const linkedPath = await this.readLinkedEpubPath(publicationPath);
+            if (linkedPath) return linkedPath;
+        }
+        return path.join(publicationPath, fileName);
     }
 
     private async getPublicationPathFromDirectories(
@@ -1015,8 +1090,9 @@ export class PublicationStorage {
                 continue;
             }
 
-            const filePath = path.join(publicationPath, fileName);
+            let filePath = path.join(publicationPath, fileName);
             try {
+                filePath = await this.resolveStoredFilePath(publicationPath, fileName);
                 const stat = await fs.promises.stat(filePath);
                 if (!stat.isFile() || stat.size <= 0) {
                     issues.push({
@@ -1218,6 +1294,10 @@ export class PublicationStorage {
         const publicationDirectoryPath = await this.getPublicationPath(identifier);
         const files = await fs.promises.readdir(publicationDirectoryPath, { withFileTypes: true });
         const publicationFiles: File[] = [];
+        const linkedPath = await this.readLinkedEpubPath(publicationDirectoryPath);
+        if (linkedPath) {
+            publicationFiles.push(this.buildStoredPublicationFile(identifier, EPUB_FILENAME, "epub", mimeTypes.epub, linkedPath));
+        }
 
         for (const file of files) {
             if (!file.isFile()) {
@@ -1301,7 +1381,7 @@ export class PublicationStorage {
     private isManagedPublicationReplacementFile(fileName: string): boolean {
 
         const lowerFileName = fileName.toLowerCase();
-        if (lowerFileName === "manifest.json" || lowerFileName === "license.lcpl") {
+        if (lowerFileName === "manifest.json" || lowerFileName === "license.lcpl" || lowerFileName === EPUB_LINK_FILENAME) {
             return true;
         }
 

@@ -8,7 +8,6 @@
 import { clearDefaultSession, clearSession, clearWebviewSession, getWebViewSession } from "@r2-navigator-js/electron/main/sessions";
 import debug_ from "debug";
 import { net, session } from "electron";
-import * as path from "node:path";
 import { pathToFileURL } from "node:url";
 import { SESSION_PARTITION_AUTH, SESSION_PARTITION_PDFJS, SESSION_PARTITION_PDFJSEXTRACT } from "readium-desktop/common/sessions";
 import { URL_HOST_COMMON, URL_PROTOCOL_FILEX, URL_PROTOCOL_PDFJSEXTRACT, URL_PROTOCOL_STORE } from "readium-desktop/common/streamerProtocol";
@@ -245,8 +244,7 @@ export const initProtocols = () => {
     // debug(urlPathDecoded);
     const pubStorage = diMainGet("publication-storage");
     const [pubId, fileName] = urlPath.trim().split("/");
-    const pubPath = await pubStorage.getPublicationPath(pubId);
-    const filePath = path.join(pubPath, fileName);
+    const filePath = await pubStorage.getPublicationFilePath(pubId, fileName);
     if (DEBUG_ADVANCED) {
       debug(filePath);
     }

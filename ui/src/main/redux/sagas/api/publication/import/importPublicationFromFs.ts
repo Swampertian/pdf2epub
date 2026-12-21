@@ -78,6 +78,7 @@ export async function importPublicationFromFS(
     lcpHashedPassphrase?: string,
     preservedIdentifier?: string,
     sourceFormat?: PublicationDocument["sourceFormat"],
+    linkEpub = false,
 ): Promise<PublicationDocument> {
 
     debug("importPublicationFromFS", filePath);
@@ -283,9 +284,9 @@ export async function importPublicationFromFS(
     });
     const files = preservedIdentifier ?
         await publicationStorage.getStoredPublicationFiles(pubDocument.identifier) :
-        await publicationStorage.storePublication(
-            pubDocument.identifier, filePath,
-        );
+        linkEpub ?
+            await publicationStorage.storeLinkedEpub(pubDocument.identifier, filePath) :
+            await publicationStorage.storePublication(pubDocument.identifier, filePath);
     debug("[END] Store publication on filesystem - END", filePath);
 
     const filesPatch = buildPublicationFilesDocumentPatch(files);

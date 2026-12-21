@@ -251,6 +251,11 @@ async function convertWithWorker(
                                 reject(new Error("pdf2epub did not report a workspace in the output folder"));
                                 break;
                             }
+                            if (epubPath && (!path.isAbsolute(epubPath) ||
+                                path.relative(workDir, path.dirname(path.resolve(epubPath))) !== "")) {
+                                reject(new Error("pdf2epub reported an EPUB outside its workspace"));
+                                break;
+                            }
                             outputDirectory = workDir;
                         }
                         resolve({ epubPath, outputDirectory, clean });

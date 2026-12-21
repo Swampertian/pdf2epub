@@ -14,3 +14,4 @@ bench/*.json
 # The UI (Thorium fork) ships EPUB and PDF test fixtures
 !/ui/**/*.epub
 !/ui/**/*.pdf
+!/ui/**/*.png

@@ -121,6 +121,7 @@ export function* importFromFsService(
     } else {
         let publicationFilePath = filePath;
         let cleanFct: () => void;
+        let linkEpub = false;
 
         if (isLPF) {
 
@@ -133,13 +134,15 @@ export function* importFromFsService(
             if (!pdf2epubRoot()) throw new Error("pdf2epub worker is not configured");
             if (conversion.convertedEpubPath) {
                 publicationFilePath = conversion.convertedEpubPath;
+                linkEpub = true;
             } else {
                 const abort = new AbortController();
                 const signal = conversion.signal ? AbortSignal.any([conversion.signal, abort.signal]) : abort.signal;
                 try {
-                    const { epubPath, clean } = yield* callTyped(() => pdf2epubConvert(filePath,
+                    const { epubPath, outputDirectory, clean } = yield* callTyped(() => pdf2epubConvert(filePath,
                         conversion.onProgress, signal, conversion.options));
                     publicationFilePath = epubPath;
+                    linkEpub = outputDirectory !== undefined;
                     cleanFct = clean;
                 } finally {
                     if (yield* cancelledTyped()) {
@@ -165,7 +168,8 @@ export function* importFromFsService(
                 conversion.onImporting?.();
             }
             publicationDocument = yield* callTyped(
-                () => importPublicationFromFS(publicationFilePath, willBeImmediatelyFollowedByOpen, hash, lcpHashedPassphrase, preservedIdentifier, isCBZ ? "cbz" : (convertPdf ? "pdf2epub" : undefined)));
+                () => importPublicationFromFS(publicationFilePath, willBeImmediatelyFollowedByOpen, hash, lcpHashedPassphrase,
+                    preservedIdentifier, isCBZ ? "cbz" : (convertPdf ? "pdf2epub" : undefined), linkEpub));
         } finally {
             if (cleanFct) {
                 yield call(() => cleanFct());

@@ -115,8 +115,7 @@ export function* startPdfConversion(paths: string[], options: PdfConversionOptio
                     onError: (error) => { file.error = error instanceof Error ? error.message : String(error); },
                 };
                 try {
-                    // Run disk-output jobs before library deduplication. A retry of a
-                    // missing library copy can then use the same newly converted EPUB.
+                    // Save explicitly requested output even if the PDF was previously converted and imported.
                     if (options.outputDir !== undefined || markdownOnly || reuseMarkdown) {
                         const result = yield* callTyped(pdf2epubConvert, file.path,
                             conversion.onProgress, abort.signal, options);

@@ -39,6 +39,7 @@ jest.mock("@r2-shared-js/parser/publication-parser", () => ({
 
 import { dialog } from "electron";
 import { PublicationView } from "readium-desktop/common/views/publication";
+import { PublicationDocument } from "readium-desktop/main/db/document/publication";
 import { PublicationStorage } from "readium-desktop/main/storage/publication-storage";
 
 const identifier = "11111111-1111-1111-1111-111111111111";
@@ -203,5 +204,43 @@ describe("PublicationStorage export failures", () => {
 
         await expect(storage.copyPublicationToPath({ identifier } as PublicationView, "export.epub")).rejects.toBe(failure);
         expect(dialog.showMessageBox).not.toHaveBeenCalled();
+    });
+});
+
+describe("PublicationStorage linked EPUBs", () => {
+    it("opens and recovers an exported EPUB without copying it or deleting it on removal", async () => {
+        const root = await fs.promises.mkdtemp(mockPath.join(mockOs.tmpdir(), "thorium-linked-epub-"));
+        try {
+            const libraryPath = mockPath.join(root, "library");
+            const outputPath = mockPath.join(root, "output");
+            const workDir = mockPath.join(outputPath, "Book");
+            const epubPath = mockPath.join(workDir, "Book.epub");
+            await fs.promises.mkdir(libraryPath);
+            await fs.promises.mkdir(workDir, { recursive: true });
+            await fs.promises.writeFile(epubPath, newBookContent);
+
+            const storage = new PublicationStorage(libraryPath);
+            jest.spyOn(storage, "getDirectoryPath").mockResolvedValue(outputPath);
+            const files = await storage.storeLinkedEpub(identifier, epubPath);
+            expect(await fs.promises.readdir(outputPath)).toEqual(["Book"]);
+            expect(await fs.promises.readdir(mockPath.join(libraryPath, identifier))).toEqual(["book.epub.link"]);
+
+            const reopened = new PublicationStorage(libraryPath);
+            expect(await reopened.getPublicationEpubPath(identifier)).toBe(epubPath);
+            expect(await reopened.getPublicationFilePath(identifier, "book.epub")).toBe(epubPath);
+            expect(await reopened.getStoredPublicationFiles(identifier)).toEqual(files);
+            const document = { identifier, files } as PublicationDocument;
+            expect((await reopened.checkPublicationsIntegrity([document])).issues).toEqual([]);
+
+            const temporarilyMoved = `${epubPath}.moved`;
+            await fs.promises.rename(epubPath, temporarilyMoved);
+            await expect(reopened.getPublicationEpubPath(identifier)).rejects.toThrow();
+            await fs.promises.rename(temporarilyMoved, epubPath);
+            await reopened.removePublication(identifier);
+            expect(await readUtf8(epubPath)).toBe(newBookContent);
+            expect(await fs.promises.readdir(libraryPath)).toEqual([]);
+        } finally {
+            await fs.promises.rm(root, { force: true, recursive: true });
+        }
     });
 });
