@@ -83,6 +83,12 @@ minutes), then opens it; later runs start right away. Its library is kept in
 `~/.local/share/pdf2epub/ui` (`PDF2EPUB_UI_DATA` changes it). Details in
 [ui/UPSTREAM.md](ui/UPSTREAM.md).
 
+> [!WARNING]
+> **COMPATIBILITY**
+> 
+> Work only in Linux.
+
+
 ## 📖 Documentation
 
 | Guide | Contents |
